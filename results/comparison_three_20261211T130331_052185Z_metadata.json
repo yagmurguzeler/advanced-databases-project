@@ -1,0 +1,28 @@
+{
+  "timestamp_utc": "20261211T130331_052185Z",
+  "duckdb_version": "1.4.4",
+  "clickhouse_version": "25.8.33.6",
+  "postgresql_version": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "postgresql_settings": {
+    "max_parallel_workers_per_gather": 0,
+    "jit": "off",
+    "prepare_threshold": null
+  },
+  "postgresql_layout": "Heap table, no secondary indexes; ANALYZE after loading",
+  "python": "3.9.6",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "lineitem_rows": 60175,
+  "duckdb_and_clickhouse_max_threads": 2,
+  "scale_factor": 0.01,
+  "clickhouse_query_settings": {
+    "max_threads": 2,
+    "use_query_cache": 0
+  },
+  "policy": "Six executions per engine/query; first excluded. Warm data caches allowed.",
+  "measurement": "Client wall time including execute and fetching all results.",
+  "limitation": "DuckDB embedded versus ClickHouse HTTP and PostgreSQL TCP through Docker; includes transport overhead. PostgreSQL parallel workers disabled; thread budgets are not equivalent. Small smoke workload, not a general speed ranking.",
+  "queries": {
+    "Q1": "SELECT l_returnflag, l_linestatus,\n               sum(l_quantity) AS sum_qty,\n               sum(l_extendedprice) AS sum_base_price,\n               sum(l_extendedprice * (1 - l_discount)) AS sum_disc_price,\n               sum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) AS sum_charge,\n               avg(l_quantity) AS avg_qty,\n               avg(l_extendedprice) AS avg_price,\n               avg(l_discount) AS avg_disc,\n               count(*) AS count_order\n        FROM {table}\n        WHERE l_shipdate <= DATE '1998-09-02'\n        GROUP BY l_returnflag, l_linestatus\n        ORDER BY l_returnflag, l_linestatus",
+    "Q6": "SELECT sum(l_extendedprice * l_discount) AS revenue\n        FROM {table}\n        WHERE l_shipdate >= DATE '1994-01-01'\n          AND l_shipdate < DATE '1995-01-01'\n          AND l_discount BETWEEN 0.05 AND 0.07\n          AND l_quantity < 24"
+  }
+}

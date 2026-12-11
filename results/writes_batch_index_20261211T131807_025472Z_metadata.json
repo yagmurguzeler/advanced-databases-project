@@ -1,0 +1,32 @@
+{
+  "status": "complete",
+  "timestamp_utc": "20261211T131807_025472Z",
+  "sizes": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "affected_rows": 100,
+  "insert": "100 real held-out rows after the 1M prefix. One parameterized multi-row INSERT for DuckDB and PostgreSQL, native batch for ClickHouse. SQL construction and ClickHouse metadata lookup excluded.",
+  "postgresql_variants": "Heap without secondary index versus B-tree on (l_orderkey,l_linenumber). Index construction excluded; index maintenance during inserts included.",
+  "update": "Set l_comment on the first 100 primary-key-ordered rows. PostgreSQL and DuckDB UPDATE, ClickHouse ALTER TABLE UPDATE with mutations_sync=1.",
+  "timing": "Client wall time through acknowledged completion including PostgreSQL/DuckDB commit and ClickHouse local mutation completion. Six fresh trials, first excluded.",
+  "excluded": "Scratch copy, SQL construction, parameter flattening, index construction, client metadata lookup, validation and cleanup.",
+  "caveats": "SQL multi-row insertion versus ClickHouse native batch, layouts, durability defaults and transport affect times. PostgreSQL indexed is an additional configuration, not a fourth engine. Legacy ClickHouse mutation path only, not a comparison of all available update methods. Single query thread does not cap all background mutation/merge workers.",
+  "settings": {
+    "duckdb_threads": 1,
+    "clickhouse_max_threads": 1,
+    "clickhouse_async_insert": 0,
+    "postgres_parallel_workers_per_gather": 0,
+    "postgres_jit": "off",
+    "postgres_prepare_threshold": null
+  },
+  "python": "3.9.6",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "versions": {
+    "duckdb": "1.4.4",
+    "clickhouse": "25.8.33.6",
+    "postgresql": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+  }
+}

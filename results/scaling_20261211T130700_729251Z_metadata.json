@@ -1,0 +1,40 @@
+{
+  "status": "complete",
+  "timestamp_utc": "20261211T130700_729251Z",
+  "sizes": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "sampling": "Nested first N lineitem rows ordered by l_orderkey, l_linenumber, from TPC-H SF 0.2. Adapted workload, not official TPC-H.",
+  "measurement": "Client wall time including execute and fetching all results. One warm-up excluded, five measured repetitions; warm data caches allowed.",
+  "settings": {
+    "duckdb_threads": 1,
+    "clickhouse_max_threads": 1,
+    "clickhouse_use_query_cache": 0,
+    "postgres_parallel_workers_per_gather": 0,
+    "postgres_jit": "off",
+    "postgres_prepare_threshold": null
+  },
+  "layouts": "ClickHouse MergeTree ordered by orderkey/linenumber; PostgreSQL heap without secondary indexes; DuckDB native columnar. Not identical physical designs.",
+  "limitations": "Different embedded/HTTP/TCP transport and Docker overhead remain. Validation warms caches. Run without other heavy work. No cold-cache or official TPC-H claims.",
+  "python": "3.9.6",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "queries": {
+    "Q1": "\n        SELECT l_returnflag, l_linestatus,\n               sum(l_quantity) AS sum_qty,\n               sum(l_extendedprice) AS sum_base_price,\n               sum(l_extendedprice * (1 - l_discount)) AS sum_disc_price,\n               sum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) AS sum_charge,\n               avg(l_quantity) AS avg_qty,\n               avg(l_extendedprice) AS avg_price,\n               avg(l_discount) AS avg_disc,\n               count(*) AS count_order\n        FROM {table}\n        WHERE l_shipdate <= DATE '1998-09-02'\n        GROUP BY l_returnflag, l_linestatus\n        ORDER BY l_returnflag, l_linestatus\n    ",
+    "Q6": "\n        SELECT sum(l_extendedprice * l_discount) AS revenue\n        FROM {table}\n        WHERE l_shipdate >= DATE '1994-01-01'\n          AND l_shipdate < DATE '1995-01-01'\n          AND l_discount BETWEEN 0.05 AND 0.07\n          AND l_quantity < 24\n    "
+  },
+  "data_sha256": {
+    "1000": "40331f3f9cace9badd3757593a3d2aee3f33af6b879e142ff6fa84e5a6d3c0dd",
+    "10000": "ab6c4f2a783d8f4d9f276a599fa1c1142294ef380c8ca611443628dd8223e8f4",
+    "100000": "b7cd1db2c2720fe6a6beaeda0fa81fe9b8ca48c278f5729592307ac7508dd314",
+    "1000000": "0acc8c76623d5cd7bafc476eee979f8d839f31379bff549c05a98589ee2bebd0"
+  },
+  "source_lineitem_rows": 1199969,
+  "versions": {
+    "duckdb": "1.4.4",
+    "clickhouse": "25.8.33.6",
+    "postgresql": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+  }
+}

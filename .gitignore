@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.DS_Store
+.env
+data/
+*.duckdb
+*.duckdb.wal
+.duckdb_extensions/
+.matplotlib-cache/
