@@ -109,6 +109,36 @@ durability-equivalent comparison.
 See the [methodology audit](docs/benchmark_methodology_audit.md)
 for detailed evidence, statistical figures, and limitations.
 
+## PostgreSQL Update Execution Analysis
+
+The original write benchmark is complemented by eight
+instrumented PostgreSQL update execution plans covering
+all four dataset sizes, with and without the composite
+B-tree index.
+
+At one million records:
+
+| Diagnostic measurement | Unindexed | Indexed |
+| --- | ---: | ---: |
+| Execution time (ms) | 304.323 | 0.482 |
+| Shared buffer hits + reads | 18,733 | 911 |
+| WAL bytes | 23,567 | 34,847 |
+| Index footprint (MiB) | 0 | 30.094 |
+
+The unindexed configuration uses a sequential scan,
+whereas the indexed configuration uses a bitmap heap
+scan supported by 100 bitmap index scans.
+
+The indexed configuration reports 95.14% fewer buffer
+access events, but generates 47.86% more WAL bytes.
+
+These are single instrumented executions, not repeated
+client-side latency benchmarks. The original repeated
+write measurements remain the principal latency results.
+
+See the [PostgreSQL update execution analysis](docs/postgresql_update_execution.md)
+for execution mechanisms, figures, and limitations.
+
 ## Setup
 
 Requires Python 3.9 or later and Docker Desktop. Python 3.11 or later is recommended for a new environment.
@@ -214,6 +244,22 @@ not historical proof of every original benchmark setting.
 The statistical analysis is descriptive and retains all
 five measured repetitions per configuration.
 
+### PostgreSQL update execution diagnostics
+
+With the validated datasets and database services available:
+
+```bash
+python scripts/capture_postgresql_update_plans.py
+python scripts/plot_postgresql_update_plans.py --source results/postgresql_update_plans/20261212T160545_148492Z
+```
+
+The collector uses fresh scratch tables and retains
+execution plans, buffer and WAL counters, and validation
+results. Original benchmark tables are not updated.
+
+For a new experiment, substitute its completed result
+directory in the plotting command.
+
 ### Repository organization
 
 | Location | Contents |
@@ -227,7 +273,8 @@ five measured repetitions per configuration.
 | `results/query_plans/` | Execution plans, query logs, and runtime statistics |
 | `results/statistics/` | Descriptive statistics and reproduction comparisons |
 | `results/methodology_audit/` | Dataset integrity and configuration evidence |
-| `figures/` | Write, storage, projection, execution, and statistical figures |
+| `results/postgresql_update_plans/` | Indexed and unindexed update execution diagnostics |
+| `figures/` | Write, storage, projection, execution, statistical, and update diagnostic figures |
 | `data/` | Local generated datasets and preliminary smoke tests; ignored by Git |
 
 The original analytical and write benchmark results are retained
@@ -240,6 +287,7 @@ experiments.
 - [Technical foundations and original benchmarks](docs/technical_notes.md)
 - [Physical storage and query execution](docs/storage_and_execution.md)
 - [Methodology audit and statistical robustness](docs/benchmark_methodology_audit.md)
+- [PostgreSQL update execution and index trade-offs](docs/postgresql_update_execution.md)
 - [Independent scaling reproduction](results/reproduction/20261212T104700_697597Z/)
 
 ## References

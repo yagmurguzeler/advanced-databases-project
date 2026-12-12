@@ -198,7 +198,7 @@ DuckDB provides the lowest measured analytical latency and smallest million-row 
 
 ClickHouse combines compression, selective column access and sparse-index pruning with low native batch-insert latency in the original benchmark. HTTP overhead, part layout, sorting-key selection and background merges influence behavior. Its original synchronous ALTER TABLE UPDATE result describes that mutation method, not every available update mechanism.
 
-PostgreSQL remains competitive for some small analytical queries and supports efficient targeted updates with an appropriate B-tree in the original write benchmark. Its unindexed heap baseline consumes more storage and scans complete heap pages even for narrow projections. The indexed update access path was not captured in these additional analytical plans.
+PostgreSQL remains competitive for some small analytical queries and supports efficient targeted updates with an appropriate B-tree in the original write benchmark. Its unindexed heap baseline consumes more storage and scans complete heap pages even for narrow projections. The indexed update access path is outside the scope of these analytical plans but is examined separately in the [PostgreSQL update execution analysis](postgresql_update_execution.md).
 
 The findings support workload-specific physical design: columnar organization and compression benefit analytical scans, sorting keys determine opportunities for granule pruning, and record-location and write mechanisms matter for targeted updates. No system is universally superior.
 

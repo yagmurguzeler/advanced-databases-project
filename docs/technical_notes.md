@@ -103,7 +103,7 @@ Between 100,000 and 1,000,000 records, PostgreSQL's Q1 time rises from 38.918 ms
 | Insert 100 records | 78.145 | 2.941 | 6.822 | 6.820 |
 | Update 100 records | 5.097 | 98.295 | 317.793 | 2.216 |
 
-The indexed PostgreSQL update is approximately 143 times faster than its unindexed counterpart in this run. The indexed configuration changes how target records can be located. Query plans have not yet been captured, so the exact access path should be confirmed with `EXPLAIN` before making a plan-level claim.
+The indexed PostgreSQL update is approximately 143 times faster than its unindexed counterpart in this run. The indexed configuration changes how target records can be located. The supplementary [PostgreSQL update execution analysis](postgresql_update_execution.md) confirms that the unindexed configuration uses a sequential scan, whereas the indexed configuration uses a bitmap heap scan supported by 100 bitmap index scans. These diagnostic observations complement rather than replace the repeated latency measurements.
 
 DuckDB's insert latency remains around 78–85 ms across the tested table sizes. Its parameterized statement contains 100 complete records. Python value conversion, statement processing, execution, and commit all contribute to the measured time; this experiment does not isolate those components. It therefore does not measure DuckDB's maximum bulk-ingestion throughput.
 
@@ -117,6 +117,16 @@ DuckDB's insert latency remains around 78–85 ms across the tested table sizes.
 The matching `_raw.csv` files retain individual trial timings. Earlier smoke tests and the original write method are separate experiments and should not be pooled with these runs.
 
 ## 6. Interpretation and Limitations
+
+The supplementary [PostgreSQL update execution analysis](postgresql_update_execution.md)
+captures actual indexed and unindexed update plans across
+all four dataset sizes. It provides evidence of sequential
+scans, bitmap index access, buffer activity, WAL generation,
+and additional B-tree storage requirements.
+
+These single instrumented executions help explain the
+original repeated write benchmark but do not replace its
+latency measurements.
 
 The supplementary [methodology audit](benchmark_methodology_audit.md)
 independently verifies the canonical dataset prefixes, cross-engine
@@ -136,4 +146,4 @@ They do not isolate columnar layout as the sole cause. Embedded versus client/se
 
 The original analytical workload has two single-table queries. The additional experiments extend the investigation with storage measurements, five projection workloads, and two selective-filter workloads. The project still does not evaluate joins, concurrent clients, sustained ingestion, distributed scaling, or performance beyond one million tested records. Compression and vectorization explain relevant architectural choices, but their individual contributions cannot be fully isolated by the current experimental design.
 
-The additional [physical storage and query execution study](storage_and_execution.md) provides analytical execution plans, additional query workloads, and the hardware and Docker resource configuration for the independent reproduction and extension experiments. The indexed PostgreSQL update access path remains outside the collected analytical execution evidence. All results should be presented with their recorded settings, measurement boundaries, and variability rather than as a universal ranking.
+The additional [physical storage and query execution study](storage_and_execution.md) provides analytical execution plans, additional query workloads, and the hardware and Docker resource configuration for the independent reproduction and extension experiments. The indexed PostgreSQL update access path is investigated separately in the supplementary update execution study, which also examines buffer activity, WAL generation, and index storage overhead. All results should be presented with their recorded settings, measurement boundaries, and variability rather than as a universal ranking.

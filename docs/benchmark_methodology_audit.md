@@ -76,7 +76,7 @@ All 24 original analytical mean ranks were reproduced across the eight query-siz
 
 ![Analytical reproduction](../figures/statistics/20261212T155333_396202Z/analytical_reproduction_1m.png)
 
-The indexed PostgreSQL update at one million rows achieved a mean speedup of 143.43x relative to the unindexed configuration despite CV of 49.12%. The median comparison also shows a large advantage (approximately 172x). Update execution plans are needed to explain the access path; timing alone does not establish its mechanism.
+The indexed PostgreSQL update at one million rows achieved a mean speedup of 143.43x relative to the unindexed configuration despite CV of 49.12%. The median comparison also shows a large advantage (approximately 172x). Timing alone does not establish the access mechanism. The supplementary [PostgreSQL update execution analysis](postgresql_update_execution.md) now provides direct execution-plan evidence for both configurations.
 
 These results are descriptive, not tests of statistical significance. Five measured repetitions cannot establish universal performance rankings, and the independent environments are not pooled. The reproduction covers analytical Q1/Q6, not the write or projection workloads.
 
