@@ -1,0 +1,53 @@
+Expression ((Project names + Projection))
+Header: matching_rows UInt64
+        revenue Decimal(38, 2)
+Actions: INPUT : 0 -> count() UInt64 : 0
+         INPUT : 1 -> sum(__table1.l_extendedprice) Decimal(38, 2) : 1
+         ALIAS count() :: 0 -> matching_rows UInt64 : 2
+         ALIAS sum(__table1.l_extendedprice) :: 1 -> revenue Decimal(38, 2) : 0
+Positions: 2 0
+  Aggregating
+  Header: count() UInt64
+          sum(__table1.l_extendedprice) Decimal(38, 2)
+  Keys:
+  Aggregates:
+      count()
+        Function: count() → UInt64
+        Arguments: none
+      sum(__table1.l_extendedprice)
+        Function: sum(Decimal(15, 2)) → Decimal(38, 2)
+        Arguments: __table1.l_extendedprice
+  Skip merging: 0
+    Expression (Before GROUP BY)
+    Header: __table1.l_extendedprice Decimal(15, 2)
+    Actions: INPUT :: 0 -> __table1.l_extendedprice Decimal(15, 2) : 0
+    Positions: 0
+      Expression ((WHERE + Change column names to column identifiers))
+      Header: __table1.l_extendedprice Decimal(15, 2)
+      Actions: INPUT : 0 -> l_extendedprice Decimal(15, 2) : 0
+               INPUT :: 1 -> l_orderkey Int64 : 1
+               ALIAS l_extendedprice :: 0 -> __table1.l_extendedprice Decimal(15, 2) : 2
+      Positions: 2
+        ReadFromMergeTree (benchmark.scale_lineitem_1000000)
+        Header: l_orderkey Int64
+                l_extendedprice Decimal(15, 2)
+        ReadType: Default
+        Parts: 1
+        Granules: 2
+        Prewhere info
+        Need filter: 1
+          Prewhere filter
+          Prewhere filter column: lessOrEquals(__table1.l_orderkey, 10052_UInt16) (removed)
+          Actions: INPUT : 0 -> l_orderkey Int64 : 0
+                   COLUMN Const(UInt16) -> 10052_UInt16 UInt16 : 1
+                   FUNCTION lessOrEquals(l_orderkey : 0, 10052_UInt16 :: 1) -> lessOrEquals(__table1.l_orderkey, 10052_UInt16) UInt8 : 2
+          Positions: 0 2
+        Indexes:
+          PrimaryKey
+            Keys:
+              l_orderkey
+            Condition: (l_orderkey in (-Inf, 10052])
+            Parts: 1/8
+            Granules: 2/100
+            Search Algorithm: binary search
+            Ranges: 1

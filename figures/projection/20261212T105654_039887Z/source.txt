@@ -1,0 +1,7 @@
+Source: results/projection/20261212T105654_039887Z
+Six repetitions; first excluded.
+Mean of five measured executions.
+Error bars: sample standard deviation.
+Speedups and normalized ratios use mean latency.
+Projection width also changes aggregation work.
+No observations selectively excluded.

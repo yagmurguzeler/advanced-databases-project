@@ -2,7 +2,7 @@
 
 **INFO-H415 — Advanced Databases**
 
-A comparative study of DuckDB and ClickHouse for analytical workloads, with PostgreSQL as a row-oriented baseline. The project examines query performance, small batch inserts, and targeted updates as data volume increases.
+A comparative study of DuckDB and ClickHouse for analytical workloads, with PostgreSQL as a row-oriented baseline. The project examines query performance, small batch inserts, targeted updates, physical storage efficiency, column projection, and query execution mechanisms as data volume increases.
 
 ## Team
 
@@ -31,6 +31,49 @@ The workload uses data from the TPC-H generator provided by DuckDB. Four nested 
 Each operation runs six times. The first run is excluded; the remaining five determine the mean and sample standard deviation. Query results and affected records are validated across systems. Write trials use fresh table copies, with setup and validation excluded from timing.
 
 These are adapted TPC-H experiments, not official TPC-H benchmark results. Measurements include client overhead, and the systems use different deployment models and physical layouts. ClickHouse updates use `ALTER TABLE UPDATE` with local completion awaited.
+
+## Additional Experiments
+
+The original analytical and write benchmarks are complemented by
+three additional investigations:
+
+- **Physical storage and compression:** storage footprints across
+  all four dataset sizes, DuckDB segment compression methods,
+  and ClickHouse table-level and column-level compression statistics.
+- **Column projection:** five nested workloads accessing 1, 2, 4,
+  8, and 16 attributes, evaluated across all four dataset sizes.
+- **Execution analysis:** execution plans and runtime diagnostics
+  for nine workloads, including a comparison of sorting-key and
+  non-sorting-key predicates with approximately equal selectivity.
+
+The original analytical scaling benchmark was also independently
+reproduced. All four dataset checksums matched, and the relative
+engine rankings were reproduced for every query and dataset size.
+
+### Selected Findings
+
+At one million records:
+
+| Measurement | DuckDB | ClickHouse | PostgreSQL |
+| --- | ---: | ---: | ---: |
+| Measured storage footprint (MiB) | 26.75 | 45.58 | 144.20 |
+| One-column projection mean (ms) | 0.777 | 6.091 | 43.783 |
+| Sixteen-column projection mean (ms) | 35.973 | 78.189 | 277.996 |
+
+DuckDB and ClickHouse have measured storage footprints 81.45%
+and 68.39% smaller than the unindexed PostgreSQL baseline,
+respectively.
+
+ClickHouse reports 94.83% less logical read volume for the
+one-column projection than for the sixteen-column projection.
+
+For two predicates matching approximately 1% of the records,
+the sorting-key predicate selects only 2 of 100 recorded
+granules, while the non-sorting-key predicate selects all 100.
+
+These results describe the tested configurations. Storage
+measurement boundaries, deployment models, physical layouts,
+and execution mechanisms differ between systems.
 
 ## Setup
 
@@ -82,6 +125,59 @@ python scripts/plot_results.py
 ```
 
 Raw timings, summaries, and run metadata are saved in `results/`. Data files are stored in `data/`. The `scripts` directory also contains the initial connection, loading, and comparison experiments.
+
+### Additional experiments
+
+After preparing the validated datasets with `run_scaling.py`:
+
+```bash
+python scripts/benchmark_storage.py
+python scripts/benchmark_projection.py
+python scripts/capture_query_plans.py
+```
+
+The scripts create timestamped result directories.
+
+To reproduce the figures associated with the saved experiments:
+
+```bash
+python scripts/plot_storage.py --source results/storage/20261212T105133_145151Z
+python scripts/plot_projection.py --source results/projection/20261212T105654_039887Z
+python scripts/plot_query_plans.py --source results/query_plans/20261212T110613_843663Z
+```
+
+For new experiments, substitute the corresponding completed
+result directory in the plotting commands.
+
+The execution collector checks its query definitions against
+the committed reference metadata. Its runtime measurements
+are diagnostic observations rather than repeated latency
+benchmarks.
+
+### Repository organization
+
+| Location | Contents |
+| --- | --- |
+| `docs/` | Project plan and technical documentation |
+| `scripts/` | Dataset preparation, benchmarks, execution analysis, and plotting |
+| `results/` | Original analytical and write benchmark evidence |
+| `results/reproduction/` | Independent reproduction of the analytical scaling benchmark |
+| `results/storage/` | Physical storage and compression measurements |
+| `results/projection/` | Projection benchmark observations and summaries |
+| `results/query_plans/` | Execution plans, query logs, and runtime statistics |
+| `figures/` | Write, storage, projection, and execution analysis figures |
+| `data/` | Local generated datasets and preliminary smoke tests; ignored by Git |
+
+The original analytical and write benchmark results are retained
+separately from the independent reproduction and additional
+experiments.
+
+### Documentation
+
+- [Project plan](docs/plan.md)
+- [Technical foundations and original benchmarks](docs/technical_notes.md)
+- [Physical storage and query execution](docs/storage_and_execution.md)
+- [Independent scaling reproduction](results/reproduction/20261212T104700_697597Z/)
 
 ## References
 

@@ -1,0 +1,5 @@
+Source: results/storage/20261212T105133_145151Z
+Measurement boundaries:
+DuckDB: Checkpointed standalone database file minus empty database baseline.
+ClickHouse: Sum of bytes_on_disk for active parts.
+PostgreSQL: pg_total_relation_size for unindexed benchmark relations.

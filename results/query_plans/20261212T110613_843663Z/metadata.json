@@ -1,0 +1,95 @@
+{
+  "status": "complete",
+  "timestamp_utc": "20261212T110613_843663Z",
+  "dataset_rows": 1000000,
+  "table": "scale_lineitem_1000000",
+  "python": "3.12.14",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "processor": "arm",
+  "reference_metadata": "results/scaling_20261211T130700_729251Z_metadata.json",
+  "projection_reference": "results/projection/20261212T105654_039887Z",
+  "reference_data_sha256": "0acc8c76623d5cd7bafc476eee979f8d839f31379bff549c05a98589ee2bebd0",
+  "queries": {
+    "Q1": "SELECT l_returnflag, l_linestatus,\n               sum(l_quantity) AS sum_qty,\n               sum(l_extendedprice) AS sum_base_price,\n               sum(l_extendedprice * (1 - l_discount)) AS sum_disc_price,\n               sum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) AS sum_charge,\n               avg(l_quantity) AS avg_qty,\n               avg(l_extendedprice) AS avg_price,\n               avg(l_discount) AS avg_disc,\n               count(*) AS count_order\n        FROM scale_lineitem_1000000\n        WHERE l_shipdate <= DATE '1998-09-02'\n        GROUP BY l_returnflag, l_linestatus\n        ORDER BY l_returnflag, l_linestatus",
+    "Q6": "SELECT sum(l_extendedprice * l_discount) AS revenue\n        FROM scale_lineitem_1000000\n        WHERE l_shipdate >= DATE '1994-01-01'\n          AND l_shipdate < DATE '1995-01-01'\n          AND l_discount BETWEEN 0.05 AND 0.07\n          AND l_quantity < 24",
+    "P1": "SELECT SUM(l_extendedprice) AS a0 FROM scale_lineitem_1000000",
+    "P2": "SELECT SUM(l_extendedprice) AS a0, SUM(l_quantity) AS a1 FROM scale_lineitem_1000000",
+    "P4": "SELECT SUM(l_extendedprice) AS a0, SUM(l_quantity) AS a1, SUM(l_discount) AS a2, SUM(l_tax) AS a3 FROM scale_lineitem_1000000",
+    "P8": "SELECT SUM(l_extendedprice) AS a0, SUM(l_quantity) AS a1, SUM(l_discount) AS a2, SUM(l_tax) AS a3, SUM(l_orderkey) AS a4, SUM(l_partkey) AS a5, SUM(l_suppkey) AS a6, SUM(l_linenumber) AS a7 FROM scale_lineitem_1000000",
+    "P16": "SELECT SUM(l_extendedprice) AS a0, SUM(l_quantity) AS a1, SUM(l_discount) AS a2, SUM(l_tax) AS a3, SUM(l_orderkey) AS a4, SUM(l_partkey) AS a5, SUM(l_suppkey) AS a6, SUM(l_linenumber) AS a7, SUM(EXTRACT(YEAR FROM l_shipdate)) AS a8, SUM(EXTRACT(YEAR FROM l_commitdate)) AS a9, SUM(EXTRACT(YEAR FROM l_receiptdate)) AS a10, SUM(LENGTH(l_returnflag)) AS a11, SUM(LENGTH(l_linestatus)) AS a12, SUM(LENGTH(l_shipinstruct)) AS a13, SUM(LENGTH(l_shipmode)) AS a14, SUM(LENGTH(l_comment)) AS a15 FROM scale_lineitem_1000000",
+    "F_KEY": "SELECT COUNT(*) AS matching_rows, SUM(l_extendedprice) AS revenue FROM scale_lineitem_1000000 WHERE l_orderkey <= 10052",
+    "F_DATE": "SELECT COUNT(*) AS matching_rows, SUM(l_extendedprice) AS revenue FROM scale_lineitem_1000000 WHERE l_shipdate <= DATE '1992-03-17'"
+  },
+  "filters": {
+    "F_KEY": {
+      "predicate": "l_orderkey <= 10052",
+      "expected_count": 10005,
+      "selectivity_pct": 1.0005
+    },
+    "F_DATE": {
+      "predicate": "l_shipdate <= DATE '1992-03-17'",
+      "expected_count": 10208,
+      "selectivity_pct": 1.0208
+    }
+  },
+  "settings": {
+    "duckdb": {
+      "threads": 1,
+      "memory_limit": "1GB",
+      "read_only": true
+    },
+    "clickhouse": {
+      "max_threads": 1,
+      "use_query_cache": 0
+    },
+    "postgresql": {
+      "max_parallel_workers_per_gather": 0,
+      "jit": "off",
+      "prepare_threshold": null,
+      "read_only": true
+    }
+  },
+  "methodology": [
+    "Single diagnostic execution per captured plan.",
+    "Nine workloads at one million rows.",
+    "Cross-engine aggregate validation.",
+    "ClickHouse runtime logs matched by unique comments.",
+    "PostgreSQL runtime summary derived from JSON plans.",
+    "Missing profile events are not replaced with zero."
+  ],
+  "limitations": [
+    "Not a repeated latency benchmark.",
+    "EXPLAIN ANALYZE introduces instrumentation overhead.",
+    "PostgreSQL text and JSON plans are separate executions.",
+    "ClickHouse static plans and runtime logs are separate executions.",
+    "Logical read bytes are not physical disk bytes.",
+    "PostgreSQL buffer accesses are not physical disk reads.",
+    "Filter predicates differ in data type and distribution.",
+    "Existing validated tables reused; full digests not recomputed.",
+    "Background merges may change ClickHouse part layout."
+  ],
+  "completed_queries": [
+    "Q1",
+    "Q6",
+    "P1",
+    "P2",
+    "P4",
+    "P8",
+    "P16",
+    "F_KEY",
+    "F_DATE"
+  ],
+  "versions": {
+    "duckdb": "1.4.4",
+    "clickhouse": "25.8.33.6",
+    "postgresql": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+  },
+  "postgresql_block_size": 8192,
+  "validated_row_counts": {
+    "DuckDB": 1000000,
+    "ClickHouse": 1000000,
+    "PostgreSQL": 1000000
+  },
+  "postgresql_indexes": 0,
+  "query_count": 9
+}

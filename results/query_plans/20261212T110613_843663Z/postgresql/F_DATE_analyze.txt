@@ -1,0 +1,11 @@
+Aggregate  (cost=30998.63..30998.64 rows=1 width=40) (actual time=35.293..35.294 rows=1 loops=1)
+  Output: count(*), sum(l_extendedprice)
+  Buffers: shared hit=5280 read=13168
+  ->  Seq Scan on public.scale_lineitem_1000000  (cost=0.00..30948.00 rows=10125 width=8) (actual time=0.064..34.842 rows=10208 loops=1)
+        Output: l_orderkey, l_partkey, l_suppkey, l_linenumber, l_quantity, l_extendedprice, l_discount, l_tax, l_returnflag, l_linestatus, l_shipdate, l_commitdate, l_receiptdate, l_shipinstruct, l_shipmode, l_comment
+        Filter: (scale_lineitem_1000000.l_shipdate <= '1992-03-17'::date)
+        Rows Removed by Filter: 989792
+        Buffers: shared hit=5280 read=13168
+Settings: max_parallel_workers_per_gather = '0', jit = 'off'
+Planning Time: 0.032 ms
+Execution Time: 35.307 ms

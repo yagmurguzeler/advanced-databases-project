@@ -1,0 +1,30 @@
+physical_plan
+┌───────────────────────────┐
+│    UNGROUPED_AGGREGATE    │
+│    ────────────────────   │
+│        Aggregates:        │
+│    sum_no_overflow(#0)    │
+│    sum_no_overflow(#1)    │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│      l_extendedprice      │
+│         l_quantity        │
+│                           │
+│      ~1,000,000 rows      │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         SEQ_SCAN          │
+│    ────────────────────   │
+│           Table:          │
+│   scale_lineitem_1000000  │
+│                           │
+│   Type: Sequential Scan   │
+│                           │
+│        Projections:       │
+│      l_extendedprice      │
+│         l_quantity        │
+│                           │
+│      ~1,000,000 rows      │
+└───────────────────────────┘
