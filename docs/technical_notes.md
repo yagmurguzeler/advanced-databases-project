@@ -118,6 +118,18 @@ The matching `_raw.csv` files retain individual trial timings. Earlier smoke tes
 
 ## 6. Interpretation and Limitations
 
+The supplementary [methodology audit](benchmark_methodology_audit.md)
+independently verifies the canonical dataset prefixes, cross-engine
+data integrity, current database configurations, and descriptive
+statistics for the original benchmarks, analytical reproduction,
+and projection experiments.
+
+The audit supports the robustness of the principal analytical
+rankings while documenting timing variability and differences
+in memory configuration, deployment, and write durability.
+These differences limit causal attribution of performance
+advantages solely to row-oriented or column-oriented storage.
+
 The measurements support a workload-specific assessment: DuckDB performed well for local analytical queries, ClickHouse had low latency for its native 100-record insert batch, and indexed PostgreSQL performed well for targeted comment updates.
 
 They do not isolate columnar layout as the sole cause. Embedded versus client/server execution, HTTP versus TCP transport, Docker, data types, statement processing, physical ordering, and durability defaults differ. A PostgreSQL index is a separate configuration, not an additional database engine. A fixed batch of 100 writes also becomes a smaller fraction of the table as table size increases.

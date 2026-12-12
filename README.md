@@ -2,7 +2,7 @@
 
 **INFO-H415 — Advanced Databases**
 
-A comparative study of DuckDB and ClickHouse for analytical workloads, with PostgreSQL as a row-oriented baseline. The project examines query performance, small batch inserts, targeted updates, physical storage efficiency, column projection, and query execution mechanisms as data volume increases.
+A comparative study of DuckDB and ClickHouse for analytical workloads, with PostgreSQL as a row-oriented baseline. The project examines query performance, small batch inserts, targeted updates, physical storage efficiency, column projection, and query execution mechanisms as data volume increases. Dataset integrity, experimental configuration, and statistical robustness are examined through reproducible methodology audits.
 
 ## Team
 
@@ -74,6 +74,40 @@ granules, while the non-sorting-key predicate selects all 100.
 These results describe the tested configurations. Storage
 measurement boundaries, deployment models, physical layouts,
 and execution mechanisms differ between systems.
+
+## Methodology and Statistical Robustness
+
+The experimental methodology was independently audited to
+verify dataset integrity, database configuration, and the
+robustness of the observed performance rankings.
+
+- All four dataset sizes match the intended canonical
+  TPC-H prefixes, the three database systems, and the
+  original committed SHA-256 reference digests.
+- The canonical source contains 1,199,969 records with
+  no duplicate composite key groups.
+- All 140 benchmark configurations and 700 measured
+  observations were independently validated against
+  their saved summaries.
+- Mean and median performance rankings agree for
+  136 of 140 configurations.
+- All 24 analytical configuration ranks were reproduced
+  in an independent execution of the scaling benchmark.
+- 31 of 140 configurations have a coefficient of
+  variation of at least 20%. All measured observations
+  are retained.
+
+The configuration audit confirms the intended analytical
+session controls but also identifies differences in
+deployment, memory configuration, physical organization,
+and write durability policies.
+
+Consequently, the results describe the tested database
+configurations rather than a fully resource-matched or
+durability-equivalent comparison.
+
+See the [methodology audit](docs/benchmark_methodology_audit.md)
+for detailed evidence, statistical figures, and limitations.
 
 ## Setup
 
@@ -154,6 +188,32 @@ the committed reference metadata. Its runtime measurements
 are diagnostic observations rather than repeated latency
 benchmarks.
 
+### Methodology audits and statistical analysis
+
+With the validated benchmark datasets and database
+services available:
+
+```bash
+python scripts/audit_dataset_integrity.py
+python scripts/audit_database_configuration.py
+```
+
+The statistical analysis uses the committed reference
+benchmark files and does not require database connections:
+
+```bash
+python scripts/analyze_benchmark_statistics.py
+python scripts/plot_benchmark_statistics.py --source results/statistics/20261212T155333_396202Z
+```
+
+To plot a newly generated statistical analysis, substitute
+its completed result directory.
+
+The configuration audit records the current environment,
+not historical proof of every original benchmark setting.
+The statistical analysis is descriptive and retains all
+five measured repetitions per configuration.
+
 ### Repository organization
 
 | Location | Contents |
@@ -165,7 +225,9 @@ benchmarks.
 | `results/storage/` | Physical storage and compression measurements |
 | `results/projection/` | Projection benchmark observations and summaries |
 | `results/query_plans/` | Execution plans, query logs, and runtime statistics |
-| `figures/` | Write, storage, projection, and execution analysis figures |
+| `results/statistics/` | Descriptive statistics and reproduction comparisons |
+| `results/methodology_audit/` | Dataset integrity and configuration evidence |
+| `figures/` | Write, storage, projection, execution, and statistical figures |
 | `data/` | Local generated datasets and preliminary smoke tests; ignored by Git |
 
 The original analytical and write benchmark results are retained
@@ -177,6 +239,7 @@ experiments.
 - [Project plan](docs/plan.md)
 - [Technical foundations and original benchmarks](docs/technical_notes.md)
 - [Physical storage and query execution](docs/storage_and_execution.md)
+- [Methodology audit and statistical robustness](docs/benchmark_methodology_audit.md)
 - [Independent scaling reproduction](results/reproduction/20261212T104700_697597Z/)
 
 ## References

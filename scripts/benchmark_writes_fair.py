@@ -68,7 +68,7 @@ def run_one(engine, con, ch, pg, base, scratch, operation, held_out, selected, p
         start = perf_counter()
         if operation == 'insert_100':
             if engine == 'DuckDB':
-                # Explicit commit is inside timing, matching PostgreSQL COPY.
+                # Explicit commit is timed, as is PostgreSQL's autocommit INSERT.
                 con.execute('BEGIN')
                 try:
                     con.execute(insert_sql, parameters)
