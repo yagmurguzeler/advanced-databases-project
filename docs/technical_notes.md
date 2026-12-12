@@ -43,7 +43,7 @@ ENGINE = MergeTree
 ORDER BY (l_orderkey, l_linenumber)
 ```
 
-This sorting expression determines record order within each part. When no separate primary key is specified, the sorting key also supplies the sparse primary index. That index helps identify ranges that may contain matching records; it does not enforce unique keys. Our order favors identifying order lines, while Q1 and Q6 filter on other attributes. It is not a query-specific tuning study. [MergeTree organization](https://github.com/ClickHouse/ClickHouse/blob/master/docs/get-started/quickstarts/create-your-first-mergetree-table.mdx), [ClickHouse primary index](https://github.com/ClickHouse/docs-reference/blob/master/docs/en/development/architecture.md)
+This sorting expression determines record order within each part. When no separate primary key is specified, the sorting key also supplies the sparse primary index. That index helps identify ranges that may contain matching records; it does not enforce unique keys. Our order favors identifying order lines, while Q1 and Q6 filter on other attributes. The original benchmark is not a query-specific tuning study. A subsequent [controlled sorting-key experiment](clickhouse_sorting_keys.md) evaluates an alternative ship-date-oriented layout and verifies the main pruning advantages under fixed granularity. [MergeTree organization](https://github.com/ClickHouse/ClickHouse/blob/master/docs/get-started/quickstarts/create-your-first-mergetree-table.mdx), [ClickHouse primary index](https://github.com/ClickHouse/docs-reference/blob/master/docs/en/development/architecture.md)
 
 Inserts use synchronous native batches. Updates use `ALTER TABLE ... UPDATE` with `mutations_sync = 1`, so timing includes completion on the local server. This measures the mutation method chosen by our scripts, rather than every update strategy available in ClickHouse. [Synchronous mutations](https://clickhouse.com/blog/handling-updates-and-deletes-in-clickhouse)
 
@@ -103,7 +103,7 @@ Between 100,000 and 1,000,000 records, PostgreSQL's Q1 time rises from 38.918 ms
 | Insert 100 records | 78.145 | 2.941 | 6.822 | 6.820 |
 | Update 100 records | 5.097 | 98.295 | 317.793 | 2.216 |
 
-The indexed PostgreSQL update is approximately 143 times faster than its unindexed counterpart in this run. The indexed configuration changes how target records can be located. Query plans have not yet been captured, so the exact access path should be confirmed with `EXPLAIN` before making a plan-level claim.
+The indexed PostgreSQL update is approximately 143 times faster than its unindexed counterpart in this run. The indexed configuration changes how target records can be located. The supplementary [PostgreSQL update execution analysis](postgresql_update_execution.md) confirms that the unindexed configuration uses a sequential scan, whereas the indexed configuration uses a bitmap heap scan supported by 100 bitmap index scans. These diagnostic observations complement rather than replace the repeated latency measurements.
 
 DuckDB's insert latency remains around 78–85 ms across the tested table sizes. Its parameterized statement contains 100 complete records. Python value conversion, statement processing, execution, and commit all contribute to the measured time; this experiment does not isolate those components. It therefore does not measure DuckDB's maximum bulk-ingestion throughput.
 
@@ -118,10 +118,32 @@ The matching `_raw.csv` files retain individual trial timings. Earlier smoke tes
 
 ## 6. Interpretation and Limitations
 
+The supplementary [PostgreSQL update execution analysis](postgresql_update_execution.md)
+captures actual indexed and unindexed update plans across
+all four dataset sizes. It provides evidence of sequential
+scans, bitmap index access, buffer activity, WAL generation,
+and additional B-tree storage requirements.
+
+These single instrumented executions help explain the
+original repeated write benchmark but do not replace its
+latency measurements.
+
+The supplementary [methodology audit](benchmark_methodology_audit.md)
+independently verifies the canonical dataset prefixes, cross-engine
+data integrity, current database configurations, and descriptive
+statistics for the original benchmarks, analytical reproduction,
+and projection experiments.
+
+The audit supports the robustness of the principal analytical
+rankings while documenting timing variability and differences
+in memory configuration, deployment, and write durability.
+These differences limit causal attribution of performance
+advantages solely to row-oriented or column-oriented storage.
+
 The measurements support a workload-specific assessment: DuckDB performed well for local analytical queries, ClickHouse had low latency for its native 100-record insert batch, and indexed PostgreSQL performed well for targeted comment updates.
 
 They do not isolate columnar layout as the sole cause. Embedded versus client/server execution, HTTP versus TCP transport, Docker, data types, statement processing, physical ordering, and durability defaults differ. A PostgreSQL index is a separate configuration, not an additional database engine. A fixed batch of 100 writes also becomes a smaller fraction of the table as table size increases.
 
 The original analytical workload has two single-table queries. The additional experiments extend the investigation with storage measurements, five projection workloads, and two selective-filter workloads. The project still does not evaluate joins, concurrent clients, sustained ingestion, distributed scaling, or performance beyond one million tested records. Compression and vectorization explain relevant architectural choices, but their individual contributions cannot be fully isolated by the current experimental design.
 
-The additional [physical storage and query execution study](storage_and_execution.md) provides analytical execution plans, additional query workloads, and the hardware and Docker resource configuration for the independent reproduction and extension experiments. The indexed PostgreSQL update access path remains outside the collected analytical execution evidence. All results should be presented with their recorded settings, measurement boundaries, and variability rather than as a universal ranking.
+The additional [physical storage and query execution study](storage_and_execution.md) provides analytical execution plans, additional query workloads, and the hardware and Docker resource configuration for the independent reproduction and extension experiments. The indexed PostgreSQL update access path is investigated separately in the supplementary update execution study, which also examines buffer activity, WAL generation, and index storage overhead. All results should be presented with their recorded settings, measurement boundaries, and variability rather than as a universal ranking.

@@ -1,0 +1,705 @@
+{
+  "status": "complete",
+  "timestamp_utc": "20261212T155841_598241Z",
+  "scope": "Live configuration snapshot, not historical proof. Session controls explicitly applied for analytical audit; no benchmark timings.",
+  "host": {
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.14",
+    "logical_cpus": 18,
+    "packages": {
+      "duckdb": "1.4.4",
+      "psycopg": "3.2.13",
+      "clickhouse-connect": "0.15.1",
+      "matplotlib": "3.11.2"
+    },
+    "hardware": {
+      "status": "ok",
+      "output": "hw.model: Mac17,8\nhw.physicalcpu: 18\nhw.logicalcpu: 18\nhw.memsize: 25769803776\nmachdep.cpu.brand_string: Apple M5 Pro"
+    },
+    "os": {
+      "status": "ok",
+      "output": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.3\nBuildVersion:\t\t25G342"
+    },
+    "docker": {
+      "status": "ok",
+      "output": "Architecture=aarch64 CPUs=18 MemoryBytes=8317267968"
+    },
+    "container_limits": {
+      "status": "ok",
+      "output": "/adb-postgres Memory=0 NanoCPUs=0 CPUQuota=0 CPUPeriod=0 CPUSet=\n/adb-clickhouse Memory=0 NanoCPUs=0 CPUQuota=0 CPUPeriod=0 CPUSet="
+    }
+  },
+  "duckdb": {
+    "version": "1.4.4",
+    "settings": [
+      {
+        "name": "access_mode",
+        "value": "read_only"
+      },
+      {
+        "name": "checkpoint_threshold",
+        "value": "16.0 MiB"
+      },
+      {
+        "name": "default_block_size",
+        "value": "262144"
+      },
+      {
+        "name": "force_compression",
+        "value": "Auto"
+      },
+      {
+        "name": "memory_limit",
+        "value": "953.6 MiB"
+      },
+      {
+        "name": "preserve_insertion_order",
+        "value": "true"
+      },
+      {
+        "name": "threads",
+        "value": "1"
+      },
+      {
+        "name": "wal_autocheckpoint",
+        "value": "16.0 MiB"
+      }
+    ],
+    "schema": [
+      {
+        "column_name": "l_orderkey",
+        "column_type": "BIGINT",
+        "null": "YES",
+        "key": null,
+        "default": null,
+        "extra": null
+      },
+      {
+        "column_name": "l_partkey",
+        "column_type": "BIGINT",
+        "null": "YES",
+        "key": null,
+        "default": null,
+        "extra": null
+      },
+      {
+        "column_name": "l_suppkey",
+        "column_type": "BIGINT",
+        "null": "YES",
+        "key": null,
+        "default": null,
+        "extra": null
+      },
+      {
+        "column_name": "l_linenumber",
+        "column_type": "BIGINT",
+        "null": "YES",
+        "key": null,
+        "default": null,
+        "extra": null
+      },
+      {
+        "column_name": "l_quantity",
+        "column_type": "DECIMAL(15,2)",
+        "null": "YES",
+        "key": null,
+        "default": null,
+        "extra": null
+      },
+      {
+        "column_name": "l_extendedprice",
+        "column_type": "DECIMAL(15,2)",
+        "null": "YES",
+        "key": null,
+        "default": null,
+        "extra": null
+      },
+      {
+        "column_name": "l_discount",
+        "column_type": "DECIMAL(15,2)",
+        "null": "YES",
+        "key": null,
+        "default": null,
+        "extra": null
+      },
+      {
+        "column_name": "l_tax",
+        "column_type": "DECIMAL(15,2)",
+        "null": "YES",
+        "key": null,
+        "default": null,
+        "extra": null
+      },
+      {
+        "column_name": "l_returnflag",
+        "column_type": "VARCHAR",
+        "null": "YES",
+        "key": null,
+        "default": null,
+        "extra": null
+      },
+      {
+        "column_name": "l_linestatus",
+        "column_type": "VARCHAR",
+        "null": "YES",
+        "key": null,
+        "default": null,
+        "extra": null
+      },
+      {
+        "column_name": "l_shipdate",
+        "column_type": "DATE",
+        "null": "YES",
+        "key": null,
+        "default": null,
+        "extra": null
+      },
+      {
+        "column_name": "l_commitdate",
+        "column_type": "DATE",
+        "null": "YES",
+        "key": null,
+        "default": null,
+        "extra": null
+      },
+      {
+        "column_name": "l_receiptdate",
+        "column_type": "DATE",
+        "null": "YES",
+        "key": null,
+        "default": null,
+        "extra": null
+      },
+      {
+        "column_name": "l_shipinstruct",
+        "column_type": "VARCHAR",
+        "null": "YES",
+        "key": null,
+        "default": null,
+        "extra": null
+      },
+      {
+        "column_name": "l_shipmode",
+        "column_type": "VARCHAR",
+        "null": "YES",
+        "key": null,
+        "default": null,
+        "extra": null
+      },
+      {
+        "column_name": "l_comment",
+        "column_type": "VARCHAR",
+        "null": "YES",
+        "key": null,
+        "default": null,
+        "extra": null
+      }
+    ],
+    "indexes": []
+  },
+  "postgresql": {
+    "version": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "settings": [
+      {
+        "name": "autovacuum",
+        "setting": "on",
+        "unit": null,
+        "source": "default"
+      },
+      {
+        "name": "block_size",
+        "setting": "8192",
+        "unit": null,
+        "source": "default"
+      },
+      {
+        "name": "checkpoint_timeout",
+        "setting": "300",
+        "unit": "s",
+        "source": "default"
+      },
+      {
+        "name": "default_transaction_isolation",
+        "setting": "read committed",
+        "unit": null,
+        "source": "default"
+      },
+      {
+        "name": "default_transaction_read_only",
+        "setting": "on",
+        "unit": null,
+        "source": "session"
+      },
+      {
+        "name": "effective_cache_size",
+        "setting": "524288",
+        "unit": "8kB",
+        "source": "default"
+      },
+      {
+        "name": "effective_io_concurrency",
+        "setting": "1",
+        "unit": null,
+        "source": "default"
+      },
+      {
+        "name": "fsync",
+        "setting": "on",
+        "unit": null,
+        "source": "default"
+      },
+      {
+        "name": "full_page_writes",
+        "setting": "on",
+        "unit": null,
+        "source": "default"
+      },
+      {
+        "name": "jit",
+        "setting": "off",
+        "unit": null,
+        "source": "session"
+      },
+      {
+        "name": "maintenance_work_mem",
+        "setting": "65536",
+        "unit": "kB",
+        "source": "default"
+      },
+      {
+        "name": "max_parallel_workers",
+        "setting": "8",
+        "unit": null,
+        "source": "default"
+      },
+      {
+        "name": "max_parallel_workers_per_gather",
+        "setting": "0",
+        "unit": null,
+        "source": "session"
+      },
+      {
+        "name": "max_wal_size",
+        "setting": "1024",
+        "unit": "MB",
+        "source": "configuration file"
+      },
+      {
+        "name": "max_worker_processes",
+        "setting": "8",
+        "unit": null,
+        "source": "default"
+      },
+      {
+        "name": "random_page_cost",
+        "setting": "4",
+        "unit": null,
+        "source": "default"
+      },
+      {
+        "name": "seq_page_cost",
+        "setting": "1",
+        "unit": null,
+        "source": "default"
+      },
+      {
+        "name": "shared_buffers",
+        "setting": "16384",
+        "unit": "8kB",
+        "source": "configuration file"
+      },
+      {
+        "name": "synchronous_commit",
+        "setting": "on",
+        "unit": null,
+        "source": "default"
+      },
+      {
+        "name": "wal_compression",
+        "setting": "off",
+        "unit": null,
+        "source": "default"
+      },
+      {
+        "name": "wal_level",
+        "setting": "replica",
+        "unit": null,
+        "source": "default"
+      },
+      {
+        "name": "work_mem",
+        "setting": "4096",
+        "unit": "kB",
+        "source": "default"
+      }
+    ],
+    "schema": [
+      {
+        "column_name": "l_orderkey",
+        "data_type": "bigint",
+        "numeric_precision": 64,
+        "numeric_scale": 0,
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "l_partkey",
+        "data_type": "bigint",
+        "numeric_precision": 64,
+        "numeric_scale": 0,
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "l_suppkey",
+        "data_type": "bigint",
+        "numeric_precision": 64,
+        "numeric_scale": 0,
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "l_linenumber",
+        "data_type": "bigint",
+        "numeric_precision": 64,
+        "numeric_scale": 0,
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "l_quantity",
+        "data_type": "numeric",
+        "numeric_precision": 15,
+        "numeric_scale": 2,
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "l_extendedprice",
+        "data_type": "numeric",
+        "numeric_precision": 15,
+        "numeric_scale": 2,
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "l_discount",
+        "data_type": "numeric",
+        "numeric_precision": 15,
+        "numeric_scale": 2,
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "l_tax",
+        "data_type": "numeric",
+        "numeric_precision": 15,
+        "numeric_scale": 2,
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "l_returnflag",
+        "data_type": "character varying",
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "l_linestatus",
+        "data_type": "character varying",
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "l_shipdate",
+        "data_type": "date",
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "l_commitdate",
+        "data_type": "date",
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "l_receiptdate",
+        "data_type": "date",
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "l_shipinstruct",
+        "data_type": "character varying",
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "l_shipmode",
+        "data_type": "character varying",
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "is_nullable": "YES"
+      },
+      {
+        "column_name": "l_comment",
+        "data_type": "character varying",
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "is_nullable": "YES"
+      }
+    ],
+    "indexes": [],
+    "table_properties": [
+      {
+        "relname": "scale_lineitem_1000000",
+        "relpersistence": "p",
+        "relkind": "r",
+        "reloptions": null,
+        "heap_bytes": 151126016,
+        "total_bytes": 151199744
+      }
+    ]
+  },
+  "clickhouse": {
+    "version": "25.8.33.6",
+    "settings": [
+      {
+        "name": "async_insert",
+        "value": "0",
+        "changed": 0
+      },
+      {
+        "name": "insert_quorum",
+        "value": "0",
+        "changed": 0
+      },
+      {
+        "name": "max_block_size",
+        "value": "65409",
+        "changed": 0
+      },
+      {
+        "name": "max_bytes_before_external_group_by",
+        "value": "0",
+        "changed": 0
+      },
+      {
+        "name": "max_bytes_before_external_sort",
+        "value": "0",
+        "changed": 0
+      },
+      {
+        "name": "max_insert_block_size",
+        "value": "1048449",
+        "changed": 0
+      },
+      {
+        "name": "max_insert_threads",
+        "value": "0",
+        "changed": 0
+      },
+      {
+        "name": "max_memory_usage",
+        "value": "0",
+        "changed": 0
+      },
+      {
+        "name": "max_threads",
+        "value": "1",
+        "changed": 1
+      },
+      {
+        "name": "mutations_sync",
+        "value": "0",
+        "changed": 0
+      },
+      {
+        "name": "use_query_cache",
+        "value": "0",
+        "changed": 0
+      },
+      {
+        "name": "use_uncompressed_cache",
+        "value": "0",
+        "changed": 0
+      },
+      {
+        "name": "wait_for_async_insert",
+        "value": "1",
+        "changed": 0
+      }
+    ],
+    "mergetree_defaults": [
+      {
+        "name": "enable_mixed_granularity_parts",
+        "value": "1"
+      },
+      {
+        "name": "fsync_after_insert",
+        "value": "0"
+      },
+      {
+        "name": "fsync_part_directory",
+        "value": "0"
+      },
+      {
+        "name": "index_granularity",
+        "value": "8192"
+      },
+      {
+        "name": "index_granularity_bytes",
+        "value": "10485760"
+      },
+      {
+        "name": "min_bytes_for_wide_part",
+        "value": "10485760"
+      },
+      {
+        "name": "min_rows_for_wide_part",
+        "value": "0"
+      }
+    ],
+    "table_definition": "CREATE TABLE benchmark.scale_lineitem_1000000\n(\n    `l_orderkey` Int64,\n    `l_partkey` Int64,\n    `l_suppkey` Int64,\n    `l_linenumber` Int64,\n    `l_quantity` Decimal(15, 2),\n    `l_extendedprice` Decimal(15, 2),\n    `l_discount` Decimal(15, 2),\n    `l_tax` Decimal(15, 2),\n    `l_returnflag` String,\n    `l_linestatus` String,\n    `l_shipdate` Date,\n    `l_commitdate` Date,\n    `l_receiptdate` Date,\n    `l_shipinstruct` String,\n    `l_shipmode` String,\n    `l_comment` String\n)\nENGINE = MergeTree\nORDER BY (l_orderkey, l_linenumber)\nSETTINGS index_granularity = 8192",
+    "schema": [
+      {
+        "name": "l_orderkey",
+        "type": "Int64",
+        "compression_codec": ""
+      },
+      {
+        "name": "l_partkey",
+        "type": "Int64",
+        "compression_codec": ""
+      },
+      {
+        "name": "l_suppkey",
+        "type": "Int64",
+        "compression_codec": ""
+      },
+      {
+        "name": "l_linenumber",
+        "type": "Int64",
+        "compression_codec": ""
+      },
+      {
+        "name": "l_quantity",
+        "type": "Decimal(15, 2)",
+        "compression_codec": ""
+      },
+      {
+        "name": "l_extendedprice",
+        "type": "Decimal(15, 2)",
+        "compression_codec": ""
+      },
+      {
+        "name": "l_discount",
+        "type": "Decimal(15, 2)",
+        "compression_codec": ""
+      },
+      {
+        "name": "l_tax",
+        "type": "Decimal(15, 2)",
+        "compression_codec": ""
+      },
+      {
+        "name": "l_returnflag",
+        "type": "String",
+        "compression_codec": ""
+      },
+      {
+        "name": "l_linestatus",
+        "type": "String",
+        "compression_codec": ""
+      },
+      {
+        "name": "l_shipdate",
+        "type": "Date",
+        "compression_codec": ""
+      },
+      {
+        "name": "l_commitdate",
+        "type": "Date",
+        "compression_codec": ""
+      },
+      {
+        "name": "l_receiptdate",
+        "type": "Date",
+        "compression_codec": ""
+      },
+      {
+        "name": "l_shipinstruct",
+        "type": "String",
+        "compression_codec": ""
+      },
+      {
+        "name": "l_shipmode",
+        "type": "String",
+        "compression_codec": ""
+      },
+      {
+        "name": "l_comment",
+        "type": "String",
+        "compression_codec": ""
+      }
+    ],
+    "active_parts": [
+      {
+        "name": "all_100_100_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 486552
+      },
+      {
+        "name": "all_1_56_3",
+        "part_type": "Wide",
+        "rows": 560000,
+        "marks": 57,
+        "bytes_on_disk": 26711550
+      },
+      {
+        "name": "all_57_73_2",
+        "part_type": "Wide",
+        "rows": 170000,
+        "marks": 18,
+        "bytes_on_disk": 8118969
+      },
+      {
+        "name": "all_74_90_2",
+        "part_type": "Wide",
+        "rows": 170000,
+        "marks": 18,
+        "bytes_on_disk": 8114929
+      },
+      {
+        "name": "all_91_96_1",
+        "part_type": "Compact",
+        "rows": 60000,
+        "marks": 7,
+        "bytes_on_disk": 2909413
+      },
+      {
+        "name": "all_97_97_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 486115
+      },
+      {
+        "name": "all_98_98_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 485717
+      },
+      {
+        "name": "all_99_99_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 485741
+      }
+    ],
+    "active_merges": [],
+    "unfinished_mutations": []
+  }
+}

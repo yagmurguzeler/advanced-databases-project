@@ -1,0 +1,16 @@
+Expression (Project names)
+  Sorting (Sorting for ORDER BY)
+    Expression ((Before ORDER BY + Projection))
+      Aggregating
+        Expression (Before GROUP BY)
+          Expression ((WHERE + Change column names to column identifiers))
+            ReadFromMergeTree (benchmark.adb_sort_0c5a648372a14aca8801896e94fb6a86_ship_date)
+            Indexes:
+              PrimaryKey
+                Keys:
+                  l_shipdate
+                Condition: (l_shipdate in (-Inf, 10471])
+                Parts: 1/1
+                Granules: 13/13
+                Search Algorithm: binary search
+                Ranges: 1

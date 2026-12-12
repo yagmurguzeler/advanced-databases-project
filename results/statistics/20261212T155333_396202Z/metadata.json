@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "timestamp_utc": "20261212T155333_396202Z",
+  "sources": [
+    "results/scaling_20261211T130700_729251Z_raw.csv",
+    "results/writes_batch_index_20261211T131807_025472Z_raw.csv",
+    "results/reproduction/20261212T104700_697597Z/scaling_20261212T104700_697597Z_raw.csv",
+    "results/projection/20261212T105654_039887Z/raw.csv"
+  ],
+  "configurations": 140,
+  "measured_observations": 700,
+  "quartile_method": "inclusive linear interpolation",
+  "cv_flag_threshold_pct": 20,
+  "limitations": "Descriptive only; five measured runs; no additional exclusions; environments not pooled."
+}

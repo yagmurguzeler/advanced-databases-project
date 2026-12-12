@@ -1,0 +1,570 @@
+{
+  "status": "complete",
+  "sizes": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "sorting_keys": {
+    "order_key": "l_orderkey, l_linenumber",
+    "ship_date": "l_shipdate, l_orderkey, l_linenumber"
+  },
+  "settings": {
+    "max_threads": 1,
+    "use_query_cache": 0,
+    "use_uncompressed_cache": 0
+  },
+  "reference": "results/scaling_20261211T130700_729251Z_metadata.json",
+  "python": "3.12.14",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "preparation": "Identical 10000-row input batches; OPTIMIZE FINAL on scratch tables only; one active part required.",
+  "measurement": "Client wall time; six runs, first excluded; diagnostics separate; warm caches allowed.",
+  "datasets": {
+    "1000": {
+      "sha256": "40331f3f9cace9badd3757593a3d2aee3f33af6b879e142ff6fa84e5a6d3c0dd",
+      "thresholds": {
+        "orderkey": 3,
+        "shipdate": "1992-04-25"
+      },
+      "queries": {
+        "Q1": "\n        SELECT l_returnflag, l_linestatus,\n               sum(l_quantity) AS sum_qty,\n               sum(l_extendedprice) AS sum_base_price,\n               sum(l_extendedprice * (1 - l_discount)) AS sum_disc_price,\n               sum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) AS sum_charge,\n               avg(l_quantity) AS avg_qty,\n               avg(l_extendedprice) AS avg_price,\n               avg(l_discount) AS avg_disc,\n               count(*) AS count_order\n        FROM {table}\n        WHERE l_shipdate <= DATE '1998-09-02'\n        GROUP BY l_returnflag, l_linestatus\n        ORDER BY l_returnflag, l_linestatus\n    ",
+        "Q6": "\n        SELECT sum(l_extendedprice * l_discount) AS revenue\n        FROM {table}\n        WHERE l_shipdate >= DATE '1994-01-01'\n          AND l_shipdate < DATE '1995-01-01'\n          AND l_discount BETWEEN 0.05 AND 0.07\n          AND l_quantity < 24\n    ",
+        "P1": "SELECT SUM(l_extendedprice) AS a0 FROM {table}",
+        "F_KEY": "SELECT COUNT(*) AS matching_rows, SUM(l_extendedprice) AS revenue FROM {table} WHERE l_orderkey <= 3",
+        "F_DATE": "SELECT COUNT(*) AS matching_rows, SUM(l_extendedprice) AS revenue FROM {table} WHERE l_shipdate <= DATE '1992-04-25'"
+      },
+      "expected": {
+        "Q1": [
+          [
+            "A",
+            "F",
+            "6536.00",
+            "9436902.37",
+            "8940651.0071",
+            "9304713.760041",
+            25.333333333333332,
+            36577.14096899225,
+            0.05073643410852713,
+            258
+          ],
+          [
+            "N",
+            "F",
+            "299.00",
+            "440156.30",
+            "424776.1274",
+            "439392.716720",
+            29.9,
+            44015.63,
+            0.037,
+            10
+          ],
+          [
+            "N",
+            "O",
+            "12186.00",
+            "17095840.46",
+            "16226623.6319",
+            "16889821.839913",
+            25.440501043841337,
+            35690.68989561587,
+            0.05054279749478079,
+            479
+          ],
+          [
+            "R",
+            "F",
+            "6013.00",
+            "8593383.71",
+            "8134538.3803",
+            "8470556.561539",
+            24.95020746887967,
+            35657.19381742739,
+            0.05107883817427386,
+            241
+          ]
+        ],
+        "Q6": [
+          [
+            "21730.7950"
+          ]
+        ],
+        "P1": [
+          [
+            "35870363.10"
+          ]
+        ],
+        "F_KEY": [
+          [
+            13,
+            "523039.80"
+          ]
+        ],
+        "F_DATE": [
+          [
+            11,
+            "367711.58"
+          ]
+        ]
+      },
+      "parts_before": {
+        "order_key": [
+          {
+            "name": "all_1_1_1",
+            "part_type": "Compact",
+            "rows": 1000,
+            "marks": 2,
+            "bytes_on_disk": 52644,
+            "data_compressed_bytes": 51256,
+            "data_uncompressed_bytes": 120943
+          }
+        ],
+        "ship_date": [
+          {
+            "name": "all_1_1_1",
+            "part_type": "Compact",
+            "rows": 1000,
+            "marks": 2,
+            "bytes_on_disk": 54304,
+            "data_compressed_bytes": 52920,
+            "data_uncompressed_bytes": 120943
+          }
+        ]
+      },
+      "parts_after": {
+        "order_key": [
+          {
+            "name": "all_1_1_1",
+            "part_type": "Compact",
+            "rows": 1000,
+            "marks": 2,
+            "bytes_on_disk": 52644,
+            "data_compressed_bytes": 51256,
+            "data_uncompressed_bytes": 120943
+          }
+        ],
+        "ship_date": [
+          {
+            "name": "all_1_1_1",
+            "part_type": "Compact",
+            "rows": 1000,
+            "marks": 2,
+            "bytes_on_disk": 54304,
+            "data_compressed_bytes": 52920,
+            "data_uncompressed_bytes": 120943
+          }
+        ]
+      }
+    },
+    "10000": {
+      "sha256": "ab6c4f2a783d8f4d9f276a599fa1c1142294ef380c8ca611443628dd8223e8f4",
+      "thresholds": {
+        "orderkey": 98,
+        "shipdate": "1992-03-07"
+      },
+      "queries": {
+        "Q1": "\n        SELECT l_returnflag, l_linestatus,\n               sum(l_quantity) AS sum_qty,\n               sum(l_extendedprice) AS sum_base_price,\n               sum(l_extendedprice * (1 - l_discount)) AS sum_disc_price,\n               sum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) AS sum_charge,\n               avg(l_quantity) AS avg_qty,\n               avg(l_extendedprice) AS avg_price,\n               avg(l_discount) AS avg_disc,\n               count(*) AS count_order\n        FROM {table}\n        WHERE l_shipdate <= DATE '1998-09-02'\n        GROUP BY l_returnflag, l_linestatus\n        ORDER BY l_returnflag, l_linestatus\n    ",
+        "Q6": "\n        SELECT sum(l_extendedprice * l_discount) AS revenue\n        FROM {table}\n        WHERE l_shipdate >= DATE '1994-01-01'\n          AND l_shipdate < DATE '1995-01-01'\n          AND l_discount BETWEEN 0.05 AND 0.07\n          AND l_quantity < 24\n    ",
+        "P1": "SELECT SUM(l_extendedprice) AS a0 FROM {table}",
+        "F_KEY": "SELECT COUNT(*) AS matching_rows, SUM(l_extendedprice) AS revenue FROM {table} WHERE l_orderkey <= 98",
+        "F_DATE": "SELECT COUNT(*) AS matching_rows, SUM(l_extendedprice) AS revenue FROM {table} WHERE l_shipdate <= DATE '1992-03-07'"
+      },
+      "expected": {
+        "Q1": [
+          [
+            "A",
+            "F",
+            "61294.00",
+            "88275938.67",
+            "83858728.6541",
+            "87157992.884407",
+            25.18241577649959,
+            36267.84661873459,
+            0.050587510271158584,
+            2434
+          ],
+          [
+            "N",
+            "F",
+            "1852.00",
+            "2696739.08",
+            "2578296.8865",
+            "2673869.464190",
+            26.457142857142856,
+            38524.844,
+            0.04742857142857143,
+            70
+          ],
+          [
+            "N",
+            "O",
+            "126700.00",
+            "179479986.62",
+            "170558991.7720",
+            "177441614.045623",
+            25.71544550436371,
+            36427.84384412421,
+            0.050172518774101886,
+            4927
+          ],
+          [
+            "R",
+            "F",
+            "62210.00",
+            "88891895.25",
+            "84435014.8231",
+            "87817906.942368",
+            25.759834368530022,
+            36808.23819875776,
+            0.049979296066252586,
+            2415
+          ]
+        ],
+        "Q6": [
+          [
+            "190492.9942"
+          ]
+        ],
+        "P1": [
+          [
+            "364731516.16"
+          ]
+        ],
+        "F_KEY": [
+          [
+            101,
+            "3815367.83"
+          ]
+        ],
+        "F_DATE": [
+          [
+            102,
+            "3869695.65"
+          ]
+        ]
+      },
+      "parts_before": {
+        "order_key": [
+          {
+            "name": "all_1_1_1",
+            "part_type": "Compact",
+            "rows": 10000,
+            "marks": 2,
+            "bytes_on_disk": 486701,
+            "data_compressed_bytes": 485300,
+            "data_uncompressed_bytes": 1198059
+          }
+        ],
+        "ship_date": [
+          {
+            "name": "all_1_1_1",
+            "part_type": "Compact",
+            "rows": 10000,
+            "marks": 2,
+            "bytes_on_disk": 495647,
+            "data_compressed_bytes": 494244,
+            "data_uncompressed_bytes": 1198059
+          }
+        ]
+      },
+      "parts_after": {
+        "order_key": [
+          {
+            "name": "all_1_1_1",
+            "part_type": "Compact",
+            "rows": 10000,
+            "marks": 2,
+            "bytes_on_disk": 486701,
+            "data_compressed_bytes": 485300,
+            "data_uncompressed_bytes": 1198059
+          }
+        ],
+        "ship_date": [
+          {
+            "name": "all_1_1_1",
+            "part_type": "Compact",
+            "rows": 10000,
+            "marks": 2,
+            "bytes_on_disk": 495647,
+            "data_compressed_bytes": 494244,
+            "data_uncompressed_bytes": 1198059
+          }
+        ]
+      }
+    },
+    "100000": {
+      "sha256": "b7cd1db2c2720fe6a6beaeda0fa81fe9b8ca48c278f5729592307ac7508dd314",
+      "thresholds": {
+        "orderkey": 999,
+        "shipdate": "1992-03-17"
+      },
+      "queries": {
+        "Q1": "\n        SELECT l_returnflag, l_linestatus,\n               sum(l_quantity) AS sum_qty,\n               sum(l_extendedprice) AS sum_base_price,\n               sum(l_extendedprice * (1 - l_discount)) AS sum_disc_price,\n               sum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) AS sum_charge,\n               avg(l_quantity) AS avg_qty,\n               avg(l_extendedprice) AS avg_price,\n               avg(l_discount) AS avg_disc,\n               count(*) AS count_order\n        FROM {table}\n        WHERE l_shipdate <= DATE '1998-09-02'\n        GROUP BY l_returnflag, l_linestatus\n        ORDER BY l_returnflag, l_linestatus\n    ",
+        "Q6": "\n        SELECT sum(l_extendedprice * l_discount) AS revenue\n        FROM {table}\n        WHERE l_shipdate >= DATE '1994-01-01'\n          AND l_shipdate < DATE '1995-01-01'\n          AND l_discount BETWEEN 0.05 AND 0.07\n          AND l_quantity < 24\n    ",
+        "P1": "SELECT SUM(l_extendedprice) AS a0 FROM {table}",
+        "F_KEY": "SELECT COUNT(*) AS matching_rows, SUM(l_extendedprice) AS revenue FROM {table} WHERE l_orderkey <= 999",
+        "F_DATE": "SELECT COUNT(*) AS matching_rows, SUM(l_extendedprice) AS revenue FROM {table} WHERE l_shipdate <= DATE '1992-03-17'"
+      },
+      "expected": {
+        "Q1": [
+          [
+            "A",
+            "F",
+            "629003.00",
+            "896791403.18",
+            "851952585.5425",
+            "886341894.718991",
+            25.59211489950362,
+            36487.566245422735,
+            0.050032956302384246,
+            24578
+          ],
+          [
+            "N",
+            "F",
+            "15338.00",
+            "21639927.77",
+            "20619715.1440",
+            "21451987.924511",
+            26.04074702886248,
+            36740.11505942275,
+            0.047809847198641765,
+            589
+          ],
+          [
+            "N",
+            "O",
+            "1241975.00",
+            "1762909678.02",
+            "1675011608.3320",
+            "1742188587.492504",
+            25.44040230238227,
+            36111.13865544153,
+            0.04994285011983039,
+            48819
+          ],
+          [
+            "R",
+            "F",
+            "625965.00",
+            "889565152.36",
+            "845111675.0670",
+            "879066121.489221",
+            25.535000407930163,
+            36288.04570286367,
+            0.05016439585542955,
+            24514
+          ]
+        ],
+        "Q6": [
+          [
+            "2002565.0938"
+          ]
+        ],
+        "P1": [
+          [
+            "3625263995.20"
+          ]
+        ],
+        "F_KEY": [
+          [
+            1004,
+            "35951322.39"
+          ]
+        ],
+        "F_DATE": [
+          [
+            1009,
+            "36955603.40"
+          ]
+        ]
+      },
+      "parts_before": {
+        "order_key": [
+          {
+            "name": "all_1_10_2",
+            "part_type": "Wide",
+            "rows": 100000,
+            "marks": 14,
+            "bytes_on_disk": 4784374,
+            "data_compressed_bytes": 4781192,
+            "data_uncompressed_bytes": 11986738
+          }
+        ],
+        "ship_date": [
+          {
+            "name": "all_1_10_2",
+            "part_type": "Wide",
+            "rows": 100000,
+            "marks": 14,
+            "bytes_on_disk": 4773711,
+            "data_compressed_bytes": 4770505,
+            "data_uncompressed_bytes": 11986738
+          }
+        ]
+      },
+      "parts_after": {
+        "order_key": [
+          {
+            "name": "all_1_10_2",
+            "part_type": "Wide",
+            "rows": 100000,
+            "marks": 14,
+            "bytes_on_disk": 4784374,
+            "data_compressed_bytes": 4781192,
+            "data_uncompressed_bytes": 11986738
+          }
+        ],
+        "ship_date": [
+          {
+            "name": "all_1_10_2",
+            "part_type": "Wide",
+            "rows": 100000,
+            "marks": 14,
+            "bytes_on_disk": 4773711,
+            "data_compressed_bytes": 4770505,
+            "data_uncompressed_bytes": 11986738
+          }
+        ]
+      }
+    },
+    "1000000": {
+      "sha256": "0acc8c76623d5cd7bafc476eee979f8d839f31379bff549c05a98589ee2bebd0",
+      "thresholds": {
+        "orderkey": 10052,
+        "shipdate": "1992-03-17"
+      },
+      "queries": {
+        "Q1": "\n        SELECT l_returnflag, l_linestatus,\n               sum(l_quantity) AS sum_qty,\n               sum(l_extendedprice) AS sum_base_price,\n               sum(l_extendedprice * (1 - l_discount)) AS sum_disc_price,\n               sum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) AS sum_charge,\n               avg(l_quantity) AS avg_qty,\n               avg(l_extendedprice) AS avg_price,\n               avg(l_discount) AS avg_disc,\n               count(*) AS count_order\n        FROM {table}\n        WHERE l_shipdate <= DATE '1998-09-02'\n        GROUP BY l_returnflag, l_linestatus\n        ORDER BY l_returnflag, l_linestatus\n    ",
+        "Q6": "\n        SELECT sum(l_extendedprice * l_discount) AS revenue\n        FROM {table}\n        WHERE l_shipdate >= DATE '1994-01-01'\n          AND l_shipdate < DATE '1995-01-01'\n          AND l_discount BETWEEN 0.05 AND 0.07\n          AND l_quantity < 24\n    ",
+        "P1": "SELECT SUM(l_extendedprice) AS a0 FROM {table}",
+        "F_KEY": "SELECT COUNT(*) AS matching_rows, SUM(l_extendedprice) AS revenue FROM {table} WHERE l_orderkey <= 10052",
+        "F_DATE": "SELECT COUNT(*) AS matching_rows, SUM(l_extendedprice) AS revenue FROM {table} WHERE l_shipdate <= DATE '1992-03-17'"
+      },
+      "expected": {
+        "Q1": [
+          [
+            "A",
+            "F",
+            "6296864.00",
+            "8940993087.79",
+            "8493096295.2751",
+            "8833020316.747992",
+            25.542496704188217,
+            36268.09892623466,
+            0.05010140959334753,
+            246525
+          ],
+          [
+            "N",
+            "F",
+            "160754.00",
+            "227390948.62",
+            "216140108.3178",
+            "224708263.553689",
+            25.200501646026023,
+            35646.80179024926,
+            0.04959084496002508,
+            6379
+          ],
+          [
+            "N",
+            "O",
+            "12420920.00",
+            "17631864201.02",
+            "16749575662.8014",
+            "17419918236.170157",
+            25.550141009052965,
+            36269.18268441742,
+            0.05007090564632749,
+            486139
+          ],
+          [
+            "R",
+            "F",
+            "6298569.00",
+            "8945287823.54",
+            "8498658248.0397",
+            "8838656459.523389",
+            25.52084067730682,
+            36244.94156644422,
+            0.05003269840883951,
+            246801
+          ]
+        ],
+        "Q6": [
+          [
+            "19724874.8840"
+          ]
+        ],
+        "P1": [
+          [
+            "36254605789.70"
+          ]
+        ],
+        "F_KEY": [
+          [
+            10005,
+            "364949907.58"
+          ]
+        ],
+        "F_DATE": [
+          [
+            10208,
+            "370627451.92"
+          ]
+        ]
+      },
+      "parts_before": {
+        "order_key": [
+          {
+            "name": "all_1_100_4",
+            "part_type": "Wide",
+            "rows": 1000000,
+            "marks": 101,
+            "bytes_on_disk": 47694433,
+            "data_compressed_bytes": 47687902,
+            "data_uncompressed_bytes": 119788948
+          }
+        ],
+        "ship_date": [
+          {
+            "name": "all_1_100_4",
+            "part_type": "Wide",
+            "rows": 1000000,
+            "marks": 128,
+            "bytes_on_disk": 48120109,
+            "data_compressed_bytes": 48110979,
+            "data_uncompressed_bytes": 119788948
+          }
+        ]
+      },
+      "parts_after": {
+        "order_key": [
+          {
+            "name": "all_1_100_4",
+            "part_type": "Wide",
+            "rows": 1000000,
+            "marks": 101,
+            "bytes_on_disk": 47694433,
+            "data_compressed_bytes": 47687902,
+            "data_uncompressed_bytes": 119788948
+          }
+        ],
+        "ship_date": [
+          {
+            "name": "all_1_100_4",
+            "part_type": "Wide",
+            "rows": 1000000,
+            "marks": 128,
+            "bytes_on_disk": 48120109,
+            "data_compressed_bytes": 48110979,
+            "data_uncompressed_bytes": 119788948
+          }
+        ]
+      }
+    }
+  },
+  "clickhouse_version": "25.8.33.6"
+}

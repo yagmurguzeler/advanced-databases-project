@@ -1,0 +1,14 @@
+{
+  "status": "complete",
+  "timestamp_utc": "20261212T155728_529618Z",
+  "reference": "results/scaling_20261211T130700_729251Z_metadata.json",
+  "source_rows": 1199969,
+  "duplicate_key_groups": 0,
+  "sizes": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "limitations": "Live audit of existing source and subsets; does not independently regenerate TPC-H data. Ordered Python row representation matches original checksum implementation."
+}

@@ -1,0 +1,14 @@
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (benchmark.adb_sort_0c5a648372a14aca8801896e94fb6a86_ship_date)
+        Indexes:
+          PrimaryKey
+            Keys:
+              l_orderkey
+            Condition: (l_orderkey in (-Inf, 999])
+            Parts: 1/1
+            Granules: 13/13
+            Search Algorithm: generic exclusion search
+            Ranges: 1

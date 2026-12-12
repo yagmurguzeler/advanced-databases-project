@@ -1,0 +1,9 @@
+rows,configuration,updated_rows,scan_types,index_node_types,index_node_count,estimated_scan_rows,actual_scan_rows,rows_removed_by_filter,planning_ms,execution_ms,shared_hit_blocks,shared_read_blocks,shared_dirtied_blocks,shared_written_blocks,wal_records,wal_fpi,wal_bytes,heap_bytes_before,heap_bytes_after,index_bytes_before,index_bytes_after,total_bytes_before,total_bytes_after,validation
+1000,unindexed,100,Seq Scan,,0,81,100,900,0.134,0.482,333,0,3,4,200,0,23567,262144,270336,0,0,270336,303104,PASS
+1000,indexed,100,Bitmap Heap Scan,Bitmap Index Scan,100,81,100,0,0.268,1.661,710,1,7,5,307,0,34847,262144,270336,49152,57344,319488,360448,PASS
+10000,unindexed,100,Seq Scan,,0,75,100,9900,0.122,3.234,493,0,3,4,200,0,23567,1572864,1581056,0,0,1581056,1613824,PASS
+10000,indexed,100,Bitmap Heap Scan,Bitmap Index Scan,100,75,100,0,0.188,0.492,710,1,7,5,307,0,34847,1572864,1581056,335872,344064,1916928,1957888,PASS
+100000,unindexed,100,Seq Scan,,0,81,100,99900,0.111,30.538,2157,0,3,4,200,0,23567,15204352,15212544,0,0,15212544,15245312,PASS
+100000,indexed,100,Bitmap Heap Scan,Bitmap Index Scan,100,81,100,0,0.152,0.435,910,1,7,5,307,0,34847,15204352,15212544,3178496,3186688,18391040,18432000,PASS
+1000000,unindexed,100,Seq Scan,,0,89,100,999900,0.113,304.323,2669,16064,5,8,200,0,23567,150994944,151003136,0,0,151003136,151068672,PASS
+1000000,indexed,100,Bitmap Heap Scan,Bitmap Index Scan,100,90,100,0,0.149,0.482,910,1,9,9,307,0,34847,150994944,151003136,31555584,31563776,182558720,182632448,PASS

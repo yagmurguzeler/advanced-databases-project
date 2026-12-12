@@ -1,0 +1,2 @@
+Adaptive: results/clickhouse_sorting/20261212T163151_867470Z
+Fixed: results/clickhouse_sorting_fixed/20261212T171018_253652Z

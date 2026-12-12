@@ -190,7 +190,7 @@ F_KEY reads 98% fewer rows, selects 98% fewer marks and reports 96.80% lower log
 
 ![Filter scan comparison](../figures/query_plans/20261212T110613_843663Z/filter_scan_comparison.png)
 
-The PostgreSQL baseline lacks supporting indexes. An indexed configuration could behave differently. The comparison illustrates physical design, not columnar storage in isolation. Alternative ClickHouse sorting keys might improve shipment-date workloads but could change compression and write behavior; no alternative layout is benchmarked here.
+The PostgreSQL baseline lacks supporting indexes. An indexed configuration could behave differently. The comparison illustrates physical design, not columnar storage in isolation. Alternative ClickHouse sorting keys can change pruning, compression and write behavior. A subsequent [controlled sorting-key investigation](clickhouse_sorting_keys.md) evaluates a shipment-date-oriented layout and includes a fixed-granularity control. Ingestion and merge costs remain outside the scope of that investigation.
 
 ## 10. Overall assessment
 
@@ -198,7 +198,7 @@ DuckDB provides the lowest measured analytical latency and smallest million-row 
 
 ClickHouse combines compression, selective column access and sparse-index pruning with low native batch-insert latency in the original benchmark. HTTP overhead, part layout, sorting-key selection and background merges influence behavior. Its original synchronous ALTER TABLE UPDATE result describes that mutation method, not every available update mechanism.
 
-PostgreSQL remains competitive for some small analytical queries and supports efficient targeted updates with an appropriate B-tree in the original write benchmark. Its unindexed heap baseline consumes more storage and scans complete heap pages even for narrow projections. The indexed update access path was not captured in these additional analytical plans.
+PostgreSQL remains competitive for some small analytical queries and supports efficient targeted updates with an appropriate B-tree in the original write benchmark. Its unindexed heap baseline consumes more storage and scans complete heap pages even for narrow projections. The indexed update access path is outside the scope of these analytical plans but is examined separately in the [PostgreSQL update execution analysis](postgresql_update_execution.md).
 
 The findings support workload-specific physical design: columnar organization and compression benefit analytical scans, sorting keys determine opportunities for granule pruning, and record-location and write mechanisms matter for targeted updates. No system is universally superior.
 

@@ -2,7 +2,7 @@
 
 **INFO-H415 — Advanced Databases**
 
-A comparative study of DuckDB and ClickHouse for analytical workloads, with PostgreSQL as a row-oriented baseline. The project examines query performance, small batch inserts, targeted updates, physical storage efficiency, column projection, and query execution mechanisms as data volume increases.
+A comparative study of DuckDB and ClickHouse for analytical workloads, with PostgreSQL as a row-oriented baseline. The project examines query performance, small batch inserts, targeted updates, physical storage efficiency, column projection, and query execution mechanisms as data volume increases. Dataset integrity, experimental configuration, and statistical robustness are examined through reproducible methodology audits. Additional controlled experiments examine PostgreSQL index trade-offs and ClickHouse sorting-key selection.
 
 ## Team
 
@@ -74,6 +74,110 @@ granules, while the non-sorting-key predicate selects all 100.
 These results describe the tested configurations. Storage
 measurement boundaries, deployment models, physical layouts,
 and execution mechanisms differ between systems.
+
+## Methodology and Statistical Robustness
+
+The experimental methodology was independently audited to
+verify dataset integrity, database configuration, and the
+robustness of the observed performance rankings.
+
+- All four dataset sizes match the intended canonical
+  TPC-H prefixes, the three database systems, and the
+  original committed SHA-256 reference digests.
+- The canonical source contains 1,199,969 records with
+  no duplicate composite key groups.
+- All 140 benchmark configurations and 700 measured
+  observations were independently validated against
+  their saved summaries.
+- Mean and median performance rankings agree for
+  136 of 140 configurations.
+- All 24 analytical configuration ranks were reproduced
+  in an independent execution of the scaling benchmark.
+- 31 of 140 configurations have a coefficient of
+  variation of at least 20%. All measured observations
+  are retained.
+
+The configuration audit confirms the intended analytical
+session controls but also identifies differences in
+deployment, memory configuration, physical organization,
+and write durability policies.
+
+Consequently, the results describe the tested database
+configurations rather than a fully resource-matched or
+durability-equivalent comparison.
+
+See the [methodology audit](docs/benchmark_methodology_audit.md)
+for detailed evidence, statistical figures, and limitations.
+
+## PostgreSQL Update Execution Analysis
+
+The original write benchmark is complemented by eight
+instrumented PostgreSQL update execution plans covering
+all four dataset sizes, with and without the composite
+B-tree index.
+
+At one million records:
+
+| Diagnostic measurement | Unindexed | Indexed |
+| --- | ---: | ---: |
+| Execution time (ms) | 304.323 | 0.482 |
+| Shared buffer hits + reads | 18,733 | 911 |
+| WAL bytes | 23,567 | 34,847 |
+| Index footprint (MiB) | 0 | 30.094 |
+
+The unindexed configuration uses a sequential scan,
+whereas the indexed configuration uses a bitmap heap
+scan supported by 100 bitmap index scans.
+
+The indexed configuration reports 95.14% fewer buffer
+access events, but generates 47.86% more WAL bytes.
+
+These are single instrumented executions, not repeated
+client-side latency benchmarks. The original repeated
+write measurements remain the principal latency results.
+
+See the [PostgreSQL update execution analysis](docs/postgresql_update_execution.md)
+for execution mechanisms, figures, and limitations.
+
+## ClickHouse Sorting-Key Analysis
+
+A controlled MergeTree experiment compares two physical layouts:
+
+- Order-key sorting: `(l_orderkey, l_linenumber)`.
+- Ship-date sorting: `(l_shipdate, l_orderkey, l_linenumber)`.
+
+Five workloads are evaluated across all four dataset sizes.
+A supplementary million-row experiment uses fixed granularity,
+with 123 searchable granules in both layouts.
+
+Fixed-granularity results at one million records:
+
+| Query | Order key (ms) | Ship date (ms) | Preferred layout |
+| --- | ---: | ---: | --- |
+| Q1 | 52.564 | 52.252 | No substantial difference |
+| Q6 | 12.835 | 5.535 | Ship date |
+| P1 | 5.184 | 5.222 | No substantial difference |
+| F_KEY | 1.843 | 9.015 | Order key |
+| F_DATE | 5.180 | 1.912 | Ship date |
+
+Ship-date sorting achieves speedups of 2.32x for Q6 and
+2.71x for F_DATE. Order-key sorting achieves a 4.89x
+speedup for F_KEY.
+
+Both selective filters eliminate 121 of 123 searchable
+granules when aligned with the leading sorting-key attribute,
+reducing the number of records read by 98.36%.
+
+The ship-date layout requires approximately 0.66% more
+active-part storage in the fixed-granularity experiment.
+
+The two experiments contain 250 measured executions across
+50 configurations. The findings demonstrate workload-specific
+physical-design trade-offs rather than a universally optimal
+sorting key.
+
+See the [ClickHouse sorting-key analysis](docs/clickhouse_sorting_keys.md)
+for execution evidence, granularity controls, figures, and limitations.
 
 ## Setup
 
@@ -154,6 +258,69 @@ the committed reference metadata. Its runtime measurements
 are diagnostic observations rather than repeated latency
 benchmarks.
 
+### Methodology audits and statistical analysis
+
+With the validated benchmark datasets and database
+services available:
+
+```bash
+python scripts/audit_dataset_integrity.py
+python scripts/audit_database_configuration.py
+```
+
+The statistical analysis uses the committed reference
+benchmark files and does not require database connections:
+
+```bash
+python scripts/analyze_benchmark_statistics.py
+python scripts/plot_benchmark_statistics.py --source results/statistics/20261212T155333_396202Z
+```
+
+To plot a newly generated statistical analysis, substitute
+its completed result directory.
+
+The configuration audit records the current environment,
+not historical proof of every original benchmark setting.
+The statistical analysis is descriptive and retains all
+five measured repetitions per configuration.
+
+### PostgreSQL update execution diagnostics
+
+With the validated datasets and database services available:
+
+```bash
+python scripts/capture_postgresql_update_plans.py
+python scripts/plot_postgresql_update_plans.py --source results/postgresql_update_plans/20261212T160545_148492Z
+```
+
+The collector uses fresh scratch tables and retains
+execution plans, buffer and WAL counters, and validation
+results. Original benchmark tables are not updated.
+
+For a new experiment, substitute its completed result
+directory in the plotting command.
+
+### ClickHouse sorting-key experiments
+
+With the validated datasets and ClickHouse service available:
+
+```bash
+python scripts/benchmark_clickhouse_sorting.py
+
+python scripts/benchmark_clickhouse_sorting.py --rows 1000000 --fixed-granularity
+
+python scripts/plot_clickhouse_sorting.py \
+  --source results/clickhouse_sorting/20261212T163151_867470Z \
+  --fixed results/clickhouse_sorting_fixed/20261212T171018_253652Z
+```
+
+Both experiments use isolated scratch tables and validate
+their contents against the canonical dataset digests.
+The original benchmark tables are not modified.
+
+For new experiments, substitute the corresponding completed
+result directories in the plotting command.
+
 ### Repository organization
 
 | Location | Contents |
@@ -165,7 +332,12 @@ benchmarks.
 | `results/storage/` | Physical storage and compression measurements |
 | `results/projection/` | Projection benchmark observations and summaries |
 | `results/query_plans/` | Execution plans, query logs, and runtime statistics |
-| `figures/` | Write, storage, projection, and execution analysis figures |
+| `results/statistics/` | Descriptive statistics and reproduction comparisons |
+| `results/methodology_audit/` | Dataset integrity and configuration evidence |
+| `results/postgresql_update_plans/` | Indexed and unindexed update execution diagnostics |
+| `results/clickhouse_sorting/` | Sorting-key experiments across four dataset sizes |
+| `results/clickhouse_sorting_fixed/` | Million-row fixed-granularity control |
+| `figures/` | Write, storage, projection, execution, statistical, update, and sorting-key figures |
 | `data/` | Local generated datasets and preliminary smoke tests; ignored by Git |
 
 The original analytical and write benchmark results are retained
@@ -177,6 +349,9 @@ experiments.
 - [Project plan](docs/plan.md)
 - [Technical foundations and original benchmarks](docs/technical_notes.md)
 - [Physical storage and query execution](docs/storage_and_execution.md)
+- [Methodology audit and statistical robustness](docs/benchmark_methodology_audit.md)
+- [PostgreSQL update execution and index trade-offs](docs/postgresql_update_execution.md)
+- [ClickHouse sorting keys, sparse indexes and granularity](docs/clickhouse_sorting_keys.md)
 - [Independent scaling reproduction](results/reproduction/20261212T104700_697597Z/)
 
 ## References
