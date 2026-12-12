@@ -1,0 +1,202 @@
+Expression ((Project names + Projection))
+Header: a0 Decimal(38, 2)
+        a1 Decimal(38, 2)
+        a2 Decimal(38, 2)
+        a3 Decimal(38, 2)
+        a4 Int64
+        a5 Int64
+        a6 Int64
+        a7 Int64
+        a8 UInt64
+        a9 UInt64
+        a10 UInt64
+        a11 UInt64
+        a12 UInt64
+        a13 UInt64
+        a14 UInt64
+        a15 UInt64
+Actions: INPUT : 0 -> sum(__table1.l_extendedprice) Decimal(38, 2) : 0
+         INPUT : 1 -> sum(__table1.l_quantity) Decimal(38, 2) : 1
+         INPUT : 2 -> sum(__table1.l_discount) Decimal(38, 2) : 2
+         INPUT : 3 -> sum(__table1.l_tax) Decimal(38, 2) : 3
+         INPUT : 4 -> sum(__table1.l_orderkey) Int64 : 4
+         INPUT : 5 -> sum(__table1.l_partkey) Int64 : 5
+         INPUT : 6 -> sum(__table1.l_suppkey) Int64 : 6
+         INPUT : 7 -> sum(__table1.l_linenumber) Int64 : 7
+         INPUT : 8 -> sum(toYear(__table1.l_shipdate)) UInt64 : 8
+         INPUT : 9 -> sum(toYear(__table1.l_commitdate)) UInt64 : 9
+         INPUT : 10 -> sum(toYear(__table1.l_receiptdate)) UInt64 : 10
+         INPUT : 11 -> sum(length(__table1.l_returnflag)) UInt64 : 11
+         INPUT : 12 -> sum(length(__table1.l_linestatus)) UInt64 : 12
+         INPUT : 13 -> sum(length(__table1.l_shipinstruct)) UInt64 : 13
+         INPUT : 14 -> sum(length(__table1.l_shipmode)) UInt64 : 14
+         INPUT : 15 -> sum(length(__table1.l_comment)) UInt64 : 15
+         ALIAS sum(__table1.l_extendedprice) :: 0 -> a0 Decimal(38, 2) : 16
+         ALIAS sum(__table1.l_quantity) :: 1 -> a1 Decimal(38, 2) : 0
+         ALIAS sum(__table1.l_discount) :: 2 -> a2 Decimal(38, 2) : 1
+         ALIAS sum(__table1.l_tax) :: 3 -> a3 Decimal(38, 2) : 2
+         ALIAS sum(__table1.l_orderkey) :: 4 -> a4 Int64 : 3
+         ALIAS sum(__table1.l_partkey) :: 5 -> a5 Int64 : 4
+         ALIAS sum(__table1.l_suppkey) :: 6 -> a6 Int64 : 5
+         ALIAS sum(__table1.l_linenumber) :: 7 -> a7 Int64 : 6
+         ALIAS sum(toYear(__table1.l_shipdate)) :: 8 -> a8 UInt64 : 7
+         ALIAS sum(toYear(__table1.l_commitdate)) :: 9 -> a9 UInt64 : 8
+         ALIAS sum(toYear(__table1.l_receiptdate)) :: 10 -> a10 UInt64 : 9
+         ALIAS sum(length(__table1.l_returnflag)) :: 11 -> a11 UInt64 : 10
+         ALIAS sum(length(__table1.l_linestatus)) :: 12 -> a12 UInt64 : 11
+         ALIAS sum(length(__table1.l_shipinstruct)) :: 13 -> a13 UInt64 : 12
+         ALIAS sum(length(__table1.l_shipmode)) :: 14 -> a14 UInt64 : 13
+         ALIAS sum(length(__table1.l_comment)) :: 15 -> a15 UInt64 : 14
+Positions: 16 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+  Aggregating
+  Header: sum(__table1.l_extendedprice) Decimal(38, 2)
+          sum(__table1.l_quantity) Decimal(38, 2)
+          sum(__table1.l_discount) Decimal(38, 2)
+          sum(__table1.l_tax) Decimal(38, 2)
+          sum(__table1.l_orderkey) Int64
+          sum(__table1.l_partkey) Int64
+          sum(__table1.l_suppkey) Int64
+          sum(__table1.l_linenumber) Int64
+          sum(toYear(__table1.l_shipdate)) UInt64
+          sum(toYear(__table1.l_commitdate)) UInt64
+          sum(toYear(__table1.l_receiptdate)) UInt64
+          sum(length(__table1.l_returnflag)) UInt64
+          sum(length(__table1.l_linestatus)) UInt64
+          sum(length(__table1.l_shipinstruct)) UInt64
+          sum(length(__table1.l_shipmode)) UInt64
+          sum(length(__table1.l_comment)) UInt64
+  Keys:
+  Aggregates:
+      sum(__table1.l_extendedprice)
+        Function: sum(Decimal(15, 2)) → Decimal(38, 2)
+        Arguments: __table1.l_extendedprice
+      sum(__table1.l_quantity)
+        Function: sum(Decimal(15, 2)) → Decimal(38, 2)
+        Arguments: __table1.l_quantity
+      sum(__table1.l_discount)
+        Function: sum(Decimal(15, 2)) → Decimal(38, 2)
+        Arguments: __table1.l_discount
+      sum(__table1.l_tax)
+        Function: sum(Decimal(15, 2)) → Decimal(38, 2)
+        Arguments: __table1.l_tax
+      sum(__table1.l_orderkey)
+        Function: sum(Int64) → Int64
+        Arguments: __table1.l_orderkey
+      sum(__table1.l_partkey)
+        Function: sum(Int64) → Int64
+        Arguments: __table1.l_partkey
+      sum(__table1.l_suppkey)
+        Function: sum(Int64) → Int64
+        Arguments: __table1.l_suppkey
+      sum(__table1.l_linenumber)
+        Function: sum(Int64) → Int64
+        Arguments: __table1.l_linenumber
+      sum(toYear(__table1.l_shipdate))
+        Function: sum(UInt16) → UInt64
+        Arguments: toYear(__table1.l_shipdate)
+      sum(toYear(__table1.l_commitdate))
+        Function: sum(UInt16) → UInt64
+        Arguments: toYear(__table1.l_commitdate)
+      sum(toYear(__table1.l_receiptdate))
+        Function: sum(UInt16) → UInt64
+        Arguments: toYear(__table1.l_receiptdate)
+      sum(length(__table1.l_returnflag))
+        Function: sum(UInt64) → UInt64
+        Arguments: length(__table1.l_returnflag)
+      sum(length(__table1.l_linestatus))
+        Function: sum(UInt64) → UInt64
+        Arguments: length(__table1.l_linestatus)
+      sum(length(__table1.l_shipinstruct))
+        Function: sum(UInt64) → UInt64
+        Arguments: length(__table1.l_shipinstruct)
+      sum(length(__table1.l_shipmode))
+        Function: sum(UInt64) → UInt64
+        Arguments: length(__table1.l_shipmode)
+      sum(length(__table1.l_comment))
+        Function: sum(UInt64) → UInt64
+        Arguments: length(__table1.l_comment)
+  Skip merging: 0
+    Expression ((Before GROUP BY + Change column names to column identifiers))
+    Header: __table1.l_extendedprice Decimal(15, 2)
+            __table1.l_quantity Decimal(15, 2)
+            __table1.l_discount Decimal(15, 2)
+            __table1.l_tax Decimal(15, 2)
+            __table1.l_orderkey Int64
+            __table1.l_partkey Int64
+            __table1.l_suppkey Int64
+            __table1.l_linenumber Int64
+            toYear(__table1.l_shipdate) UInt16
+            toYear(__table1.l_commitdate) UInt16
+            toYear(__table1.l_receiptdate) UInt16
+            length(__table1.l_returnflag) UInt64
+            length(__table1.l_linestatus) UInt64
+            length(__table1.l_shipinstruct) UInt64
+            length(__table1.l_shipmode) UInt64
+            length(__table1.l_comment) UInt64
+    Actions: INPUT : 0 -> l_extendedprice Decimal(15, 2) : 0
+             INPUT : 1 -> l_quantity Decimal(15, 2) : 1
+             INPUT : 2 -> l_discount Decimal(15, 2) : 2
+             INPUT : 3 -> l_tax Decimal(15, 2) : 3
+             INPUT : 4 -> l_orderkey Int64 : 4
+             INPUT : 5 -> l_partkey Int64 : 5
+             INPUT : 6 -> l_suppkey Int64 : 6
+             INPUT : 7 -> l_linenumber Int64 : 7
+             INPUT : 8 -> l_shipdate Date : 8
+             INPUT : 9 -> l_commitdate Date : 9
+             INPUT : 10 -> l_receiptdate Date : 10
+             INPUT : 11 -> l_returnflag String : 11
+             INPUT : 12 -> l_linestatus String : 12
+             INPUT : 13 -> l_shipinstruct String : 13
+             INPUT : 14 -> l_shipmode String : 14
+             INPUT : 15 -> l_comment String : 15
+             ALIAS l_extendedprice :: 0 -> __table1.l_extendedprice Decimal(15, 2) : 16
+             ALIAS l_quantity :: 1 -> __table1.l_quantity Decimal(15, 2) : 0
+             ALIAS l_discount :: 2 -> __table1.l_discount Decimal(15, 2) : 1
+             ALIAS l_tax :: 3 -> __table1.l_tax Decimal(15, 2) : 2
+             ALIAS l_orderkey :: 4 -> __table1.l_orderkey Int64 : 3
+             ALIAS l_partkey :: 5 -> __table1.l_partkey Int64 : 4
+             ALIAS l_suppkey :: 6 -> __table1.l_suppkey Int64 : 5
+             ALIAS l_linenumber :: 7 -> __table1.l_linenumber Int64 : 6
+             ALIAS l_shipdate :: 8 -> __table1.l_shipdate Date : 7
+             ALIAS l_commitdate :: 9 -> __table1.l_commitdate Date : 8
+             ALIAS l_receiptdate :: 10 -> __table1.l_receiptdate Date : 9
+             ALIAS l_returnflag :: 11 -> __table1.l_returnflag String : 10
+             ALIAS l_linestatus :: 12 -> __table1.l_linestatus String : 11
+             ALIAS l_shipinstruct :: 13 -> __table1.l_shipinstruct String : 12
+             ALIAS l_shipmode :: 14 -> __table1.l_shipmode String : 13
+             ALIAS l_comment :: 15 -> __table1.l_comment String : 14
+             FUNCTION toYear(__table1.l_shipdate :: 7) -> toYear(__table1.l_shipdate) UInt16 : 15
+             FUNCTION toYear(__table1.l_commitdate :: 8) -> toYear(__table1.l_commitdate) UInt16 : 7
+             FUNCTION toYear(__table1.l_receiptdate :: 9) -> toYear(__table1.l_receiptdate) UInt16 : 8
+             FUNCTION length(__table1.l_returnflag :: 10) -> length(__table1.l_returnflag) UInt64 : 9
+             FUNCTION length(__table1.l_linestatus :: 11) -> length(__table1.l_linestatus) UInt64 : 10
+             FUNCTION length(__table1.l_shipinstruct :: 12) -> length(__table1.l_shipinstruct) UInt64 : 11
+             FUNCTION length(__table1.l_shipmode :: 13) -> length(__table1.l_shipmode) UInt64 : 12
+             FUNCTION length(__table1.l_comment :: 14) -> length(__table1.l_comment) UInt64 : 13
+    Positions: 16 0 1 2 3 4 5 6 15 7 8 9 10 11 12 13
+      ReadFromMergeTree (benchmark.scale_lineitem_1000000)
+      Header: l_extendedprice Decimal(15, 2)
+              l_quantity Decimal(15, 2)
+              l_discount Decimal(15, 2)
+              l_tax Decimal(15, 2)
+              l_orderkey Int64
+              l_partkey Int64
+              l_suppkey Int64
+              l_linenumber Int64
+              l_shipdate Date
+              l_commitdate Date
+              l_receiptdate Date
+              l_returnflag String
+              l_linestatus String
+              l_shipinstruct String
+              l_shipmode String
+              l_comment String
+      ReadType: Default
+      Parts: 8
+      Granules: 100
+      Indexes:
+        PrimaryKey
+          Condition: true
+          Parts: 8/8
+          Granules: 100/100
+          Ranges: 8

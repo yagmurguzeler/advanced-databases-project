@@ -1,0 +1,9 @@
+Source: results/query_plans/20261212T110613_843663Z
+Dataset: one million TPC-H-derived rows.
+Single diagnostic observations, not repeated latency benchmarks.
+MB denotes decimal megabytes.
+Logical and compressed read counters are not physical disk I/O measurements.
+PostgreSQL shared blocks include hits and reads.
+PostgreSQL baseline has no secondary indexes.
+Filter predicates have approximately equal selectivity but different types and distributions.
+Granule counts describe the captured part layout.

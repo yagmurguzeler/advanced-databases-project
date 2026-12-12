@@ -1,0 +1,97 @@
+analyzed_plan
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT SUM(l_extendedprice) AS a0, SUM(l_quantity) AS a1, SUM(l_discount) AS a2, SUM(l_tax) AS a3, SUM(l_orderkey) AS a4, SUM(l_partkey) AS a5, SUM(l_suppkey) AS a6, SUM(l_linenumber) AS a7, SUM(EXTRACT(YEAR FROM l_shipdate)) AS a8, SUM(EXTRACT(YEAR FROM l_commitdate)) AS a9, SUM(EXTRACT(YEAR FROM l_receiptdate)) AS a10, SUM(LENGTH(l_returnflag)) AS a11, SUM(LENGTH(l_linestatus)) AS a12, SUM(LENGTH(l_shipinstruct)) AS a13, SUM(LENGTH(l_shipmode)) AS a14, SUM(LENGTH(l_comment)) AS a15 FROM scale_lineitem_1000000
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.0434s             ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│           0 rows          │
+│          (0.00s)          │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│    UNGROUPED_AGGREGATE    │
+│    ────────────────────   │
+│        Aggregates:        │
+│    sum_no_overflow(#0)    │
+│    sum_no_overflow(#1)    │
+│    sum_no_overflow(#2)    │
+│    sum_no_overflow(#3)    │
+│    sum_no_overflow(#4)    │
+│    sum_no_overflow(#5)    │
+│    sum_no_overflow(#6)    │
+│    sum_no_overflow(#7)    │
+│    sum_no_overflow(#8)    │
+│    sum_no_overflow(#9)    │
+│    sum_no_overflow(#10)   │
+│          sum(#11)         │
+│          sum(#12)         │
+│          sum(#13)         │
+│          sum(#14)         │
+│          sum(#15)         │
+│                           │
+│           1 row           │
+│          (0.01s)          │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│      l_extendedprice      │
+│         l_quantity        │
+│         l_discount        │
+│           l_tax           │
+│         l_orderkey        │
+│         l_partkey         │
+│         l_suppkey         │
+│        l_linenumber       │
+│     "year"(l_shipdate)    │
+│    "year"(l_commitdate)   │
+│   "year"(l_receiptdate)   │
+│    length(l_returnflag)   │
+│    length(l_linestatus)   │
+│   length(l_shipinstruct)  │
+│     length(l_shipmode)    │
+│     length(l_comment)     │
+│                           │
+│       1,000,000 rows      │
+│          (0.00s)          │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         TABLE_SCAN        │
+│    ────────────────────   │
+│           Table:          │
+│   scale_lineitem_1000000  │
+│                           │
+│   Type: Sequential Scan   │
+│                           │
+│        Projections:       │
+│      l_extendedprice      │
+│         l_quantity        │
+│         l_discount        │
+│           l_tax           │
+│         l_orderkey        │
+│         l_partkey         │
+│         l_suppkey         │
+│        l_linenumber       │
+│         l_shipdate        │
+│        l_commitdate       │
+│       l_receiptdate       │
+│        l_returnflag       │
+│        l_linestatus       │
+│       l_shipinstruct      │
+│         l_shipmode        │
+│         l_comment         │
+│                           │
+│       1,000,000 rows      │
+│          (0.03s)          │
+└───────────────────────────┘

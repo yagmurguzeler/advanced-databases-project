@@ -1,0 +1,11 @@
+Aggregate  (cost=88448.03..88448.04 rows=1 width=392) (actual time=316.218..316.219 rows=1 loops=1)
+  Output: sum(l_extendedprice), sum(l_quantity), sum(l_discount), sum(l_tax), sum(l_orderkey), sum(l_partkey), sum(l_suppkey), sum(l_linenumber), sum(EXTRACT(year FROM l_shipdate)), sum(EXTRACT(year FROM l_commitdate)), sum(EXTRACT(year FROM l_receiptdate)), sum(length((l_returnflag)::text)), sum(length((l_linestatus)::text)), sum(length((l_shipinstruct)::text)), sum(length((l_shipmode)::text)), sum(length((l_comment)::text))
+  Buffers: shared hit=5088 read=13360
+  ->  Seq Scan on public.scale_lineitem_1000000  (cost=0.00..28448.00 rows=1000000 width=114) (actual time=0.018..37.104 rows=1000000 loops=1)
+        Output: l_orderkey, l_partkey, l_suppkey, l_linenumber, l_quantity, l_extendedprice, l_discount, l_tax, l_returnflag, l_linestatus, l_shipdate, l_commitdate, l_receiptdate, l_shipinstruct, l_shipmode, l_comment
+        Buffers: shared hit=5088 read=13360
+Settings: max_parallel_workers_per_gather = '0', jit = 'off'
+Planning:
+  Buffers: shared hit=18
+Planning Time: 0.079 ms
+Execution Time: 316.248 ms

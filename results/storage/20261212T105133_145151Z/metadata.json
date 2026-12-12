@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "timestamp_utc": "20261212T105133_145151Z",
+  "sizes": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "reference_metadata": "results/scaling_20261211T130700_729251Z_metadata.json",
+  "python": "3.12.14",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "processor": "arm",
+  "measurement_boundaries": {
+    "DuckDB": "Checkpointed standalone database file minus empty database baseline.",
+    "ClickHouse": "Sum of bytes_on_disk for active parts.",
+    "PostgreSQL": "pg_total_relation_size for unindexed benchmark relations."
+  },
+  "limitations": [
+    "Engine-specific storage accounting boundaries.",
+    "DuckDB includes allocation and metadata overhead.",
+    "ClickHouse excludes inactive parts and WAL/logs.",
+    "ClickHouse column statistics cover Wide parts only.",
+    "PostgreSQL includes auxiliary relation storage.",
+    "Storage differences cannot be attributed solely to column orientation.",
+    "ClickHouse and PostgreSQL reuse previously checksum-validated benchmark tables; this script rechecks their row counts, not full digests."
+  ],
+  "versions": {
+    "duckdb": "1.4.4",
+    "clickhouse": "25.8.33.6",
+    "postgresql": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+  }
+}

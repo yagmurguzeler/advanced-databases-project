@@ -1,0 +1,141 @@
+{
+  "status": "complete",
+  "timestamp_utc": "20261212T105654_039887Z",
+  "sizes": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "widths": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "engines": [
+    "DuckDB",
+    "ClickHouse",
+    "PostgreSQL"
+  ],
+  "repetitions": 6,
+  "warmup_run": 1,
+  "python": "3.12.14",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "processor": "arm",
+  "reference_metadata": "results/scaling_20261211T130700_729251Z_metadata.json",
+  "reference_data_sha256": {
+    "1000": "40331f3f9cace9badd3757593a3d2aee3f33af6b879e142ff6fa84e5a6d3c0dd",
+    "10000": "ab6c4f2a783d8f4d9f276a599fa1c1142294ef380c8ca611443628dd8223e8f4",
+    "100000": "b7cd1db2c2720fe6a6beaeda0fa81fe9b8ca48c278f5729592307ac7508dd314",
+    "1000000": "0acc8c76623d5cd7bafc476eee979f8d839f31379bff549c05a98589ee2bebd0"
+  },
+  "queries": {
+    "P1": {
+      "columns": [
+        "l_extendedprice"
+      ],
+      "sql_template": "SELECT SUM(l_extendedprice) AS a0 FROM scale_lineitem_{rows}"
+    },
+    "P2": {
+      "columns": [
+        "l_extendedprice",
+        "l_quantity"
+      ],
+      "sql_template": "SELECT SUM(l_extendedprice) AS a0, SUM(l_quantity) AS a1 FROM scale_lineitem_{rows}"
+    },
+    "P4": {
+      "columns": [
+        "l_extendedprice",
+        "l_quantity",
+        "l_discount",
+        "l_tax"
+      ],
+      "sql_template": "SELECT SUM(l_extendedprice) AS a0, SUM(l_quantity) AS a1, SUM(l_discount) AS a2, SUM(l_tax) AS a3 FROM scale_lineitem_{rows}"
+    },
+    "P8": {
+      "columns": [
+        "l_extendedprice",
+        "l_quantity",
+        "l_discount",
+        "l_tax",
+        "l_orderkey",
+        "l_partkey",
+        "l_suppkey",
+        "l_linenumber"
+      ],
+      "sql_template": "SELECT SUM(l_extendedprice) AS a0, SUM(l_quantity) AS a1, SUM(l_discount) AS a2, SUM(l_tax) AS a3, SUM(l_orderkey) AS a4, SUM(l_partkey) AS a5, SUM(l_suppkey) AS a6, SUM(l_linenumber) AS a7 FROM scale_lineitem_{rows}"
+    },
+    "P16": {
+      "columns": [
+        "l_extendedprice",
+        "l_quantity",
+        "l_discount",
+        "l_tax",
+        "l_orderkey",
+        "l_partkey",
+        "l_suppkey",
+        "l_linenumber",
+        "l_shipdate",
+        "l_commitdate",
+        "l_receiptdate",
+        "l_returnflag",
+        "l_linestatus",
+        "l_shipinstruct",
+        "l_shipmode",
+        "l_comment"
+      ],
+      "sql_template": "SELECT SUM(l_extendedprice) AS a0, SUM(l_quantity) AS a1, SUM(l_discount) AS a2, SUM(l_tax) AS a3, SUM(l_orderkey) AS a4, SUM(l_partkey) AS a5, SUM(l_suppkey) AS a6, SUM(l_linenumber) AS a7, SUM(EXTRACT(YEAR FROM l_shipdate)) AS a8, SUM(EXTRACT(YEAR FROM l_commitdate)) AS a9, SUM(EXTRACT(YEAR FROM l_receiptdate)) AS a10, SUM(LENGTH(l_returnflag)) AS a11, SUM(LENGTH(l_linestatus)) AS a12, SUM(LENGTH(l_shipinstruct)) AS a13, SUM(LENGTH(l_shipmode)) AS a14, SUM(LENGTH(l_comment)) AS a15 FROM scale_lineitem_{rows}"
+    }
+  },
+  "settings": {
+    "duckdb": {
+      "threads": 1,
+      "memory_limit": "1GB",
+      "read_only": true
+    },
+    "clickhouse": {
+      "max_threads": 1,
+      "use_query_cache": 0
+    },
+    "postgresql": {
+      "max_parallel_workers_per_gather": 0,
+      "jit": "off",
+      "prepare_threshold": null
+    }
+  },
+  "methodology": [
+    "Existing validated TPC-H-derived subsets.",
+    "One aggregate result row per query.",
+    "Nested projections of 1, 2, 4, 8 and 16 columns.",
+    "Six repetitions per configuration.",
+    "First repetition excluded from summary.",
+    "Projection and engine orders rotated.",
+    "Client wall-clock time through result retrieval.",
+    "Cross-engine correctness checked after each run.",
+    "Repeat consistency and nested prefixes validated."
+  ],
+  "limitations": [
+    "Increasing projection width increases aggregation work.",
+    "Columns differ in type, compression and distribution.",
+    "Date extraction and string length add computation.",
+    "Warm-cache experiment; cold-cache I/O not isolated.",
+    "Embedded DuckDB versus client/server deployments.",
+    "Background database tasks are not fully controlled.",
+    "Previously checksum-validated tables are reused; this experiment rechecks row counts and aggregates, not complete table digests."
+  ],
+  "versions": {
+    "duckdb": "1.4.4",
+    "clickhouse": "25.8.33.6",
+    "postgresql": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+  },
+  "completed_sizes": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "raw_observations": 360,
+  "summary_observations": 60
+}

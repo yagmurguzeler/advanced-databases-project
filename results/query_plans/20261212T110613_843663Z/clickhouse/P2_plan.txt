@@ -1,0 +1,40 @@
+Expression ((Project names + Projection))
+Header: a0 Decimal(38, 2)
+        a1 Decimal(38, 2)
+Actions: INPUT : 0 -> sum(__table1.l_extendedprice) Decimal(38, 2) : 0
+         INPUT : 1 -> sum(__table1.l_quantity) Decimal(38, 2) : 1
+         ALIAS sum(__table1.l_extendedprice) :: 0 -> a0 Decimal(38, 2) : 2
+         ALIAS sum(__table1.l_quantity) :: 1 -> a1 Decimal(38, 2) : 0
+Positions: 2 0
+  Aggregating
+  Header: sum(__table1.l_extendedprice) Decimal(38, 2)
+          sum(__table1.l_quantity) Decimal(38, 2)
+  Keys:
+  Aggregates:
+      sum(__table1.l_extendedprice)
+        Function: sum(Decimal(15, 2)) → Decimal(38, 2)
+        Arguments: __table1.l_extendedprice
+      sum(__table1.l_quantity)
+        Function: sum(Decimal(15, 2)) → Decimal(38, 2)
+        Arguments: __table1.l_quantity
+  Skip merging: 0
+    Expression ((Before GROUP BY + Change column names to column identifiers))
+    Header: __table1.l_extendedprice Decimal(15, 2)
+            __table1.l_quantity Decimal(15, 2)
+    Actions: INPUT : 0 -> l_extendedprice Decimal(15, 2) : 0
+             INPUT : 1 -> l_quantity Decimal(15, 2) : 1
+             ALIAS l_extendedprice :: 0 -> __table1.l_extendedprice Decimal(15, 2) : 2
+             ALIAS l_quantity :: 1 -> __table1.l_quantity Decimal(15, 2) : 0
+    Positions: 2 0
+      ReadFromMergeTree (benchmark.scale_lineitem_1000000)
+      Header: l_extendedprice Decimal(15, 2)
+              l_quantity Decimal(15, 2)
+      ReadType: Default
+      Parts: 8
+      Granules: 100
+      Indexes:
+        PrimaryKey
+          Condition: true
+          Parts: 8/8
+          Granules: 100/100
+          Ranges: 8

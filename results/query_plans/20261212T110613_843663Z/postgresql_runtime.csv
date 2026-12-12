@@ -1,0 +1,10 @@
+query,dataset_rows,root_operator,scan_operator,actual_scan_output_rows,rows_removed_by_filter,scan_loops,estimated_rows_examined,shared_hit_blocks,shared_read_blocks,shared_total_blocks,shared_dirtied_blocks,shared_written_blocks,scan_actual_total_time_ms,planning_time_ms,execution_time_ms,result_rows,filter
+Q1,1000000,Sort,Seq Scan,985844,14156,1,1000000,4544,13904,18448,0,0,63.349,0.064,370.497,4,(scale_lineitem_1000000.l_shipdate <= '1998-09-02'::date)
+Q6,1000000,Aggregate,Seq Scan,19254,980746,1,1000000,4640,13808,18448,0,0,44.953,0.047,46.443,1,((scale_lineitem_1000000.l_shipdate >= '1994-01-01'::date) AND (scale_lineitem_1000000.l_shipdate < '1995-01-01'::date) AND (scale_lineitem_1000000.l_discount >= 0.05) AND (scale_lineitem_1000000.l_discount <= 0.07) AND (scale_lineitem_1000000.l_quantity < '24'::numeric))
+P1,1000000,Aggregate,Seq Scan,1000000,0,1,1000000,4736,13712,18448,0,0,36.216,0.024,79.813,1,
+P2,1000000,Aggregate,Seq Scan,1000000,0,1,1000000,4832,13616,18448,0,0,34.959,0.035,88.781,1,
+P4,1000000,Aggregate,Seq Scan,1000000,0,1,1000000,4928,13520,18448,0,0,37.855,0.031,120.724,1,
+P8,1000000,Aggregate,Seq Scan,1000000,0,1,1000000,5024,13424,18448,0,0,35.003,0.031,133.599,1,
+P16,1000000,Aggregate,Seq Scan,1000000,0,1,1000000,5120,13328,18448,0,0,36.712,0.04,314.836,1,
+F_KEY,1000000,Aggregate,Seq Scan,10005,989995,1,1000000,5216,13232,18448,0,0,24.136,0.036,24.715,1,(scale_lineitem_1000000.l_orderkey <= 10052)
+F_DATE,1000000,Aggregate,Seq Scan,10208,989792,1,1000000,5312,13136,18448,0,0,51.564,0.031,52.428,1,(scale_lineitem_1000000.l_shipdate <= '1992-03-17'::date)

@@ -30,7 +30,7 @@ DuckDB runs inside the Python process rather than behind a separate database ser
 
 Its storage is divided into row groups with columnar data inside them. Row groups support features including compression and parallel processing. During execution, DuckDB operators work on vectors collected into data chunks. Thus an aggregation can combine column scans with batched computation. [DuckDB 1.4 storage](https://www.duckdb.org/docs/1.4/internals/storage), [DuckDB execution format](https://duckdb.org/docs/current/internals/vector)
 
-In the scaling experiments, DuckDB uses one query thread. The tests exercise its native table storage, not direct queries against external CSV or Parquet files. We do not measure compression ratios or attribute the observed speed to any one internal mechanism.
+In the scaling experiments, DuckDB uses one query thread. The tests exercise its native table storage, not direct queries against external CSV or Parquet files. The original scaling experiments do not measure compression ratios or attribute the observed speed to any one internal mechanism. The additional [storage and execution experiments](storage_and_execution.md) inspect DuckDB segment compression methods, storage allocation, and query execution behavior.
 
 ### ClickHouse
 
@@ -122,6 +122,6 @@ The measurements support a workload-specific assessment: DuckDB performed well f
 
 They do not isolate columnar layout as the sole cause. Embedded versus client/server execution, HTTP versus TCP transport, Docker, data types, statement processing, physical ordering, and durability defaults differ. A PostgreSQL index is a separate configuration, not an additional database engine. A fixed batch of 100 writes also becomes a smaller fraction of the table as table size increases.
 
-The current workload has two single-table queries and no joins or concurrent clients. It does not measure storage savings, sustained ingestion, distributed scaling, or performance beyond one million tested records. Compression and vectorization explain relevant architectural choices, but their individual contributions require controlled experiments.
+The original analytical workload has two single-table queries. The additional experiments extend the investigation with storage measurements, five projection workloads, and two selective-filter workloads. The project still does not evaluate joins, concurrent clients, sustained ingestion, distributed scaling, or performance beyond one million tested records. Compression and vectorization explain relevant architectural choices, but their individual contributions cannot be fully isolated by the current experimental design.
 
-For a stronger final assessment, capture query plans, examine additional query types, and record the hardware and Docker resource allocation used. The existing results should be presented with the recorded settings and variability rather than as a universal ranking.
+The additional [physical storage and query execution study](storage_and_execution.md) provides analytical execution plans, additional query workloads, and the hardware and Docker resource configuration for the independent reproduction and extension experiments. The indexed PostgreSQL update access path remains outside the collected analytical execution evidence. All results should be presented with their recorded settings, measurement boundaries, and variability rather than as a universal ranking.

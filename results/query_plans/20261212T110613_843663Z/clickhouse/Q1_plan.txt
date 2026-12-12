@@ -1,0 +1,170 @@
+Expression (Project names)
+Header: l_returnflag String
+        l_linestatus String
+        sum_qty Decimal(38, 2)
+        sum_base_price Decimal(38, 2)
+        sum_disc_price Decimal(38, 4)
+        sum_charge Decimal(38, 6)
+        avg_qty Float64
+        avg_price Float64
+        avg_disc Float64
+        count_order UInt64
+Actions: INPUT : 0 -> __table1.l_returnflag String : 0
+         INPUT : 1 -> __table1.l_linestatus String : 1
+         INPUT : 2 -> sum(__table1.l_quantity) Decimal(38, 2) : 2
+         INPUT : 3 -> sum(__table1.l_extendedprice) Decimal(38, 2) : 3
+         INPUT : 4 -> sum(multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount))) Decimal(38, 4) : 4
+         INPUT : 5 -> sum(multiply(multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount)), plus(1_UInt8, ... Decimal(38, 6) : 5
+         INPUT : 6 -> avg(__table1.l_quantity) Float64 : 6
+         INPUT : 7 -> avg(__table1.l_extendedprice) Float64 : 7
+         INPUT : 8 -> avg(__table1.l_discount) Float64 : 8
+         INPUT : 9 -> count() UInt64 : 9
+         ALIAS __table1.l_returnflag :: 0 -> l_returnflag String : 10
+         ALIAS __table1.l_linestatus :: 1 -> l_linestatus String : 0
+         ALIAS sum(__table1.l_quantity) :: 2 -> sum_qty Decimal(38, 2) : 1
+         ALIAS sum(__table1.l_extendedprice) :: 3 -> sum_base_price Decimal(38, 2) : 2
+         ALIAS sum(multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount))) :: 4 -> sum_disc_price Decimal(38, 4) : 3
+         ALIAS sum(multiply(multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount)), plus(1_UInt8, __table1.l_tax))) :: 5 -> sum_charge Decimal(38, 6) : 4
+         ALIAS avg(__table1.l_quantity) :: 6 -> avg_qty Float64 : 5
+         ALIAS avg(__table1.l_extendedprice) :: 7 -> avg_price Float64 : 6
+         ALIAS avg(__table1.l_discount) :: 8 -> avg_disc Float64 : 7
+         ALIAS count() :: 9 -> count_order UInt64 : 8
+Positions: 10 0 1 2 3 4 5 6 7 8
+  Sorting (Sorting for ORDER BY)
+  Header: __table1.l_returnflag String
+          __table1.l_linestatus String
+          sum(__table1.l_quantity) Decimal(38, 2)
+          sum(__table1.l_extendedprice) Decimal(38, 2)
+          sum(multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount))) Decimal(38, 4)
+          sum(multiply(multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount)), plus(1_UInt8, __table1.l_tax))) Decimal(38, 6)
+          avg(__table1.l_quantity) Float64
+          avg(__table1.l_extendedprice) Float64
+          avg(__table1.l_discount) Float64
+          count() UInt64
+  Sort description: __table1.l_returnflag ASC, __table1.l_linestatus ASC
+    Expression ((Before ORDER BY + Projection))
+    Header: __table1.l_returnflag String
+            __table1.l_linestatus String
+            sum(__table1.l_quantity) Decimal(38, 2)
+            sum(__table1.l_extendedprice) Decimal(38, 2)
+            sum(multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount))) Decimal(38, 4)
+            sum(multiply(multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount)), plus(1_UInt8, __table1.l_tax))) Decimal(38, 6)
+            avg(__table1.l_quantity) Float64
+            avg(__table1.l_extendedprice) Float64
+            avg(__table1.l_discount) Float64
+            count() UInt64
+    Actions: INPUT :: 0 -> sum(__table1.l_quantity) Decimal(38, 2) : 0
+             INPUT :: 1 -> sum(__table1.l_extendedprice) Decimal(38, 2) : 1
+             INPUT :: 2 -> sum(multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount))) Decimal(38, 4) : 2
+             INPUT :: 3 -> sum(multiply(multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount)), plus(1_UInt8, ... Decimal(38, 6) : 3
+             INPUT :: 4 -> avg(__table1.l_quantity) Float64 : 4
+             INPUT :: 5 -> avg(__table1.l_extendedprice) Float64 : 5
+             INPUT :: 6 -> avg(__table1.l_discount) Float64 : 6
+             INPUT :: 7 -> count() UInt64 : 7
+             INPUT :: 8 -> __table1.l_returnflag String : 8
+             INPUT :: 9 -> __table1.l_linestatus String : 9
+    Positions: 8 9 0 1 2 3 4 5 6 7
+      Aggregating
+      Header: __table1.l_returnflag String
+              __table1.l_linestatus String
+              sum(__table1.l_quantity) Decimal(38, 2)
+              sum(__table1.l_extendedprice) Decimal(38, 2)
+              sum(multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount))) Decimal(38, 4)
+              sum(multiply(multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount)), plus(1_UInt8, __table1.l_tax))) Decimal(38, 6)
+              avg(__table1.l_quantity) Float64
+              avg(__table1.l_extendedprice) Float64
+              avg(__table1.l_discount) Float64
+              count() UInt64
+      Keys: __table1.l_returnflag, __table1.l_linestatus
+      Aggregates:
+          sum(__table1.l_quantity)
+            Function: sum(Decimal(15, 2)) → Decimal(38, 2)
+            Arguments: __table1.l_quantity
+          sum(__table1.l_extendedprice)
+            Function: sum(Decimal(15, 2)) → Decimal(38, 2)
+            Arguments: __table1.l_extendedprice
+          sum(multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount)))
+            Function: sum(Decimal(18, 4)) → Decimal(38, 4)
+            Arguments: multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount))
+          sum(multiply(multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount)), plus(1_UInt8, __table1.l_tax)))
+            Function: sum(Decimal(18, 6)) → Decimal(38, 6)
+            Arguments: multiply(multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount)), plus(1_UInt8, __table1.l_tax))
+          avg(__table1.l_quantity)
+            Function: avg(Decimal(15, 2)) → Float64
+            Arguments: __table1.l_quantity
+          avg(__table1.l_extendedprice)
+            Function: avg(Decimal(15, 2)) → Float64
+            Arguments: __table1.l_extendedprice
+          avg(__table1.l_discount)
+            Function: avg(Decimal(15, 2)) → Float64
+            Arguments: __table1.l_discount
+          count()
+            Function: count() → UInt64
+            Arguments: none
+      Skip merging: 0
+        Expression (Before GROUP BY)
+        Header: __table1.l_returnflag String
+                __table1.l_linestatus String
+                __table1.l_quantity Decimal(15, 2)
+                __table1.l_extendedprice Decimal(15, 2)
+                multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount)) Decimal(18, 4)
+                multiply(multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount)), plus(1_UInt8, __table1.l_tax)) Decimal(18, 6)
+                __table1.l_discount Decimal(15, 2)
+        Actions: INPUT :: 0 -> __table1.l_returnflag String : 0
+                 INPUT :: 1 -> __table1.l_linestatus String : 1
+                 INPUT :: 2 -> __table1.l_quantity Decimal(15, 2) : 2
+                 INPUT : 3 -> __table1.l_extendedprice Decimal(15, 2) : 3
+                 INPUT : 4 -> __table1.l_discount Decimal(15, 2) : 4
+                 INPUT : 5 -> __table1.l_tax Decimal(15, 2) : 5
+                 COLUMN Const(UInt8) -> 1_UInt8 UInt8 : 6
+                 FUNCTION minus(1_UInt8 : 6, __table1.l_discount : 4) -> minus(1_UInt8, __table1.l_discount) Decimal(15, 2) : 7
+                 FUNCTION plus(1_UInt8 :: 6, __table1.l_tax :: 5) -> plus(1_UInt8, __table1.l_tax) Decimal(15, 2) : 8
+                 FUNCTION multiply(__table1.l_extendedprice : 3, minus(1_UInt8, __table1.l_discount) :: 7) -> multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount)) Decimal(18, 4) : 5
+                 FUNCTION multiply(multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount)) : 5, plus(1_UInt8, __table1.l_tax) :: 8) -> multiply(multiply(__table1.l_extendedprice, minus(1_UInt8, __table1.l_discount)), plus(1_UInt8, __ta... Decimal(18, 6) : 7
+        Positions: 0 1 2 3 5 7 4
+          Expression ((WHERE + Change column names to column identifiers))
+          Header: __table1.l_returnflag String
+                  __table1.l_linestatus String
+                  __table1.l_quantity Decimal(15, 2)
+                  __table1.l_extendedprice Decimal(15, 2)
+                  __table1.l_discount Decimal(15, 2)
+                  __table1.l_tax Decimal(15, 2)
+          Actions: INPUT : 0 -> l_returnflag String : 0
+                   INPUT : 1 -> l_linestatus String : 1
+                   INPUT : 2 -> l_quantity Decimal(15, 2) : 2
+                   INPUT : 3 -> l_extendedprice Decimal(15, 2) : 3
+                   INPUT : 4 -> l_discount Decimal(15, 2) : 4
+                   INPUT : 5 -> l_tax Decimal(15, 2) : 5
+                   INPUT :: 6 -> l_shipdate Date : 6
+                   ALIAS l_returnflag :: 0 -> __table1.l_returnflag String : 7
+                   ALIAS l_linestatus :: 1 -> __table1.l_linestatus String : 0
+                   ALIAS l_quantity :: 2 -> __table1.l_quantity Decimal(15, 2) : 1
+                   ALIAS l_extendedprice :: 3 -> __table1.l_extendedprice Decimal(15, 2) : 2
+                   ALIAS l_discount :: 4 -> __table1.l_discount Decimal(15, 2) : 3
+                   ALIAS l_tax :: 5 -> __table1.l_tax Decimal(15, 2) : 4
+          Positions: 7 0 1 2 3 4
+            ReadFromMergeTree (benchmark.scale_lineitem_1000000)
+            Header: l_shipdate Date
+                    l_returnflag String
+                    l_linestatus String
+                    l_quantity Decimal(15, 2)
+                    l_extendedprice Decimal(15, 2)
+                    l_discount Decimal(15, 2)
+                    l_tax Decimal(15, 2)
+            ReadType: Default
+            Parts: 8
+            Granules: 100
+            Prewhere info
+            Need filter: 1
+              Prewhere filter
+              Prewhere filter column: lessOrEquals(__table1.l_shipdate, _CAST(10471_Date, 'Date'_String)) (removed)
+              Actions: INPUT : 0 -> l_shipdate Date : 0
+                       COLUMN Const(UInt16) -> _CAST(10471_Date, 'Date'_String) Date : 1
+                       FUNCTION lessOrEquals(l_shipdate : 0, _CAST(10471_Date, 'Date'_String) :: 1) -> lessOrEquals(__table1.l_shipdate, _CAST(10471_Date, 'Date'_String)) UInt8 : 2
+              Positions: 0 2
+            Indexes:
+              PrimaryKey
+                Condition: true
+                Parts: 8/8
+                Granules: 100/100
+                Ranges: 8

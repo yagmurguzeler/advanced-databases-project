@@ -1,0 +1,106 @@
+Expression ((Project names + Projection))
+Header: a0 Decimal(38, 2)
+        a1 Decimal(38, 2)
+        a2 Decimal(38, 2)
+        a3 Decimal(38, 2)
+        a4 Int64
+        a5 Int64
+        a6 Int64
+        a7 Int64
+Actions: INPUT : 0 -> sum(__table1.l_extendedprice) Decimal(38, 2) : 0
+         INPUT : 1 -> sum(__table1.l_quantity) Decimal(38, 2) : 1
+         INPUT : 2 -> sum(__table1.l_discount) Decimal(38, 2) : 2
+         INPUT : 3 -> sum(__table1.l_tax) Decimal(38, 2) : 3
+         INPUT : 4 -> sum(__table1.l_orderkey) Int64 : 4
+         INPUT : 5 -> sum(__table1.l_partkey) Int64 : 5
+         INPUT : 6 -> sum(__table1.l_suppkey) Int64 : 6
+         INPUT : 7 -> sum(__table1.l_linenumber) Int64 : 7
+         ALIAS sum(__table1.l_extendedprice) :: 0 -> a0 Decimal(38, 2) : 8
+         ALIAS sum(__table1.l_quantity) :: 1 -> a1 Decimal(38, 2) : 0
+         ALIAS sum(__table1.l_discount) :: 2 -> a2 Decimal(38, 2) : 1
+         ALIAS sum(__table1.l_tax) :: 3 -> a3 Decimal(38, 2) : 2
+         ALIAS sum(__table1.l_orderkey) :: 4 -> a4 Int64 : 3
+         ALIAS sum(__table1.l_partkey) :: 5 -> a5 Int64 : 4
+         ALIAS sum(__table1.l_suppkey) :: 6 -> a6 Int64 : 5
+         ALIAS sum(__table1.l_linenumber) :: 7 -> a7 Int64 : 6
+Positions: 8 0 1 2 3 4 5 6
+  Aggregating
+  Header: sum(__table1.l_extendedprice) Decimal(38, 2)
+          sum(__table1.l_quantity) Decimal(38, 2)
+          sum(__table1.l_discount) Decimal(38, 2)
+          sum(__table1.l_tax) Decimal(38, 2)
+          sum(__table1.l_orderkey) Int64
+          sum(__table1.l_partkey) Int64
+          sum(__table1.l_suppkey) Int64
+          sum(__table1.l_linenumber) Int64
+  Keys:
+  Aggregates:
+      sum(__table1.l_extendedprice)
+        Function: sum(Decimal(15, 2)) → Decimal(38, 2)
+        Arguments: __table1.l_extendedprice
+      sum(__table1.l_quantity)
+        Function: sum(Decimal(15, 2)) → Decimal(38, 2)
+        Arguments: __table1.l_quantity
+      sum(__table1.l_discount)
+        Function: sum(Decimal(15, 2)) → Decimal(38, 2)
+        Arguments: __table1.l_discount
+      sum(__table1.l_tax)
+        Function: sum(Decimal(15, 2)) → Decimal(38, 2)
+        Arguments: __table1.l_tax
+      sum(__table1.l_orderkey)
+        Function: sum(Int64) → Int64
+        Arguments: __table1.l_orderkey
+      sum(__table1.l_partkey)
+        Function: sum(Int64) → Int64
+        Arguments: __table1.l_partkey
+      sum(__table1.l_suppkey)
+        Function: sum(Int64) → Int64
+        Arguments: __table1.l_suppkey
+      sum(__table1.l_linenumber)
+        Function: sum(Int64) → Int64
+        Arguments: __table1.l_linenumber
+  Skip merging: 0
+    Expression ((Before GROUP BY + Change column names to column identifiers))
+    Header: __table1.l_extendedprice Decimal(15, 2)
+            __table1.l_quantity Decimal(15, 2)
+            __table1.l_discount Decimal(15, 2)
+            __table1.l_tax Decimal(15, 2)
+            __table1.l_orderkey Int64
+            __table1.l_partkey Int64
+            __table1.l_suppkey Int64
+            __table1.l_linenumber Int64
+    Actions: INPUT : 0 -> l_extendedprice Decimal(15, 2) : 0
+             INPUT : 1 -> l_quantity Decimal(15, 2) : 1
+             INPUT : 2 -> l_discount Decimal(15, 2) : 2
+             INPUT : 3 -> l_tax Decimal(15, 2) : 3
+             INPUT : 4 -> l_orderkey Int64 : 4
+             INPUT : 5 -> l_partkey Int64 : 5
+             INPUT : 6 -> l_suppkey Int64 : 6
+             INPUT : 7 -> l_linenumber Int64 : 7
+             ALIAS l_extendedprice :: 0 -> __table1.l_extendedprice Decimal(15, 2) : 8
+             ALIAS l_quantity :: 1 -> __table1.l_quantity Decimal(15, 2) : 0
+             ALIAS l_discount :: 2 -> __table1.l_discount Decimal(15, 2) : 1
+             ALIAS l_tax :: 3 -> __table1.l_tax Decimal(15, 2) : 2
+             ALIAS l_orderkey :: 4 -> __table1.l_orderkey Int64 : 3
+             ALIAS l_partkey :: 5 -> __table1.l_partkey Int64 : 4
+             ALIAS l_suppkey :: 6 -> __table1.l_suppkey Int64 : 5
+             ALIAS l_linenumber :: 7 -> __table1.l_linenumber Int64 : 6
+    Positions: 8 0 1 2 3 4 5 6
+      ReadFromMergeTree (benchmark.scale_lineitem_1000000)
+      Header: l_extendedprice Decimal(15, 2)
+              l_quantity Decimal(15, 2)
+              l_discount Decimal(15, 2)
+              l_tax Decimal(15, 2)
+              l_orderkey Int64
+              l_partkey Int64
+              l_suppkey Int64
+              l_linenumber Int64
+      ReadType: Default
+      Parts: 8
+      Granules: 100
+      Indexes:
+        PrimaryKey
+          Condition: true
+          Parts: 8/8
+          Granules: 100/100
+          Ranges: 8

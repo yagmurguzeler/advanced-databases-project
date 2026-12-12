@@ -1,0 +1,37 @@
+physical_plan
+┌───────────────────────────┐
+│    UNGROUPED_AGGREGATE    │
+│    ────────────────────   │
+│        Aggregates:        │
+│    sum_no_overflow(#0)    │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│     (l_extendedprice *    │
+│         l_discount)       │
+│                           │
+│       ~200,000 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         SEQ_SCAN          │
+│    ────────────────────   │
+│           Table:          │
+│   scale_lineitem_1000000  │
+│                           │
+│   Type: Sequential Scan   │
+│                           │
+│        Projections:       │
+│         l_discount        │
+│      l_extendedprice      │
+│                           │
+│          Filters:         │
+│ l_shipdate>='1994-01-01': │
+│ :DATE AND l_shipdate<'1995│
+│       -01-01'::DATE       │
+│    l_discount>=0.05 AND   │
+│      l_discount<=0.07     │
+│      l_quantity<24.00     │
+│                           │
+│       ~200,000 rows       │
+└───────────────────────────┘
