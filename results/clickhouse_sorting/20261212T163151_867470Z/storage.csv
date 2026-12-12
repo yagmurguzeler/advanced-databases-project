@@ -1,0 +1,9 @@
+rows,configuration,name,part_type,marks,bytes_on_disk,data_compressed_bytes,data_uncompressed_bytes
+1000,order_key,all_1_1_1,Compact,2,52644,51256,120943
+1000,ship_date,all_1_1_1,Compact,2,54304,52920,120943
+10000,order_key,all_1_1_1,Compact,2,486701,485300,1198059
+10000,ship_date,all_1_1_1,Compact,2,495647,494244,1198059
+100000,order_key,all_1_10_2,Wide,14,4784374,4781192,11986738
+100000,ship_date,all_1_10_2,Wide,14,4773711,4770505,11986738
+1000000,order_key,all_1_100_4,Wide,101,47694433,47687902,119788948
+1000000,ship_date,all_1_100_4,Wide,128,48120109,48110979,119788948

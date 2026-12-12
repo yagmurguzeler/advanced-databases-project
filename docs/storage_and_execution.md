@@ -190,7 +190,7 @@ F_KEY reads 98% fewer rows, selects 98% fewer marks and reports 96.80% lower log
 
 ![Filter scan comparison](../figures/query_plans/20261212T110613_843663Z/filter_scan_comparison.png)
 
-The PostgreSQL baseline lacks supporting indexes. An indexed configuration could behave differently. The comparison illustrates physical design, not columnar storage in isolation. Alternative ClickHouse sorting keys might improve shipment-date workloads but could change compression and write behavior; no alternative layout is benchmarked here.
+The PostgreSQL baseline lacks supporting indexes. An indexed configuration could behave differently. The comparison illustrates physical design, not columnar storage in isolation. Alternative ClickHouse sorting keys can change pruning, compression and write behavior. A subsequent [controlled sorting-key investigation](clickhouse_sorting_keys.md) evaluates a shipment-date-oriented layout and includes a fixed-granularity control. Ingestion and merge costs remain outside the scope of that investigation.
 
 ## 10. Overall assessment
 

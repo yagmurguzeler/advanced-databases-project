@@ -2,7 +2,7 @@
 
 **INFO-H415 — Advanced Databases**
 
-A comparative study of DuckDB and ClickHouse for analytical workloads, with PostgreSQL as a row-oriented baseline. The project examines query performance, small batch inserts, targeted updates, physical storage efficiency, column projection, and query execution mechanisms as data volume increases. Dataset integrity, experimental configuration, and statistical robustness are examined through reproducible methodology audits.
+A comparative study of DuckDB and ClickHouse for analytical workloads, with PostgreSQL as a row-oriented baseline. The project examines query performance, small batch inserts, targeted updates, physical storage efficiency, column projection, and query execution mechanisms as data volume increases. Dataset integrity, experimental configuration, and statistical robustness are examined through reproducible methodology audits. Additional controlled experiments examine PostgreSQL index trade-offs and ClickHouse sorting-key selection.
 
 ## Team
 
@@ -139,6 +139,46 @@ write measurements remain the principal latency results.
 See the [PostgreSQL update execution analysis](docs/postgresql_update_execution.md)
 for execution mechanisms, figures, and limitations.
 
+## ClickHouse Sorting-Key Analysis
+
+A controlled MergeTree experiment compares two physical layouts:
+
+- Order-key sorting: `(l_orderkey, l_linenumber)`.
+- Ship-date sorting: `(l_shipdate, l_orderkey, l_linenumber)`.
+
+Five workloads are evaluated across all four dataset sizes.
+A supplementary million-row experiment uses fixed granularity,
+with 123 searchable granules in both layouts.
+
+Fixed-granularity results at one million records:
+
+| Query | Order key (ms) | Ship date (ms) | Preferred layout |
+| --- | ---: | ---: | --- |
+| Q1 | 52.564 | 52.252 | No substantial difference |
+| Q6 | 12.835 | 5.535 | Ship date |
+| P1 | 5.184 | 5.222 | No substantial difference |
+| F_KEY | 1.843 | 9.015 | Order key |
+| F_DATE | 5.180 | 1.912 | Ship date |
+
+Ship-date sorting achieves speedups of 2.32x for Q6 and
+2.71x for F_DATE. Order-key sorting achieves a 4.89x
+speedup for F_KEY.
+
+Both selective filters eliminate 121 of 123 searchable
+granules when aligned with the leading sorting-key attribute,
+reducing the number of records read by 98.36%.
+
+The ship-date layout requires approximately 0.66% more
+active-part storage in the fixed-granularity experiment.
+
+The two experiments contain 250 measured executions across
+50 configurations. The findings demonstrate workload-specific
+physical-design trade-offs rather than a universally optimal
+sorting key.
+
+See the [ClickHouse sorting-key analysis](docs/clickhouse_sorting_keys.md)
+for execution evidence, granularity controls, figures, and limitations.
+
 ## Setup
 
 Requires Python 3.9 or later and Docker Desktop. Python 3.11 or later is recommended for a new environment.
@@ -260,6 +300,27 @@ results. Original benchmark tables are not updated.
 For a new experiment, substitute its completed result
 directory in the plotting command.
 
+### ClickHouse sorting-key experiments
+
+With the validated datasets and ClickHouse service available:
+
+```bash
+python scripts/benchmark_clickhouse_sorting.py
+
+python scripts/benchmark_clickhouse_sorting.py --rows 1000000 --fixed-granularity
+
+python scripts/plot_clickhouse_sorting.py \
+  --source results/clickhouse_sorting/20261212T163151_867470Z \
+  --fixed results/clickhouse_sorting_fixed/20261212T171018_253652Z
+```
+
+Both experiments use isolated scratch tables and validate
+their contents against the canonical dataset digests.
+The original benchmark tables are not modified.
+
+For new experiments, substitute the corresponding completed
+result directories in the plotting command.
+
 ### Repository organization
 
 | Location | Contents |
@@ -274,7 +335,9 @@ directory in the plotting command.
 | `results/statistics/` | Descriptive statistics and reproduction comparisons |
 | `results/methodology_audit/` | Dataset integrity and configuration evidence |
 | `results/postgresql_update_plans/` | Indexed and unindexed update execution diagnostics |
-| `figures/` | Write, storage, projection, execution, statistical, and update diagnostic figures |
+| `results/clickhouse_sorting/` | Sorting-key experiments across four dataset sizes |
+| `results/clickhouse_sorting_fixed/` | Million-row fixed-granularity control |
+| `figures/` | Write, storage, projection, execution, statistical, update, and sorting-key figures |
 | `data/` | Local generated datasets and preliminary smoke tests; ignored by Git |
 
 The original analytical and write benchmark results are retained
@@ -288,6 +351,7 @@ experiments.
 - [Physical storage and query execution](docs/storage_and_execution.md)
 - [Methodology audit and statistical robustness](docs/benchmark_methodology_audit.md)
 - [PostgreSQL update execution and index trade-offs](docs/postgresql_update_execution.md)
+- [ClickHouse sorting keys, sparse indexes and granularity](docs/clickhouse_sorting_keys.md)
 - [Independent scaling reproduction](results/reproduction/20261212T104700_697597Z/)
 
 ## References

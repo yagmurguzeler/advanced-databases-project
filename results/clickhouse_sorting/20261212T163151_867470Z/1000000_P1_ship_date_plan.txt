@@ -1,0 +1,10 @@
+Expression ((Project names + Projection))
+  Aggregating
+    Expression ((Before GROUP BY + Change column names to column identifiers))
+      ReadFromMergeTree (benchmark.adb_sort_cfe4d703019b41ba80de3fafdc3deeef_ship_date)
+      Indexes:
+        PrimaryKey
+          Condition: true
+          Parts: 1/1
+          Granules: 127/127
+          Ranges: 1

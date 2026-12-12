@@ -1,0 +1,164 @@
+{
+  "status": "complete",
+  "sizes": [
+    1000000
+  ],
+  "sorting_keys": {
+    "order_key": "l_orderkey, l_linenumber",
+    "ship_date": "l_shipdate, l_orderkey, l_linenumber"
+  },
+  "settings": {
+    "max_threads": 1,
+    "use_query_cache": 0,
+    "use_uncompressed_cache": 0
+  },
+  "reference": "results/scaling_20261211T130700_729251Z_metadata.json",
+  "python": "3.12.14",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "preparation": "Identical 10000-row input batches; OPTIMIZE FINAL on scratch tables only; one active part required.",
+  "measurement": "Client wall time; six runs, first excluded; diagnostics separate; warm caches allowed.",
+  "datasets": {
+    "1000000": {
+      "sha256": "0acc8c76623d5cd7bafc476eee979f8d839f31379bff549c05a98589ee2bebd0",
+      "thresholds": {
+        "orderkey": 10052,
+        "shipdate": "1992-03-17"
+      },
+      "queries": {
+        "Q1": "\n        SELECT l_returnflag, l_linestatus,\n               sum(l_quantity) AS sum_qty,\n               sum(l_extendedprice) AS sum_base_price,\n               sum(l_extendedprice * (1 - l_discount)) AS sum_disc_price,\n               sum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) AS sum_charge,\n               avg(l_quantity) AS avg_qty,\n               avg(l_extendedprice) AS avg_price,\n               avg(l_discount) AS avg_disc,\n               count(*) AS count_order\n        FROM {table}\n        WHERE l_shipdate <= DATE '1998-09-02'\n        GROUP BY l_returnflag, l_linestatus\n        ORDER BY l_returnflag, l_linestatus\n    ",
+        "Q6": "\n        SELECT sum(l_extendedprice * l_discount) AS revenue\n        FROM {table}\n        WHERE l_shipdate >= DATE '1994-01-01'\n          AND l_shipdate < DATE '1995-01-01'\n          AND l_discount BETWEEN 0.05 AND 0.07\n          AND l_quantity < 24\n    ",
+        "P1": "SELECT SUM(l_extendedprice) AS a0 FROM {table}",
+        "F_KEY": "SELECT COUNT(*) AS matching_rows, SUM(l_extendedprice) AS revenue FROM {table} WHERE l_orderkey <= 10052",
+        "F_DATE": "SELECT COUNT(*) AS matching_rows, SUM(l_extendedprice) AS revenue FROM {table} WHERE l_shipdate <= DATE '1992-03-17'"
+      },
+      "expected": {
+        "Q1": [
+          [
+            "A",
+            "F",
+            "6296864.00",
+            "8940993087.79",
+            "8493096295.2751",
+            "8833020316.747992",
+            25.542496704188217,
+            36268.09892623466,
+            0.05010140959334753,
+            246525
+          ],
+          [
+            "N",
+            "F",
+            "160754.00",
+            "227390948.62",
+            "216140108.3178",
+            "224708263.553689",
+            25.200501646026023,
+            35646.80179024926,
+            0.04959084496002508,
+            6379
+          ],
+          [
+            "N",
+            "O",
+            "12420920.00",
+            "17631864201.02",
+            "16749575662.8014",
+            "17419918236.170157",
+            25.550141009052965,
+            36269.18268441742,
+            0.05007090564632749,
+            486139
+          ],
+          [
+            "R",
+            "F",
+            "6298569.00",
+            "8945287823.54",
+            "8498658248.0397",
+            "8838656459.523389",
+            25.52084067730682,
+            36244.94156644422,
+            0.05003269840883951,
+            246801
+          ]
+        ],
+        "Q6": [
+          [
+            "19724874.8840"
+          ]
+        ],
+        "P1": [
+          [
+            "36254605789.70"
+          ]
+        ],
+        "F_KEY": [
+          [
+            10005,
+            "364949907.58"
+          ]
+        ],
+        "F_DATE": [
+          [
+            10208,
+            "370627451.92"
+          ]
+        ]
+      },
+      "parts_before": {
+        "order_key": [
+          {
+            "name": "all_1_100_4",
+            "part_type": "Wide",
+            "rows": 1000000,
+            "marks": 123,
+            "bytes_on_disk": 47772643,
+            "data_compressed_bytes": 47765048,
+            "data_uncompressed_bytes": 119788948
+          }
+        ],
+        "ship_date": [
+          {
+            "name": "all_1_100_4",
+            "part_type": "Wide",
+            "rows": 1000000,
+            "marks": 123,
+            "bytes_on_disk": 48089545,
+            "data_compressed_bytes": 48081584,
+            "data_uncompressed_bytes": 119788948
+          }
+        ]
+      },
+      "parts_after": {
+        "order_key": [
+          {
+            "name": "all_1_100_4",
+            "part_type": "Wide",
+            "rows": 1000000,
+            "marks": 123,
+            "bytes_on_disk": 47772643,
+            "data_compressed_bytes": 47765048,
+            "data_uncompressed_bytes": 119788948
+          }
+        ],
+        "ship_date": [
+          {
+            "name": "all_1_100_4",
+            "part_type": "Wide",
+            "rows": 1000000,
+            "marks": 123,
+            "bytes_on_disk": 48089545,
+            "data_compressed_bytes": 48081584,
+            "data_uncompressed_bytes": 119788948
+          }
+        ]
+      }
+    }
+  },
+  "fixed_granularity": true,
+  "granularity_overrides": {
+    "index_granularity": 8192,
+    "index_granularity_bytes": 0
+  },
+  "clickhouse_version": "25.8.33.6"
+}

@@ -1,0 +1,14 @@
+Expression ((Project names + Projection))
+  Aggregating
+    Expression (Before GROUP BY)
+      Expression ((WHERE + Change column names to column identifiers))
+        ReadFromMergeTree (benchmark.adb_sort_1c00ba48dfe2419e98cf700f73e8a4ae_order_key)
+        Indexes:
+          PrimaryKey
+            Keys:
+              l_orderkey
+            Condition: (l_orderkey in (-Inf, 10052])
+            Parts: 1/1
+            Granules: 2/123
+            Search Algorithm: binary search
+            Ranges: 1

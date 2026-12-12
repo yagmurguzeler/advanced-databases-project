@@ -1,0 +1,3 @@
+rows,configuration,name,part_type,marks,bytes_on_disk,data_compressed_bytes,data_uncompressed_bytes
+1000000,order_key,all_1_100_4,Wide,123,47772643,47765048,119788948
+1000000,ship_date,all_1_100_4,Wide,123,48089545,48081584,119788948
