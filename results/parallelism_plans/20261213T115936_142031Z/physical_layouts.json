@@ -1,0 +1,962 @@
+[
+  {
+    "rows": 100000,
+    "stage": "before_diagnostics",
+    "parts": {
+      "customer": [
+        {
+          "name": "all_1_1_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 857653,
+          "data_compressed_bytes": 856901,
+          "data_uncompressed_bytes": 1652150
+        },
+        {
+          "name": "all_2_2_0",
+          "part_type": "Compact",
+          "rows": 3705,
+          "marks": 2,
+          "bytes_on_disk": 314202,
+          "data_compressed_bytes": 313459,
+          "data_uncompressed_bytes": 609907
+        }
+      ],
+      "orders": [
+        {
+          "name": "all_1_1_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 422398,
+          "data_compressed_bytes": 421549,
+          "data_uncompressed_bytes": 1030298
+        },
+        {
+          "name": "all_2_2_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 421979,
+          "data_compressed_bytes": 421130,
+          "data_uncompressed_bytes": 1028702
+        },
+        {
+          "name": "all_3_3_0",
+          "part_type": "Compact",
+          "rows": 4896,
+          "marks": 2,
+          "bytes_on_disk": 207165,
+          "data_compressed_bytes": 206326,
+          "data_uncompressed_bytes": 503534
+        }
+      ],
+      "lineitem": [
+        {
+          "name": "all_10_10_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 485743,
+          "data_compressed_bytes": 484341,
+          "data_uncompressed_bytes": 1199979
+        },
+        {
+          "name": "all_1_6_1",
+          "part_type": "Compact",
+          "rows": 60000,
+          "marks": 7,
+          "bytes_on_disk": 2910834,
+          "data_compressed_bytes": 2909147,
+          "data_uncompressed_bytes": 7191268
+        },
+        {
+          "name": "all_7_7_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 486430,
+          "data_compressed_bytes": 485028,
+          "data_uncompressed_bytes": 1198808
+        },
+        {
+          "name": "all_8_8_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 484844,
+          "data_compressed_bytes": 483441,
+          "data_uncompressed_bytes": 1198252
+        },
+        {
+          "name": "all_9_9_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 485919,
+          "data_compressed_bytes": 484516,
+          "data_uncompressed_bytes": 1198431
+        }
+      ]
+    }
+  },
+  {
+    "rows": 100000,
+    "stage": "after_Q1",
+    "parts": {
+      "customer": [
+        {
+          "name": "all_1_1_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 857653,
+          "data_compressed_bytes": 856901,
+          "data_uncompressed_bytes": 1652150
+        },
+        {
+          "name": "all_2_2_0",
+          "part_type": "Compact",
+          "rows": 3705,
+          "marks": 2,
+          "bytes_on_disk": 314202,
+          "data_compressed_bytes": 313459,
+          "data_uncompressed_bytes": 609907
+        }
+      ],
+      "orders": [
+        {
+          "name": "all_1_1_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 422398,
+          "data_compressed_bytes": 421549,
+          "data_uncompressed_bytes": 1030298
+        },
+        {
+          "name": "all_2_2_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 421979,
+          "data_compressed_bytes": 421130,
+          "data_uncompressed_bytes": 1028702
+        },
+        {
+          "name": "all_3_3_0",
+          "part_type": "Compact",
+          "rows": 4896,
+          "marks": 2,
+          "bytes_on_disk": 207165,
+          "data_compressed_bytes": 206326,
+          "data_uncompressed_bytes": 503534
+        }
+      ],
+      "lineitem": [
+        {
+          "name": "all_10_10_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 485743,
+          "data_compressed_bytes": 484341,
+          "data_uncompressed_bytes": 1199979
+        },
+        {
+          "name": "all_1_6_1",
+          "part_type": "Compact",
+          "rows": 60000,
+          "marks": 7,
+          "bytes_on_disk": 2910834,
+          "data_compressed_bytes": 2909147,
+          "data_uncompressed_bytes": 7191268
+        },
+        {
+          "name": "all_7_7_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 486430,
+          "data_compressed_bytes": 485028,
+          "data_uncompressed_bytes": 1198808
+        },
+        {
+          "name": "all_8_8_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 484844,
+          "data_compressed_bytes": 483441,
+          "data_uncompressed_bytes": 1198252
+        },
+        {
+          "name": "all_9_9_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 485919,
+          "data_compressed_bytes": 484516,
+          "data_uncompressed_bytes": 1198431
+        }
+      ]
+    }
+  },
+  {
+    "rows": 100000,
+    "stage": "after_Q6",
+    "parts": {
+      "customer": [
+        {
+          "name": "all_1_1_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 857653,
+          "data_compressed_bytes": 856901,
+          "data_uncompressed_bytes": 1652150
+        },
+        {
+          "name": "all_2_2_0",
+          "part_type": "Compact",
+          "rows": 3705,
+          "marks": 2,
+          "bytes_on_disk": 314202,
+          "data_compressed_bytes": 313459,
+          "data_uncompressed_bytes": 609907
+        }
+      ],
+      "orders": [
+        {
+          "name": "all_1_1_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 422398,
+          "data_compressed_bytes": 421549,
+          "data_uncompressed_bytes": 1030298
+        },
+        {
+          "name": "all_2_2_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 421979,
+          "data_compressed_bytes": 421130,
+          "data_uncompressed_bytes": 1028702
+        },
+        {
+          "name": "all_3_3_0",
+          "part_type": "Compact",
+          "rows": 4896,
+          "marks": 2,
+          "bytes_on_disk": 207165,
+          "data_compressed_bytes": 206326,
+          "data_uncompressed_bytes": 503534
+        }
+      ],
+      "lineitem": [
+        {
+          "name": "all_10_10_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 485743,
+          "data_compressed_bytes": 484341,
+          "data_uncompressed_bytes": 1199979
+        },
+        {
+          "name": "all_1_6_1",
+          "part_type": "Compact",
+          "rows": 60000,
+          "marks": 7,
+          "bytes_on_disk": 2910834,
+          "data_compressed_bytes": 2909147,
+          "data_uncompressed_bytes": 7191268
+        },
+        {
+          "name": "all_7_7_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 486430,
+          "data_compressed_bytes": 485028,
+          "data_uncompressed_bytes": 1198808
+        },
+        {
+          "name": "all_8_8_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 484844,
+          "data_compressed_bytes": 483441,
+          "data_uncompressed_bytes": 1198252
+        },
+        {
+          "name": "all_9_9_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 485919,
+          "data_compressed_bytes": 484516,
+          "data_uncompressed_bytes": 1198431
+        }
+      ]
+    }
+  },
+  {
+    "rows": 100000,
+    "stage": "after_Q3",
+    "parts": {
+      "customer": [
+        {
+          "name": "all_1_1_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 857653,
+          "data_compressed_bytes": 856901,
+          "data_uncompressed_bytes": 1652150
+        },
+        {
+          "name": "all_2_2_0",
+          "part_type": "Compact",
+          "rows": 3705,
+          "marks": 2,
+          "bytes_on_disk": 314202,
+          "data_compressed_bytes": 313459,
+          "data_uncompressed_bytes": 609907
+        }
+      ],
+      "orders": [
+        {
+          "name": "all_1_1_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 422398,
+          "data_compressed_bytes": 421549,
+          "data_uncompressed_bytes": 1030298
+        },
+        {
+          "name": "all_2_2_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 421979,
+          "data_compressed_bytes": 421130,
+          "data_uncompressed_bytes": 1028702
+        },
+        {
+          "name": "all_3_3_0",
+          "part_type": "Compact",
+          "rows": 4896,
+          "marks": 2,
+          "bytes_on_disk": 207165,
+          "data_compressed_bytes": 206326,
+          "data_uncompressed_bytes": 503534
+        }
+      ],
+      "lineitem": [
+        {
+          "name": "all_10_10_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 485743,
+          "data_compressed_bytes": 484341,
+          "data_uncompressed_bytes": 1199979
+        },
+        {
+          "name": "all_1_6_1",
+          "part_type": "Compact",
+          "rows": 60000,
+          "marks": 7,
+          "bytes_on_disk": 2910834,
+          "data_compressed_bytes": 2909147,
+          "data_uncompressed_bytes": 7191268
+        },
+        {
+          "name": "all_7_7_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 486430,
+          "data_compressed_bytes": 485028,
+          "data_uncompressed_bytes": 1198808
+        },
+        {
+          "name": "all_8_8_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 484844,
+          "data_compressed_bytes": 483441,
+          "data_uncompressed_bytes": 1198252
+        },
+        {
+          "name": "all_9_9_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 485919,
+          "data_compressed_bytes": 484516,
+          "data_uncompressed_bytes": 1198431
+        }
+      ]
+    }
+  },
+  {
+    "rows": 1000000,
+    "stage": "before_diagnostics",
+    "parts": {
+      "customer": [
+        {
+          "name": "all_1_1_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 857016,
+          "data_compressed_bytes": 856264,
+          "data_uncompressed_bytes": 1650359
+        },
+        {
+          "name": "all_2_2_0",
+          "part_type": "Compact",
+          "rows": 9996,
+          "marks": 2,
+          "bytes_on_disk": 854013,
+          "data_compressed_bytes": 853270,
+          "data_uncompressed_bytes": 1645853
+        }
+      ],
+      "orders": [
+        {
+          "name": "all_18_23_1",
+          "part_type": "Compact",
+          "rows": 60000,
+          "marks": 7,
+          "bytes_on_disk": 2525040,
+          "data_compressed_bytes": 2523989,
+          "data_uncompressed_bytes": 6178372
+        },
+        {
+          "name": "all_1_17_2",
+          "part_type": "Wide",
+          "rows": 170000,
+          "marks": 22,
+          "bytes_on_disk": 7132321,
+          "data_compressed_bytes": 7130146,
+          "data_uncompressed_bytes": 17498218
+        },
+        {
+          "name": "all_24_24_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 422013,
+          "data_compressed_bytes": 421164,
+          "data_uncompressed_bytes": 1029715
+        },
+        {
+          "name": "all_25_25_0",
+          "part_type": "Compact",
+          "rows": 9987,
+          "marks": 2,
+          "bytes_on_disk": 420468,
+          "data_compressed_bytes": 419630,
+          "data_uncompressed_bytes": 1027993
+        }
+      ],
+      "lineitem": [
+        {
+          "name": "all_100_100_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 486552,
+          "data_compressed_bytes": 485157,
+          "data_uncompressed_bytes": 1198931
+        },
+        {
+          "name": "all_1_56_3",
+          "part_type": "Wide",
+          "rows": 560000,
+          "marks": 57,
+          "bytes_on_disk": 26711550,
+          "data_compressed_bytes": 26706325,
+          "data_uncompressed_bytes": 67082744
+        },
+        {
+          "name": "all_57_73_2",
+          "part_type": "Wide",
+          "rows": 170000,
+          "marks": 18,
+          "bytes_on_disk": 8118969,
+          "data_compressed_bytes": 8115502,
+          "data_uncompressed_bytes": 20368759
+        },
+        {
+          "name": "all_74_90_2",
+          "part_type": "Wide",
+          "rows": 170000,
+          "marks": 18,
+          "bytes_on_disk": 8114929,
+          "data_compressed_bytes": 8111471,
+          "data_uncompressed_bytes": 20357705
+        },
+        {
+          "name": "all_91_96_1",
+          "part_type": "Compact",
+          "rows": 60000,
+          "marks": 7,
+          "bytes_on_disk": 2909413,
+          "data_compressed_bytes": 2907724,
+          "data_uncompressed_bytes": 7187918
+        },
+        {
+          "name": "all_97_97_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 486115,
+          "data_compressed_bytes": 484712,
+          "data_uncompressed_bytes": 1198402
+        },
+        {
+          "name": "all_98_98_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 485717,
+          "data_compressed_bytes": 484314,
+          "data_uncompressed_bytes": 1196366
+        },
+        {
+          "name": "all_99_99_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 485741,
+          "data_compressed_bytes": 484339,
+          "data_uncompressed_bytes": 1198123
+        }
+      ]
+    }
+  },
+  {
+    "rows": 1000000,
+    "stage": "after_Q1",
+    "parts": {
+      "customer": [
+        {
+          "name": "all_1_1_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 857016,
+          "data_compressed_bytes": 856264,
+          "data_uncompressed_bytes": 1650359
+        },
+        {
+          "name": "all_2_2_0",
+          "part_type": "Compact",
+          "rows": 9996,
+          "marks": 2,
+          "bytes_on_disk": 854013,
+          "data_compressed_bytes": 853270,
+          "data_uncompressed_bytes": 1645853
+        }
+      ],
+      "orders": [
+        {
+          "name": "all_18_23_1",
+          "part_type": "Compact",
+          "rows": 60000,
+          "marks": 7,
+          "bytes_on_disk": 2525040,
+          "data_compressed_bytes": 2523989,
+          "data_uncompressed_bytes": 6178372
+        },
+        {
+          "name": "all_1_17_2",
+          "part_type": "Wide",
+          "rows": 170000,
+          "marks": 22,
+          "bytes_on_disk": 7132321,
+          "data_compressed_bytes": 7130146,
+          "data_uncompressed_bytes": 17498218
+        },
+        {
+          "name": "all_24_24_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 422013,
+          "data_compressed_bytes": 421164,
+          "data_uncompressed_bytes": 1029715
+        },
+        {
+          "name": "all_25_25_0",
+          "part_type": "Compact",
+          "rows": 9987,
+          "marks": 2,
+          "bytes_on_disk": 420468,
+          "data_compressed_bytes": 419630,
+          "data_uncompressed_bytes": 1027993
+        }
+      ],
+      "lineitem": [
+        {
+          "name": "all_100_100_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 486552,
+          "data_compressed_bytes": 485157,
+          "data_uncompressed_bytes": 1198931
+        },
+        {
+          "name": "all_1_56_3",
+          "part_type": "Wide",
+          "rows": 560000,
+          "marks": 57,
+          "bytes_on_disk": 26711550,
+          "data_compressed_bytes": 26706325,
+          "data_uncompressed_bytes": 67082744
+        },
+        {
+          "name": "all_57_73_2",
+          "part_type": "Wide",
+          "rows": 170000,
+          "marks": 18,
+          "bytes_on_disk": 8118969,
+          "data_compressed_bytes": 8115502,
+          "data_uncompressed_bytes": 20368759
+        },
+        {
+          "name": "all_74_90_2",
+          "part_type": "Wide",
+          "rows": 170000,
+          "marks": 18,
+          "bytes_on_disk": 8114929,
+          "data_compressed_bytes": 8111471,
+          "data_uncompressed_bytes": 20357705
+        },
+        {
+          "name": "all_91_96_1",
+          "part_type": "Compact",
+          "rows": 60000,
+          "marks": 7,
+          "bytes_on_disk": 2909413,
+          "data_compressed_bytes": 2907724,
+          "data_uncompressed_bytes": 7187918
+        },
+        {
+          "name": "all_97_97_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 486115,
+          "data_compressed_bytes": 484712,
+          "data_uncompressed_bytes": 1198402
+        },
+        {
+          "name": "all_98_98_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 485717,
+          "data_compressed_bytes": 484314,
+          "data_uncompressed_bytes": 1196366
+        },
+        {
+          "name": "all_99_99_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 485741,
+          "data_compressed_bytes": 484339,
+          "data_uncompressed_bytes": 1198123
+        }
+      ]
+    }
+  },
+  {
+    "rows": 1000000,
+    "stage": "after_Q6",
+    "parts": {
+      "customer": [
+        {
+          "name": "all_1_1_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 857016,
+          "data_compressed_bytes": 856264,
+          "data_uncompressed_bytes": 1650359
+        },
+        {
+          "name": "all_2_2_0",
+          "part_type": "Compact",
+          "rows": 9996,
+          "marks": 2,
+          "bytes_on_disk": 854013,
+          "data_compressed_bytes": 853270,
+          "data_uncompressed_bytes": 1645853
+        }
+      ],
+      "orders": [
+        {
+          "name": "all_18_23_1",
+          "part_type": "Compact",
+          "rows": 60000,
+          "marks": 7,
+          "bytes_on_disk": 2525040,
+          "data_compressed_bytes": 2523989,
+          "data_uncompressed_bytes": 6178372
+        },
+        {
+          "name": "all_1_17_2",
+          "part_type": "Wide",
+          "rows": 170000,
+          "marks": 22,
+          "bytes_on_disk": 7132321,
+          "data_compressed_bytes": 7130146,
+          "data_uncompressed_bytes": 17498218
+        },
+        {
+          "name": "all_24_24_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 422013,
+          "data_compressed_bytes": 421164,
+          "data_uncompressed_bytes": 1029715
+        },
+        {
+          "name": "all_25_25_0",
+          "part_type": "Compact",
+          "rows": 9987,
+          "marks": 2,
+          "bytes_on_disk": 420468,
+          "data_compressed_bytes": 419630,
+          "data_uncompressed_bytes": 1027993
+        }
+      ],
+      "lineitem": [
+        {
+          "name": "all_100_100_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 486552,
+          "data_compressed_bytes": 485157,
+          "data_uncompressed_bytes": 1198931
+        },
+        {
+          "name": "all_1_56_3",
+          "part_type": "Wide",
+          "rows": 560000,
+          "marks": 57,
+          "bytes_on_disk": 26711550,
+          "data_compressed_bytes": 26706325,
+          "data_uncompressed_bytes": 67082744
+        },
+        {
+          "name": "all_57_73_2",
+          "part_type": "Wide",
+          "rows": 170000,
+          "marks": 18,
+          "bytes_on_disk": 8118969,
+          "data_compressed_bytes": 8115502,
+          "data_uncompressed_bytes": 20368759
+        },
+        {
+          "name": "all_74_90_2",
+          "part_type": "Wide",
+          "rows": 170000,
+          "marks": 18,
+          "bytes_on_disk": 8114929,
+          "data_compressed_bytes": 8111471,
+          "data_uncompressed_bytes": 20357705
+        },
+        {
+          "name": "all_91_96_1",
+          "part_type": "Compact",
+          "rows": 60000,
+          "marks": 7,
+          "bytes_on_disk": 2909413,
+          "data_compressed_bytes": 2907724,
+          "data_uncompressed_bytes": 7187918
+        },
+        {
+          "name": "all_97_97_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 486115,
+          "data_compressed_bytes": 484712,
+          "data_uncompressed_bytes": 1198402
+        },
+        {
+          "name": "all_98_98_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 485717,
+          "data_compressed_bytes": 484314,
+          "data_uncompressed_bytes": 1196366
+        },
+        {
+          "name": "all_99_99_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 485741,
+          "data_compressed_bytes": 484339,
+          "data_uncompressed_bytes": 1198123
+        }
+      ]
+    }
+  },
+  {
+    "rows": 1000000,
+    "stage": "after_Q3",
+    "parts": {
+      "customer": [
+        {
+          "name": "all_1_1_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 857016,
+          "data_compressed_bytes": 856264,
+          "data_uncompressed_bytes": 1650359
+        },
+        {
+          "name": "all_2_2_0",
+          "part_type": "Compact",
+          "rows": 9996,
+          "marks": 2,
+          "bytes_on_disk": 854013,
+          "data_compressed_bytes": 853270,
+          "data_uncompressed_bytes": 1645853
+        }
+      ],
+      "orders": [
+        {
+          "name": "all_18_23_1",
+          "part_type": "Compact",
+          "rows": 60000,
+          "marks": 7,
+          "bytes_on_disk": 2525040,
+          "data_compressed_bytes": 2523989,
+          "data_uncompressed_bytes": 6178372
+        },
+        {
+          "name": "all_1_17_2",
+          "part_type": "Wide",
+          "rows": 170000,
+          "marks": 22,
+          "bytes_on_disk": 7132321,
+          "data_compressed_bytes": 7130146,
+          "data_uncompressed_bytes": 17498218
+        },
+        {
+          "name": "all_24_24_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 422013,
+          "data_compressed_bytes": 421164,
+          "data_uncompressed_bytes": 1029715
+        },
+        {
+          "name": "all_25_25_0",
+          "part_type": "Compact",
+          "rows": 9987,
+          "marks": 2,
+          "bytes_on_disk": 420468,
+          "data_compressed_bytes": 419630,
+          "data_uncompressed_bytes": 1027993
+        }
+      ],
+      "lineitem": [
+        {
+          "name": "all_100_100_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 486552,
+          "data_compressed_bytes": 485157,
+          "data_uncompressed_bytes": 1198931
+        },
+        {
+          "name": "all_1_56_3",
+          "part_type": "Wide",
+          "rows": 560000,
+          "marks": 57,
+          "bytes_on_disk": 26711550,
+          "data_compressed_bytes": 26706325,
+          "data_uncompressed_bytes": 67082744
+        },
+        {
+          "name": "all_57_73_2",
+          "part_type": "Wide",
+          "rows": 170000,
+          "marks": 18,
+          "bytes_on_disk": 8118969,
+          "data_compressed_bytes": 8115502,
+          "data_uncompressed_bytes": 20368759
+        },
+        {
+          "name": "all_74_90_2",
+          "part_type": "Wide",
+          "rows": 170000,
+          "marks": 18,
+          "bytes_on_disk": 8114929,
+          "data_compressed_bytes": 8111471,
+          "data_uncompressed_bytes": 20357705
+        },
+        {
+          "name": "all_91_96_1",
+          "part_type": "Compact",
+          "rows": 60000,
+          "marks": 7,
+          "bytes_on_disk": 2909413,
+          "data_compressed_bytes": 2907724,
+          "data_uncompressed_bytes": 7187918
+        },
+        {
+          "name": "all_97_97_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 486115,
+          "data_compressed_bytes": 484712,
+          "data_uncompressed_bytes": 1198402
+        },
+        {
+          "name": "all_98_98_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 485717,
+          "data_compressed_bytes": 484314,
+          "data_uncompressed_bytes": 1196366
+        },
+        {
+          "name": "all_99_99_0",
+          "part_type": "Compact",
+          "rows": 10000,
+          "marks": 2,
+          "bytes_on_disk": 485741,
+          "data_compressed_bytes": 484339,
+          "data_uncompressed_bytes": 1198123
+        }
+      ]
+    }
+  }
+]

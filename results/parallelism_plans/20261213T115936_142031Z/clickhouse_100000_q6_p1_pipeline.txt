@@ -1,0 +1,11 @@
+(Expression)
+ExpressionTransform
+  (Aggregating)
+  AggregatingTransform
+    (Expression)
+    ExpressionTransform
+      (Expression)
+      ExpressionTransform
+        (ReadFromMergeTree)
+        Concat 5 → 1
+          MergeTreeSelect(pool: ReadPoolInOrder, algorithm: InOrder) × 5 0 → 1

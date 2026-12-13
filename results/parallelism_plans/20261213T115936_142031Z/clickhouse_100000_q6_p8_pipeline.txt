@@ -1,0 +1,11 @@
+(Expression)
+ExpressionTransform × 8
+  (Aggregating)
+  Resize 5 → 8
+    AggregatingTransform × 5
+      (Expression)
+      ExpressionTransform × 5
+        (Expression)
+        ExpressionTransform × 5
+          (ReadFromMergeTree)
+          MergeTreeSelect(pool: ReadPool, algorithm: Thread) × 5 0 → 1

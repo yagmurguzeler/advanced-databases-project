@@ -1,0 +1,182 @@
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE          SELECT l_returnflag, l_linestatus,                sum(l_quantity) AS sum_qty,                sum(l_extendedprice) AS sum_base_price,                sum(l_extendedprice * (1 - l_discount)) AS sum_disc_price,                sum(l_extendedprice * (1 - l_discount) * (1 + l_tax)) AS sum_charge,                avg(l_quantity) AS avg_qty,                avg(l_extendedprice) AS avg_price,                avg(l_discount) AS avg_disc,                count(*) AS count_order         FROM adb_join_94d0d464762745f6_lineitem         WHERE l_shipdate <= DATE '1998-09-02'         GROUP BY l_returnflag, l_linestatus         ORDER BY l_returnflag, l_linestatus     
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.0079s             ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│           0 rows          │
+│          (0.00s)          │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_decompress_strin│
+│           g(#0)           │
+│__internal_decompress_strin│
+│           g(#1)           │
+│             #2            │
+│             #3            │
+│             #4            │
+│             #5            │
+│             #6            │
+│             #7            │
+│             #8            │
+│             #9            │
+│                           │
+│           4 rows          │
+│          (0.00s)          │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│  diagnostics_100000.main  │
+│.adb_join_94d0d464762745f6_│
+│ lineitem.l_returnflag ASC │
+│  diagnostics_100000.main  │
+│.adb_join_94d0d464762745f6_│
+│ lineitem.l_linestatus ASC │
+│                           │
+│           4 rows          │
+│          (0.00s)          │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_compress_string_│
+│        utinyint(#0)       │
+│__internal_compress_string_│
+│        utinyint(#1)       │
+│             #2            │
+│             #3            │
+│             #4            │
+│             #5            │
+│             #6            │
+│             #7            │
+│             #8            │
+│             #9            │
+│                           │
+│           4 rows          │
+│          (0.00s)          │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_decompress_strin│
+│           g(#0)           │
+│__internal_decompress_strin│
+│           g(#1)           │
+│             #2            │
+│             #3            │
+│             #4            │
+│             #5            │
+│             #6            │
+│             #7            │
+│             #8            │
+│             #9            │
+│                           │
+│           4 rows          │
+│          (0.00s)          │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│   PERFECT_HASH_GROUP_BY   │
+│    ────────────────────   │
+│          Groups:          │
+│             #0            │
+│             #1            │
+│                           │
+│        Aggregates:        │
+│    sum_no_overflow(#2)    │
+│    sum_no_overflow(#3)    │
+│    sum_no_overflow(#4)    │
+│    sum_no_overflow(#5)    │
+│          avg(#6)          │
+│          avg(#7)          │
+│          avg(#8)          │
+│        count_star()       │
+│                           │
+│           4 rows          │
+│          (0.00s)          │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│        l_returnflag       │
+│        l_linestatus       │
+│         l_quantity        │
+│      l_extendedprice      │
+│             #4            │
+│   (#4 * (1.00 + l_tax))   │
+│         l_quantity        │
+│      l_extendedprice      │
+│         l_discount        │
+│                           │
+│        98,500 rows        │
+│          (0.00s)          │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_compress_string_│
+│        utinyint(#0)       │
+│__internal_compress_string_│
+│        utinyint(#1)       │
+│             #2            │
+│             #3            │
+│             #4            │
+│             #5            │
+│             #6            │
+│                           │
+│        98,500 rows        │
+│          (0.00s)          │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│        l_returnflag       │
+│        l_linestatus       │
+│         l_quantity        │
+│      l_extendedprice      │
+│ (l_extendedprice * (1.00 -│
+│        l_discount))       │
+│           l_tax           │
+│         l_discount        │
+│                           │
+│        98,500 rows        │
+│          (0.00s)          │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         TABLE_SCAN        │
+│    ────────────────────   │
+│           Table:          │
+│adb_join_94d0d464762745f6_l│
+│          ineitem          │
+│                           │
+│   Type: Sequential Scan   │
+│                           │
+│        Projections:       │
+│        l_returnflag       │
+│        l_linestatus       │
+│         l_quantity        │
+│      l_extendedprice      │
+│         l_discount        │
+│           l_tax           │
+│                           │
+│          Filters:         │
+│ l_shipdate<='1998-09-02': │
+│           :DATE           │
+│                           │
+│        98,500 rows        │
+│          (0.00s)          │
+└───────────────────────────┘
+

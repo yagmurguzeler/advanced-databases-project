@@ -1,0 +1,72 @@
+{
+  "status": "complete",
+  "timestamp_utc": "20261213T115936_142031Z",
+  "sizes": [
+    100000,
+    1000000
+  ],
+  "completed_sizes": [
+    100000,
+    1000000
+  ],
+  "workloads": [
+    "Q1",
+    "Q6",
+    "Q3"
+  ],
+  "engines": [
+    "DuckDB",
+    "ClickHouse",
+    "PostgreSQL"
+  ],
+  "parallelism": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "diagnostic_only": true,
+  "primary_timings_replaced": false,
+  "primary_reference": "results/parallelism/20261213T115239_777119Z",
+  "physical_tables_reconstructed": true,
+  "reference_sha256": {
+    "results/parallelism/20261213T115239_777119Z/metadata.json": "822ca988c5ebc8ca57ef849cdc7918987f33cc1912bdef4d0516277598992ebe",
+    "results/parallelism/20261213T115239_777119Z/raw.csv": "fa5d7f15fb072a29c11968f0fd603cca241dd3d6460adf3cf8ed4c1d080ad0ee",
+    "results/parallelism/20261213T115239_777119Z/summary.csv": "f9f82d3d715ff89d47700441ecd33e4e5e82ec4257abd8aa6fb0a49c02acf2be",
+    "results/parallelism/20261213T115239_777119Z/dataset_integrity.csv": "9b829884faf488badc02c4c8c3eae5dff71e9095d05eb3d2a4bbd4871863bc7d",
+    "results/parallelism/20261213T115239_777119Z/dataset_cardinalities.csv": "d8fc9a6b0cad85e83937045e4fb9f2427bce0fcd4ad752f7f9e03d6bf54eb248",
+    "results/parallelism/20261213T115239_777119Z/validated_results.json": "10c74a9b7fa0aa027007982bed620988c0077a158164ad5604b712c329c43bdb",
+    "results/parallelism/20261213T115239_777119Z/physical_layouts.json": "0b9e6a4a8d57ccd57a3a03645679a34a2d475a95fad160d950aeb520e8c72b5d",
+    "results/parallelism/20261213T115239_777119Z/configuration.json": "061412da8067b8a59bafb12ffdbabb60f21e27c671c1fa7230cc7a393c2bdd75",
+    "results/parallelism/20261213T115239_777119Z/queries.sql": "821696754e34281e76c1607119ac1621f89904950fbd177b5abb2e3e44ea9915",
+    "results/parallelism/20261213T115239_777119Z/schemas.json": "ecbabf011d1f2229ed5ca4140b7ba5d58b9e945b64207d034b3fc3936c07bd55",
+    "results/parallelism/20261213T115239_777119Z/background_activity.json": "6ba6bc6721d8ac3f79158d87b09e93746ad0f8b84d729cbd352f3f527bde7e9b"
+  },
+  "implementation_sha256": {
+    "scripts/benchmark_clickhouse_sorting.py": "8c9ca58d790f179b08e7ca802fef03000192aea51a441fd404bace4b156bdc32",
+    "scripts/benchmark_joins.py": "ed5e1c60e8e0eb1470e1bce7a0f08f41d2579f8a4320c92daa7c48467a9cb763",
+    "scripts/benchmark_parallelism.py": "106ed4d71807f12ed3028d8029e56d61179cb33c66e81c6b692aca3ce0056bb3",
+    "scripts/capture_parallelism_plans.py": "697fbbdb075145a67ad4a0ecbd723a23b2d236f693be727091752234662c1b61",
+    "scripts/capture_query_plans.py": "6014134e20e134e3174a2808a11f99b2e5874dd37c4aa6da401692fcd360090f",
+    "scripts/compare_three.py": "583bb7e97324b687788bbc4761ee08268f6b4085303f05aa86002f4c108e3775",
+    "scripts/run_scaling.py": "7d525e1a51b7f60e6abeaedfbd70d35ad17abd8c59806829e173e6f37da5d076"
+  },
+  "limitations": [
+    "Diagnostic executions are separate from primary timing measurements.",
+    "Physical tables are reconstructed.",
+    "ClickHouse natural part layouts may differ from the primary benchmark.",
+    "Configured parallelism does not establish actual resource utilization.",
+    "DuckDB actual active thread count is unavailable in the tested profile.",
+    "PostgreSQL maximum launched workers is a per-Gather statistic.",
+    "ClickHouse peak threads may include additional execution threads.",
+    "Instrumentation adds overhead.",
+    "Single diagnostic observations are not statistical timing estimates."
+  ],
+  "versions": {
+    "DuckDB": "1.4.4",
+    "ClickHouse": "25.8.33.6",
+    "PostgreSQL": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+  },
+  "diagnostic_configurations": 72,
+  "plan_and_profile_files": 120
+}

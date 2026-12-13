@@ -1,0 +1,19 @@
+rows,query,engine,configurations,retained_measurements,high_cv_configurations,high_cv_parallelism,maximum_cv_pct,mean_configuration_order,median_configuration_order,best_configuration_agreement,complete_ranking_agreement,mean_monotonic_improvement,median_monotonic_improvement,adjacent_direction_agreements,adjacent_comparisons,p8_mean_speedup,p8_median_speedup,p8_mean_faster_than_p1,p8_median_faster_than_p1,p8_direction_agreement
+100000,Q1,ClickHouse,4,20,2,"[2, 4]",23.64045362193839,"[8, 2, 4, 1]","[2, 8, 1, 4]",False,False,False,False,3,3,1.2026991357274133,1.2340727204321396,True,True,True
+100000,Q1,DuckDB,4,20,1,[4],21.77935881798689,"[2, 4, 8, 1]","[8, 2, 1, 4]",False,False,False,False,2,3,1.0453130494349563,1.0931459969414339,True,True,True
+100000,Q1,PostgreSQL,4,20,0,[],3.8218361834827674,"[4, 8, 2, 1]","[8, 4, 2, 1]",False,False,False,True,2,3,1.742907051531681,1.7628428788866635,True,True,True
+100000,Q3,ClickHouse,4,20,3,"[1, 2, 4]",45.682384903468424,"[8, 1, 2, 4]","[8, 4, 1, 2]",True,False,False,False,2,3,1.0159863117687282,1.04203150234648,True,True,True
+100000,Q3,DuckDB,4,20,1,[1],25.830330333002607,"[1, 2, 8, 4]","[1, 2, 8, 4]",True,True,False,False,3,3,0.8370027373428683,0.8840330607265773,False,False,True
+100000,Q3,PostgreSQL,4,20,0,[],17.400916651394436,"[2, 8, 1, 4]","[4, 1, 2, 8]",False,False,False,False,0,3,1.0316897174876254,0.9334246258178884,True,False,False
+100000,Q6,ClickHouse,4,20,0,[],7.370538874460335,"[4, 2, 8, 1]","[2, 4, 8, 1]",False,False,False,False,2,3,1.07185528309041,1.058725381881919,True,True,True
+100000,Q6,DuckDB,4,20,3,"[1, 4, 8]",41.90879323598445,"[4, 1, 8, 2]","[1, 8, 4, 2]",False,False,False,False,2,3,0.9855404303760099,0.9935592076029433,False,False,True
+100000,Q6,PostgreSQL,4,20,0,[],14.243811444750053,"[1, 2, 4, 8]","[8, 1, 2, 4]",False,False,False,False,2,3,0.9776387446335119,1.0430433535440722,False,True,False
+1000000,Q1,ClickHouse,4,20,0,[],10.416852686602942,"[8, 4, 2, 1]","[4, 8, 2, 1]",False,False,True,False,2,3,2.7414404975603968,2.621938067926461,True,True,True
+1000000,Q1,DuckDB,4,20,1,[8],32.59974203664566,"[8, 4, 2, 1]","[8, 4, 2, 1]",True,True,True,True,3,3,3.6094340885014478,3.053342985381303,True,True,True
+1000000,Q1,PostgreSQL,4,20,0,[],4.535207367398394,"[8, 4, 2, 1]","[8, 4, 2, 1]",True,True,True,True,3,3,3.657336692146515,3.7458555590841423,True,True,True
+1000000,Q3,ClickHouse,4,20,2,"[1, 2]",35.883105319491875,"[8, 4, 2, 1]","[8, 4, 2, 1]",True,True,True,True,3,3,2.717198975009815,2.356289129249711,True,True,True
+1000000,Q3,DuckDB,4,20,0,[],12.462404370657739,"[8, 4, 2, 1]","[8, 4, 2, 1]",True,True,True,True,3,3,1.8051363227860702,1.8171735572303571,True,True,True
+1000000,Q3,PostgreSQL,4,20,0,[],2.8465965383571232,"[8, 4, 2, 1]","[8, 4, 2, 1]",True,True,True,True,3,3,2.836089258889897,2.841805246330887,True,True,True
+1000000,Q6,ClickHouse,4,20,0,[],7.081664643950794,"[4, 8, 2, 1]","[4, 8, 2, 1]",True,True,False,False,3,3,2.052081508226235,2.0655140462366464,True,True,True
+1000000,Q6,DuckDB,4,20,0,[],19.237637144125458,"[8, 4, 2, 1]","[8, 4, 2, 1]",True,True,True,True,3,3,2.7656202388619877,2.8269674992140934,True,True,True
+1000000,Q6,PostgreSQL,4,20,0,[],5.6520288765718325,"[4, 8, 2, 1]","[4, 8, 2, 1]",True,True,False,False,3,3,3.050406357787012,3.067971336118543,True,True,True

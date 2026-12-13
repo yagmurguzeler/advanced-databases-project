@@ -21,7 +21,7 @@ The experiments were conducted on 12 December 2026.
 | Python clients | clickhouse-connect 0.15.1; psycopg 3.2.13 |
 | Plotting | matplotlib 3.11.2 |
 
-DuckDB runs inside the host Python process; ClickHouse and PostgreSQL run inside Docker, with HTTP and TCP client connections respectively. Neither container has an explicit individual CPU quota, affinity or memory limit. DuckDB and ClickHouse use one query thread, ClickHouse result caching is disabled, and PostgreSQL parallel workers and JIT are disabled. Psycopg automatic preparation is disabled. DuckDB uses a 1 GB memory limit in the projection experiment. These settings do not equalize resource boundaries, transport overhead or background activity.
+DuckDB runs inside the host Python process; ClickHouse and PostgreSQL run inside Docker, with HTTP and TCP client connections respectively. Neither container has an explicit individual CPU quota, affinity or memory limit. For the experiments described in this document, DuckDB uses one configured thread, ClickHouse uses `max_threads = 1` with result caching disabled, and PostgreSQL parallel workers and JIT are disabled. These settings do not guarantee that all execution activity is restricted to a single thread. The separate [parallel execution experiment](parallel_execution.md) investigates higher configured parallelism levels. Psycopg automatic preparation is disabled. DuckDB uses a 1 GB memory limit in the projection experiment. These settings do not equalize resource boundaries, transport overhead or background activity.
 
 ## 3. Dataset and independent reproduction
 
