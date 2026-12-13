@@ -212,7 +212,7 @@ The findings support workload-specific physical design: columnar organization an
 - Single diagnostic executions are not latency benchmarks.
 - Filter predicates differ in type and distribution despite similar selectivity; PostgreSQL analytical tables are unindexed.
 - Existing validated tables are reused; full digests are not recomputed for every workload.
-- No joins, concurrent-user workloads, distributed scaling, sustained ingestion or tests beyond one million rows; no asymptotic complexity claims.
+- This storage and execution study does not evaluate joins. A subsequent [multi-table analytical join investigation](multi_table_joins.md) examines an adapted TPC-H Q3 workload across all four lineitem scales. Concurrent-user workloads, distributed scaling, sustained ingestion and larger lineitem scales remain outside the project's experimental scope; no asymptotic complexity claims are made.
 
 ## 12. Reproducibility
 

@@ -1,0 +1,622 @@
+{
+  "1000": {
+    "customer": {
+      "physical_table": "adb_join_72259320ed1e480b_customer",
+      "duckdb": [
+        [
+          "c_custkey",
+          "BIGINT"
+        ],
+        [
+          "c_name",
+          "VARCHAR"
+        ],
+        [
+          "c_address",
+          "VARCHAR"
+        ],
+        [
+          "c_nationkey",
+          "INTEGER"
+        ],
+        [
+          "c_phone",
+          "VARCHAR"
+        ],
+        [
+          "c_acctbal",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "c_mktsegment",
+          "VARCHAR"
+        ],
+        [
+          "c_comment",
+          "VARCHAR"
+        ]
+      ],
+      "clickhouse_ddl": "CREATE TABLE adb_join_72259320ed1e480b_customer (`c_custkey` Int64, `c_name` String, `c_address` String, `c_nationkey` Int32, `c_phone` String, `c_acctbal` Decimal(15,2), `c_mktsegment` String, `c_comment` String) ENGINE = MergeTree ORDER BY (c_custkey) SETTINGS index_granularity = 8192",
+      "postgresql_ddl": "CREATE TABLE \"adb_join_72259320ed1e480b_customer\" (\"c_custkey\" BIGINT, \"c_name\" VARCHAR, \"c_address\" VARCHAR, \"c_nationkey\" INTEGER, \"c_phone\" VARCHAR, \"c_acctbal\" DECIMAL(15,2), \"c_mktsegment\" VARCHAR, \"c_comment\" VARCHAR)"
+    },
+    "orders": {
+      "physical_table": "adb_join_72259320ed1e480b_orders",
+      "duckdb": [
+        [
+          "o_orderkey",
+          "BIGINT"
+        ],
+        [
+          "o_custkey",
+          "BIGINT"
+        ],
+        [
+          "o_orderstatus",
+          "VARCHAR"
+        ],
+        [
+          "o_totalprice",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "o_orderdate",
+          "DATE"
+        ],
+        [
+          "o_orderpriority",
+          "VARCHAR"
+        ],
+        [
+          "o_clerk",
+          "VARCHAR"
+        ],
+        [
+          "o_shippriority",
+          "INTEGER"
+        ],
+        [
+          "o_comment",
+          "VARCHAR"
+        ]
+      ],
+      "clickhouse_ddl": "CREATE TABLE adb_join_72259320ed1e480b_orders (`o_orderkey` Int64, `o_custkey` Int64, `o_orderstatus` String, `o_totalprice` Decimal(15,2), `o_orderdate` Date, `o_orderpriority` String, `o_clerk` String, `o_shippriority` Int32, `o_comment` String) ENGINE = MergeTree ORDER BY (o_orderkey) SETTINGS index_granularity = 8192",
+      "postgresql_ddl": "CREATE TABLE \"adb_join_72259320ed1e480b_orders\" (\"o_orderkey\" BIGINT, \"o_custkey\" BIGINT, \"o_orderstatus\" VARCHAR, \"o_totalprice\" DECIMAL(15,2), \"o_orderdate\" DATE, \"o_orderpriority\" VARCHAR, \"o_clerk\" VARCHAR, \"o_shippriority\" INTEGER, \"o_comment\" VARCHAR)"
+    },
+    "lineitem": {
+      "physical_table": "adb_join_72259320ed1e480b_lineitem",
+      "duckdb": [
+        [
+          "l_orderkey",
+          "BIGINT"
+        ],
+        [
+          "l_partkey",
+          "BIGINT"
+        ],
+        [
+          "l_suppkey",
+          "BIGINT"
+        ],
+        [
+          "l_linenumber",
+          "BIGINT"
+        ],
+        [
+          "l_quantity",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "l_extendedprice",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "l_discount",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "l_tax",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "l_returnflag",
+          "VARCHAR"
+        ],
+        [
+          "l_linestatus",
+          "VARCHAR"
+        ],
+        [
+          "l_shipdate",
+          "DATE"
+        ],
+        [
+          "l_commitdate",
+          "DATE"
+        ],
+        [
+          "l_receiptdate",
+          "DATE"
+        ],
+        [
+          "l_shipinstruct",
+          "VARCHAR"
+        ],
+        [
+          "l_shipmode",
+          "VARCHAR"
+        ],
+        [
+          "l_comment",
+          "VARCHAR"
+        ]
+      ],
+      "clickhouse_ddl": "CREATE TABLE adb_join_72259320ed1e480b_lineitem (`l_orderkey` Int64, `l_partkey` Int64, `l_suppkey` Int64, `l_linenumber` Int64, `l_quantity` Decimal(15,2), `l_extendedprice` Decimal(15,2), `l_discount` Decimal(15,2), `l_tax` Decimal(15,2), `l_returnflag` String, `l_linestatus` String, `l_shipdate` Date, `l_commitdate` Date, `l_receiptdate` Date, `l_shipinstruct` String, `l_shipmode` String, `l_comment` String) ENGINE = MergeTree ORDER BY (l_orderkey, l_linenumber) SETTINGS index_granularity = 8192",
+      "postgresql_ddl": "CREATE TABLE \"adb_join_72259320ed1e480b_lineitem\" (\"l_orderkey\" BIGINT, \"l_partkey\" BIGINT, \"l_suppkey\" BIGINT, \"l_linenumber\" BIGINT, \"l_quantity\" DECIMAL(15,2), \"l_extendedprice\" DECIMAL(15,2), \"l_discount\" DECIMAL(15,2), \"l_tax\" DECIMAL(15,2), \"l_returnflag\" VARCHAR, \"l_linestatus\" VARCHAR, \"l_shipdate\" DATE, \"l_commitdate\" DATE, \"l_receiptdate\" DATE, \"l_shipinstruct\" VARCHAR, \"l_shipmode\" VARCHAR, \"l_comment\" VARCHAR)"
+    }
+  },
+  "10000": {
+    "customer": {
+      "physical_table": "adb_join_633e73017fca43b7_customer",
+      "duckdb": [
+        [
+          "c_custkey",
+          "BIGINT"
+        ],
+        [
+          "c_name",
+          "VARCHAR"
+        ],
+        [
+          "c_address",
+          "VARCHAR"
+        ],
+        [
+          "c_nationkey",
+          "INTEGER"
+        ],
+        [
+          "c_phone",
+          "VARCHAR"
+        ],
+        [
+          "c_acctbal",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "c_mktsegment",
+          "VARCHAR"
+        ],
+        [
+          "c_comment",
+          "VARCHAR"
+        ]
+      ],
+      "clickhouse_ddl": "CREATE TABLE adb_join_633e73017fca43b7_customer (`c_custkey` Int64, `c_name` String, `c_address` String, `c_nationkey` Int32, `c_phone` String, `c_acctbal` Decimal(15,2), `c_mktsegment` String, `c_comment` String) ENGINE = MergeTree ORDER BY (c_custkey) SETTINGS index_granularity = 8192",
+      "postgresql_ddl": "CREATE TABLE \"adb_join_633e73017fca43b7_customer\" (\"c_custkey\" BIGINT, \"c_name\" VARCHAR, \"c_address\" VARCHAR, \"c_nationkey\" INTEGER, \"c_phone\" VARCHAR, \"c_acctbal\" DECIMAL(15,2), \"c_mktsegment\" VARCHAR, \"c_comment\" VARCHAR)"
+    },
+    "orders": {
+      "physical_table": "adb_join_633e73017fca43b7_orders",
+      "duckdb": [
+        [
+          "o_orderkey",
+          "BIGINT"
+        ],
+        [
+          "o_custkey",
+          "BIGINT"
+        ],
+        [
+          "o_orderstatus",
+          "VARCHAR"
+        ],
+        [
+          "o_totalprice",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "o_orderdate",
+          "DATE"
+        ],
+        [
+          "o_orderpriority",
+          "VARCHAR"
+        ],
+        [
+          "o_clerk",
+          "VARCHAR"
+        ],
+        [
+          "o_shippriority",
+          "INTEGER"
+        ],
+        [
+          "o_comment",
+          "VARCHAR"
+        ]
+      ],
+      "clickhouse_ddl": "CREATE TABLE adb_join_633e73017fca43b7_orders (`o_orderkey` Int64, `o_custkey` Int64, `o_orderstatus` String, `o_totalprice` Decimal(15,2), `o_orderdate` Date, `o_orderpriority` String, `o_clerk` String, `o_shippriority` Int32, `o_comment` String) ENGINE = MergeTree ORDER BY (o_orderkey) SETTINGS index_granularity = 8192",
+      "postgresql_ddl": "CREATE TABLE \"adb_join_633e73017fca43b7_orders\" (\"o_orderkey\" BIGINT, \"o_custkey\" BIGINT, \"o_orderstatus\" VARCHAR, \"o_totalprice\" DECIMAL(15,2), \"o_orderdate\" DATE, \"o_orderpriority\" VARCHAR, \"o_clerk\" VARCHAR, \"o_shippriority\" INTEGER, \"o_comment\" VARCHAR)"
+    },
+    "lineitem": {
+      "physical_table": "adb_join_633e73017fca43b7_lineitem",
+      "duckdb": [
+        [
+          "l_orderkey",
+          "BIGINT"
+        ],
+        [
+          "l_partkey",
+          "BIGINT"
+        ],
+        [
+          "l_suppkey",
+          "BIGINT"
+        ],
+        [
+          "l_linenumber",
+          "BIGINT"
+        ],
+        [
+          "l_quantity",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "l_extendedprice",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "l_discount",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "l_tax",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "l_returnflag",
+          "VARCHAR"
+        ],
+        [
+          "l_linestatus",
+          "VARCHAR"
+        ],
+        [
+          "l_shipdate",
+          "DATE"
+        ],
+        [
+          "l_commitdate",
+          "DATE"
+        ],
+        [
+          "l_receiptdate",
+          "DATE"
+        ],
+        [
+          "l_shipinstruct",
+          "VARCHAR"
+        ],
+        [
+          "l_shipmode",
+          "VARCHAR"
+        ],
+        [
+          "l_comment",
+          "VARCHAR"
+        ]
+      ],
+      "clickhouse_ddl": "CREATE TABLE adb_join_633e73017fca43b7_lineitem (`l_orderkey` Int64, `l_partkey` Int64, `l_suppkey` Int64, `l_linenumber` Int64, `l_quantity` Decimal(15,2), `l_extendedprice` Decimal(15,2), `l_discount` Decimal(15,2), `l_tax` Decimal(15,2), `l_returnflag` String, `l_linestatus` String, `l_shipdate` Date, `l_commitdate` Date, `l_receiptdate` Date, `l_shipinstruct` String, `l_shipmode` String, `l_comment` String) ENGINE = MergeTree ORDER BY (l_orderkey, l_linenumber) SETTINGS index_granularity = 8192",
+      "postgresql_ddl": "CREATE TABLE \"adb_join_633e73017fca43b7_lineitem\" (\"l_orderkey\" BIGINT, \"l_partkey\" BIGINT, \"l_suppkey\" BIGINT, \"l_linenumber\" BIGINT, \"l_quantity\" DECIMAL(15,2), \"l_extendedprice\" DECIMAL(15,2), \"l_discount\" DECIMAL(15,2), \"l_tax\" DECIMAL(15,2), \"l_returnflag\" VARCHAR, \"l_linestatus\" VARCHAR, \"l_shipdate\" DATE, \"l_commitdate\" DATE, \"l_receiptdate\" DATE, \"l_shipinstruct\" VARCHAR, \"l_shipmode\" VARCHAR, \"l_comment\" VARCHAR)"
+    }
+  },
+  "100000": {
+    "customer": {
+      "physical_table": "adb_join_0b21860f63ec475c_customer",
+      "duckdb": [
+        [
+          "c_custkey",
+          "BIGINT"
+        ],
+        [
+          "c_name",
+          "VARCHAR"
+        ],
+        [
+          "c_address",
+          "VARCHAR"
+        ],
+        [
+          "c_nationkey",
+          "INTEGER"
+        ],
+        [
+          "c_phone",
+          "VARCHAR"
+        ],
+        [
+          "c_acctbal",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "c_mktsegment",
+          "VARCHAR"
+        ],
+        [
+          "c_comment",
+          "VARCHAR"
+        ]
+      ],
+      "clickhouse_ddl": "CREATE TABLE adb_join_0b21860f63ec475c_customer (`c_custkey` Int64, `c_name` String, `c_address` String, `c_nationkey` Int32, `c_phone` String, `c_acctbal` Decimal(15,2), `c_mktsegment` String, `c_comment` String) ENGINE = MergeTree ORDER BY (c_custkey) SETTINGS index_granularity = 8192",
+      "postgresql_ddl": "CREATE TABLE \"adb_join_0b21860f63ec475c_customer\" (\"c_custkey\" BIGINT, \"c_name\" VARCHAR, \"c_address\" VARCHAR, \"c_nationkey\" INTEGER, \"c_phone\" VARCHAR, \"c_acctbal\" DECIMAL(15,2), \"c_mktsegment\" VARCHAR, \"c_comment\" VARCHAR)"
+    },
+    "orders": {
+      "physical_table": "adb_join_0b21860f63ec475c_orders",
+      "duckdb": [
+        [
+          "o_orderkey",
+          "BIGINT"
+        ],
+        [
+          "o_custkey",
+          "BIGINT"
+        ],
+        [
+          "o_orderstatus",
+          "VARCHAR"
+        ],
+        [
+          "o_totalprice",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "o_orderdate",
+          "DATE"
+        ],
+        [
+          "o_orderpriority",
+          "VARCHAR"
+        ],
+        [
+          "o_clerk",
+          "VARCHAR"
+        ],
+        [
+          "o_shippriority",
+          "INTEGER"
+        ],
+        [
+          "o_comment",
+          "VARCHAR"
+        ]
+      ],
+      "clickhouse_ddl": "CREATE TABLE adb_join_0b21860f63ec475c_orders (`o_orderkey` Int64, `o_custkey` Int64, `o_orderstatus` String, `o_totalprice` Decimal(15,2), `o_orderdate` Date, `o_orderpriority` String, `o_clerk` String, `o_shippriority` Int32, `o_comment` String) ENGINE = MergeTree ORDER BY (o_orderkey) SETTINGS index_granularity = 8192",
+      "postgresql_ddl": "CREATE TABLE \"adb_join_0b21860f63ec475c_orders\" (\"o_orderkey\" BIGINT, \"o_custkey\" BIGINT, \"o_orderstatus\" VARCHAR, \"o_totalprice\" DECIMAL(15,2), \"o_orderdate\" DATE, \"o_orderpriority\" VARCHAR, \"o_clerk\" VARCHAR, \"o_shippriority\" INTEGER, \"o_comment\" VARCHAR)"
+    },
+    "lineitem": {
+      "physical_table": "adb_join_0b21860f63ec475c_lineitem",
+      "duckdb": [
+        [
+          "l_orderkey",
+          "BIGINT"
+        ],
+        [
+          "l_partkey",
+          "BIGINT"
+        ],
+        [
+          "l_suppkey",
+          "BIGINT"
+        ],
+        [
+          "l_linenumber",
+          "BIGINT"
+        ],
+        [
+          "l_quantity",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "l_extendedprice",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "l_discount",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "l_tax",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "l_returnflag",
+          "VARCHAR"
+        ],
+        [
+          "l_linestatus",
+          "VARCHAR"
+        ],
+        [
+          "l_shipdate",
+          "DATE"
+        ],
+        [
+          "l_commitdate",
+          "DATE"
+        ],
+        [
+          "l_receiptdate",
+          "DATE"
+        ],
+        [
+          "l_shipinstruct",
+          "VARCHAR"
+        ],
+        [
+          "l_shipmode",
+          "VARCHAR"
+        ],
+        [
+          "l_comment",
+          "VARCHAR"
+        ]
+      ],
+      "clickhouse_ddl": "CREATE TABLE adb_join_0b21860f63ec475c_lineitem (`l_orderkey` Int64, `l_partkey` Int64, `l_suppkey` Int64, `l_linenumber` Int64, `l_quantity` Decimal(15,2), `l_extendedprice` Decimal(15,2), `l_discount` Decimal(15,2), `l_tax` Decimal(15,2), `l_returnflag` String, `l_linestatus` String, `l_shipdate` Date, `l_commitdate` Date, `l_receiptdate` Date, `l_shipinstruct` String, `l_shipmode` String, `l_comment` String) ENGINE = MergeTree ORDER BY (l_orderkey, l_linenumber) SETTINGS index_granularity = 8192",
+      "postgresql_ddl": "CREATE TABLE \"adb_join_0b21860f63ec475c_lineitem\" (\"l_orderkey\" BIGINT, \"l_partkey\" BIGINT, \"l_suppkey\" BIGINT, \"l_linenumber\" BIGINT, \"l_quantity\" DECIMAL(15,2), \"l_extendedprice\" DECIMAL(15,2), \"l_discount\" DECIMAL(15,2), \"l_tax\" DECIMAL(15,2), \"l_returnflag\" VARCHAR, \"l_linestatus\" VARCHAR, \"l_shipdate\" DATE, \"l_commitdate\" DATE, \"l_receiptdate\" DATE, \"l_shipinstruct\" VARCHAR, \"l_shipmode\" VARCHAR, \"l_comment\" VARCHAR)"
+    }
+  },
+  "1000000": {
+    "customer": {
+      "physical_table": "adb_join_4137a43cff4a4c40_customer",
+      "duckdb": [
+        [
+          "c_custkey",
+          "BIGINT"
+        ],
+        [
+          "c_name",
+          "VARCHAR"
+        ],
+        [
+          "c_address",
+          "VARCHAR"
+        ],
+        [
+          "c_nationkey",
+          "INTEGER"
+        ],
+        [
+          "c_phone",
+          "VARCHAR"
+        ],
+        [
+          "c_acctbal",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "c_mktsegment",
+          "VARCHAR"
+        ],
+        [
+          "c_comment",
+          "VARCHAR"
+        ]
+      ],
+      "clickhouse_ddl": "CREATE TABLE adb_join_4137a43cff4a4c40_customer (`c_custkey` Int64, `c_name` String, `c_address` String, `c_nationkey` Int32, `c_phone` String, `c_acctbal` Decimal(15,2), `c_mktsegment` String, `c_comment` String) ENGINE = MergeTree ORDER BY (c_custkey) SETTINGS index_granularity = 8192",
+      "postgresql_ddl": "CREATE TABLE \"adb_join_4137a43cff4a4c40_customer\" (\"c_custkey\" BIGINT, \"c_name\" VARCHAR, \"c_address\" VARCHAR, \"c_nationkey\" INTEGER, \"c_phone\" VARCHAR, \"c_acctbal\" DECIMAL(15,2), \"c_mktsegment\" VARCHAR, \"c_comment\" VARCHAR)"
+    },
+    "orders": {
+      "physical_table": "adb_join_4137a43cff4a4c40_orders",
+      "duckdb": [
+        [
+          "o_orderkey",
+          "BIGINT"
+        ],
+        [
+          "o_custkey",
+          "BIGINT"
+        ],
+        [
+          "o_orderstatus",
+          "VARCHAR"
+        ],
+        [
+          "o_totalprice",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "o_orderdate",
+          "DATE"
+        ],
+        [
+          "o_orderpriority",
+          "VARCHAR"
+        ],
+        [
+          "o_clerk",
+          "VARCHAR"
+        ],
+        [
+          "o_shippriority",
+          "INTEGER"
+        ],
+        [
+          "o_comment",
+          "VARCHAR"
+        ]
+      ],
+      "clickhouse_ddl": "CREATE TABLE adb_join_4137a43cff4a4c40_orders (`o_orderkey` Int64, `o_custkey` Int64, `o_orderstatus` String, `o_totalprice` Decimal(15,2), `o_orderdate` Date, `o_orderpriority` String, `o_clerk` String, `o_shippriority` Int32, `o_comment` String) ENGINE = MergeTree ORDER BY (o_orderkey) SETTINGS index_granularity = 8192",
+      "postgresql_ddl": "CREATE TABLE \"adb_join_4137a43cff4a4c40_orders\" (\"o_orderkey\" BIGINT, \"o_custkey\" BIGINT, \"o_orderstatus\" VARCHAR, \"o_totalprice\" DECIMAL(15,2), \"o_orderdate\" DATE, \"o_orderpriority\" VARCHAR, \"o_clerk\" VARCHAR, \"o_shippriority\" INTEGER, \"o_comment\" VARCHAR)"
+    },
+    "lineitem": {
+      "physical_table": "adb_join_4137a43cff4a4c40_lineitem",
+      "duckdb": [
+        [
+          "l_orderkey",
+          "BIGINT"
+        ],
+        [
+          "l_partkey",
+          "BIGINT"
+        ],
+        [
+          "l_suppkey",
+          "BIGINT"
+        ],
+        [
+          "l_linenumber",
+          "BIGINT"
+        ],
+        [
+          "l_quantity",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "l_extendedprice",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "l_discount",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "l_tax",
+          "DECIMAL(15,2)"
+        ],
+        [
+          "l_returnflag",
+          "VARCHAR"
+        ],
+        [
+          "l_linestatus",
+          "VARCHAR"
+        ],
+        [
+          "l_shipdate",
+          "DATE"
+        ],
+        [
+          "l_commitdate",
+          "DATE"
+        ],
+        [
+          "l_receiptdate",
+          "DATE"
+        ],
+        [
+          "l_shipinstruct",
+          "VARCHAR"
+        ],
+        [
+          "l_shipmode",
+          "VARCHAR"
+        ],
+        [
+          "l_comment",
+          "VARCHAR"
+        ]
+      ],
+      "clickhouse_ddl": "CREATE TABLE adb_join_4137a43cff4a4c40_lineitem (`l_orderkey` Int64, `l_partkey` Int64, `l_suppkey` Int64, `l_linenumber` Int64, `l_quantity` Decimal(15,2), `l_extendedprice` Decimal(15,2), `l_discount` Decimal(15,2), `l_tax` Decimal(15,2), `l_returnflag` String, `l_linestatus` String, `l_shipdate` Date, `l_commitdate` Date, `l_receiptdate` Date, `l_shipinstruct` String, `l_shipmode` String, `l_comment` String) ENGINE = MergeTree ORDER BY (l_orderkey, l_linenumber) SETTINGS index_granularity = 8192",
+      "postgresql_ddl": "CREATE TABLE \"adb_join_4137a43cff4a4c40_lineitem\" (\"l_orderkey\" BIGINT, \"l_partkey\" BIGINT, \"l_suppkey\" BIGINT, \"l_linenumber\" BIGINT, \"l_quantity\" DECIMAL(15,2), \"l_extendedprice\" DECIMAL(15,2), \"l_discount\" DECIMAL(15,2), \"l_tax\" DECIMAL(15,2), \"l_returnflag\" VARCHAR, \"l_linestatus\" VARCHAR, \"l_shipdate\" DATE, \"l_commitdate\" DATE, \"l_receiptdate\" DATE, \"l_shipinstruct\" VARCHAR, \"l_shipmode\" VARCHAR, \"l_comment\" VARCHAR)"
+    }
+  }
+}

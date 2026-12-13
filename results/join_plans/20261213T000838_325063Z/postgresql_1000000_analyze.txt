@@ -1,0 +1,53 @@
+Limit  (cost=49904.24..49904.26 rows=10 width=48) (actual time=119.079..119.083 rows=10 loops=1)
+  Output: l.l_orderkey, (sum((l.l_extendedprice * ('1'::numeric - l.l_discount)))), o.o_orderdate, o.o_shippriority
+  Buffers: shared hit=5336 read=18152
+  ->  Sort  (cost=49904.24..50037.29 rows=53220 width=48) (actual time=119.078..119.081 rows=10 loops=1)
+        Output: l.l_orderkey, (sum((l.l_extendedprice * ('1'::numeric - l.l_discount)))), o.o_orderdate, o.o_shippriority
+        Sort Key: (sum((l.l_extendedprice * ('1'::numeric - l.l_discount)))) DESC, o.o_orderdate, l.l_orderkey
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=5336 read=18152
+        ->  GroupAggregate  (cost=47157.57..48754.17 rows=53220 width=48) (actual time=117.833..118.943 rows=1925 loops=1)
+              Output: l.l_orderkey, sum((l.l_extendedprice * ('1'::numeric - l.l_discount))), o.o_orderdate, o.o_shippriority
+              Group Key: l.l_orderkey, o.o_orderdate, o.o_shippriority
+              Buffers: shared hit=5336 read=18152
+              ->  Sort  (cost=47157.57..47290.62 rows=53220 width=28) (actual time=117.825..117.950 rows=5157 loops=1)
+                    Output: l.l_orderkey, o.o_orderdate, o.o_shippriority, l.l_extendedprice, l.l_discount
+                    Sort Key: l.l_orderkey, o.o_orderdate, o.o_shippriority
+                    Sort Method: quicksort  Memory: 434kB
+                    Buffers: shared hit=5336 read=18152
+                    ->  Hash Join  (cost=9471.02..42979.89 rows=53220 width=28) (actual time=29.754..117.122 rows=5157 loops=1)
+                          Output: l.l_orderkey, o.o_orderdate, o.o_shippriority, l.l_extendedprice, l.l_discount
+                          Hash Cond: (l.l_orderkey = o.o_orderkey)
+                          Buffers: shared hit=5336 read=18152
+                          ->  Seq Scan on public.adb_join_28be0c24155e4db0_lineitem l  (cost=0.00..30948.00 rows=540978 width=20) (actual time=0.053..60.226 rows=539727 loops=1)
+                                Output: l.l_orderkey, l.l_partkey, l.l_suppkey, l.l_linenumber, l.l_quantity, l.l_extendedprice, l.l_discount, l.l_tax, l.l_returnflag, l.l_linestatus, l.l_shipdate, l.l_commitdate, l.l_receiptdate, l.l_shipinstruct, l.l_shipmode, l.l_comment
+                                Filter: (l.l_shipdate > '1995-03-15'::date)
+                                Rows Removed by Filter: 460273
+                                Buffers: shared hit=2400 read=16048
+                          ->  Hash  (cost=9163.60..9163.60 rows=24593 width=16) (actual time=28.939..28.941 rows=24771 loops=1)
+                                Output: o.o_orderdate, o.o_shippriority, o.o_orderkey
+                                Buckets: 32768  Batches: 1  Memory Usage: 1418kB
+                                Buffers: shared hit=2936 read=2104
+                                ->  Hash Join  (cost=836.96..9163.60 rows=24593 width=16) (actual time=2.763..26.649 rows=24771 loops=1)
+                                      Output: o.o_orderdate, o.o_shippriority, o.o_orderkey
+                                      Hash Cond: (o.o_custkey = c.c_custkey)
+                                      Buffers: shared hit=2936 read=2104
+                                      ->  Seq Scan on public.adb_join_28be0c24155e4db0_orders o  (cost=0.00..7628.84 rows=120500 width=24) (actual time=0.018..16.269 rows=121234 loops=1)
+                                            Output: o.o_orderkey, o.o_custkey, o.o_orderstatus, o.o_totalprice, o.o_orderdate, o.o_orderpriority, o.o_clerk, o.o_shippriority, o.o_comment
+                                            Filter: (o.o_orderdate < '1995-03-15'::date)
+                                            Rows Removed by Filter: 128753
+                                            Buffers: shared hit=2400 read=2104
+                                      ->  Hash  (cost=785.95..785.95 rows=4081 width=8) (actual time=2.732..2.732 rows=4081 loops=1)
+                                            Output: c.c_custkey
+                                            Buckets: 4096  Batches: 1  Memory Usage: 192kB
+                                            Buffers: shared hit=536
+                                            ->  Seq Scan on public.adb_join_28be0c24155e4db0_customer c  (cost=0.00..785.95 rows=4081 width=8) (actual time=0.009..2.405 rows=4081 loops=1)
+                                                  Output: c.c_custkey
+                                                  Filter: ((c.c_mktsegment)::text = 'BUILDING'::text)
+                                                  Rows Removed by Filter: 15915
+                                                  Buffers: shared hit=536
+Settings: max_parallel_workers_per_gather = '0', jit = 'off'
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.296 ms
+Execution Time: 119.153 ms

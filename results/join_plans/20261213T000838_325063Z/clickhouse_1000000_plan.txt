@@ -1,0 +1,222 @@
+Expression (Project names)
+Header: l_orderkey Int64
+        revenue Decimal(38, 4)
+        o_orderdate Date
+        o_shippriority Int32
+Actions: INPUT : 0 -> sum(multiply(__table3.l_extendedprice, minus(1_UInt8, __table3.l_discount))) Decimal(38, 4) : 0
+         INPUT : 1 -> __table2.o_orderdate Date : 1
+         INPUT : 2 -> __table3.l_orderkey Int64 : 2
+         INPUT : 3 -> __table2.o_shippriority Int32 : 3
+         ALIAS sum(multiply(__table3.l_extendedprice, minus(1_UInt8, __table3.l_discount))) :: 0 -> revenue Decimal(38, 4) : 4
+         ALIAS __table2.o_orderdate :: 1 -> o_orderdate Date : 0
+         ALIAS __table3.l_orderkey :: 2 -> l_orderkey Int64 : 1
+         ALIAS __table2.o_shippriority :: 3 -> o_shippriority Int32 : 2
+Positions: 1 4 0 2
+  Limit (preliminary LIMIT (without OFFSET))
+  Header: sum(multiply(__table3.l_extendedprice, minus(1_UInt8, __table3.l_discount))) Decimal(38, 4)
+          __table2.o_orderdate Date
+          __table3.l_orderkey Int64
+          __table2.o_shippriority Int32
+  Limit 10
+  Offset 0
+    Sorting (Sorting for ORDER BY)
+    Header: sum(multiply(__table3.l_extendedprice, minus(1_UInt8, __table3.l_discount))) Decimal(38, 4)
+            __table2.o_orderdate Date
+            __table3.l_orderkey Int64
+            __table2.o_shippriority Int32
+    Sort description: sum(multiply(__table3.l_extendedprice, minus(1_UInt8, __table3.l_discount))) DESC, __table2.o_orderdate ASC, __table3.l_orderkey ASC
+    Limit 10
+      Expression ((Before ORDER BY + Projection))
+      Header: sum(multiply(__table3.l_extendedprice, minus(1_UInt8, __table3.l_discount))) Decimal(38, 4)
+              __table2.o_orderdate Date
+              __table3.l_orderkey Int64
+              __table2.o_shippriority Int32
+      Actions: INPUT :: 0 -> sum(multiply(__table3.l_extendedprice, minus(1_UInt8, __table3.l_discount))) Decimal(38, 4) : 0
+               INPUT :: 1 -> __table3.l_orderkey Int64 : 1
+               INPUT :: 2 -> __table2.o_orderdate Date : 2
+               INPUT :: 3 -> __table2.o_shippriority Int32 : 3
+      Positions: 0 2 1 3
+        Aggregating
+        Header: __table3.l_orderkey Int64
+                __table2.o_orderdate Date
+                __table2.o_shippriority Int32
+                sum(multiply(__table3.l_extendedprice, minus(1_UInt8, __table3.l_discount))) Decimal(38, 4)
+        Keys: __table3.l_orderkey, __table2.o_orderdate, __table2.o_shippriority
+        Aggregates:
+            sum(multiply(__table3.l_extendedprice, minus(1_UInt8, __table3.l_discount)))
+              Function: sum(Decimal(18, 4)) → Decimal(38, 4)
+              Arguments: multiply(__table3.l_extendedprice, minus(1_UInt8, __table3.l_discount))
+        Skip merging: 0
+          Expression ((Before GROUP BY + ))
+          Header: __table3.l_orderkey Int64
+                  __table2.o_orderdate Date
+                  __table2.o_shippriority Int32
+                  multiply(__table3.l_extendedprice, minus(1_UInt8, __table3.l_discount)) Decimal(18, 4)
+          Actions: INPUT :: 0 -> __table1.c_mktsegment String : 0
+                   INPUT :: 1 -> __table2.o_orderdate Date : 1
+                   INPUT :: 2 -> __table2.o_shippriority Int32 : 2
+                   INPUT :: 3 -> __table3.l_orderkey Int64 : 3
+                   INPUT : 4 -> __table3.l_extendedprice Decimal(15, 2) : 4
+                   INPUT : 5 -> __table3.l_discount Decimal(15, 2) : 5
+                   INPUT :: 6 -> __table3.l_shipdate Date : 6
+                   COLUMN Const(UInt8) -> 1_UInt8 UInt8 : 7
+                   FUNCTION minus(1_UInt8 :: 7, __table3.l_discount :: 5) -> minus(1_UInt8, __table3.l_discount) Decimal(15, 2) : 8
+                   FUNCTION multiply(__table3.l_extendedprice :: 4, minus(1_UInt8, __table3.l_discount) :: 8) -> multiply(__table3.l_extendedprice, minus(1_UInt8, __table3.l_discount)) Decimal(18, 4) : 5
+          Positions: 3 1 2 5
+            Expression
+            Header: __table1.c_mktsegment String
+                    __table2.o_orderdate Date
+                    __table2.o_shippriority Int32
+                    __table3.l_orderkey Int64
+                    __table3.l_extendedprice Decimal(15, 2)
+                    __table3.l_discount Decimal(15, 2)
+                    __table3.l_shipdate Date
+            Actions: INPUT :: 0 -> __table1.c_mktsegment String : 0
+                     INPUT :: 1 -> __table2.o_orderdate Date : 1
+                     INPUT :: 2 -> __table2.o_shippriority Int32 : 2
+                     INPUT :: 3 -> __table3.l_orderkey Int64 : 3
+                     INPUT :: 4 -> __table3.l_extendedprice Decimal(15, 2) : 4
+                     INPUT :: 5 -> __table3.l_discount Decimal(15, 2) : 5
+                     INPUT :: 6 -> __table3.l_shipdate Date : 6
+            Positions: 0 1 2 3 4 5 6
+              Join
+              Header: __table1.c_mktsegment String
+                      __table2.o_orderdate Date
+                      __table2.o_shippriority Int32
+                      __table3.l_orderkey Int64
+                      __table3.l_extendedprice Decimal(15, 2)
+                      __table3.l_discount Decimal(15, 2)
+                      __table3.l_shipdate Date
+              Type: INNER
+              Strictness: ALL
+              Algorithm: ConcurrentHashJoin
+              Clauses: [(__table2.o_orderkey) = (__table3.l_orderkey)]
+                Expression
+                Header: __table1.c_mktsegment String
+                        __table2.o_orderdate Date
+                        __table2.o_shippriority Int32
+                        __table2.o_orderkey Int64
+                Actions: INPUT :: 0 -> __table1.c_mktsegment String : 0
+                         INPUT :: 1 -> __table2.o_orderdate Date : 1
+                         INPUT :: 2 -> __table2.o_shippriority Int32 : 2
+                         INPUT :: 3 -> __table2.o_orderkey Int64 : 3
+                Positions: 0 1 2 3
+                  Expression
+                  Header: __table1.c_mktsegment String
+                          __table2.o_orderdate Date
+                          __table2.o_shippriority Int32
+                          __table2.o_orderkey Int64
+                  Actions: INPUT :: 0 -> __table1.c_mktsegment String : 0
+                           INPUT :: 1 -> __table2.o_orderdate Date : 1
+                           INPUT :: 2 -> __table2.o_shippriority Int32 : 2
+                           INPUT :: 3 -> __table2.o_orderkey Int64 : 3
+                  Positions: 0 1 2 3
+                    Join
+                    Header: __table1.c_mktsegment String
+                            __table2.o_orderdate Date
+                            __table2.o_shippriority Int32
+                            __table2.o_orderkey Int64
+                    Type: INNER
+                    Strictness: ALL
+                    Algorithm: ConcurrentHashJoin
+                    Clauses: [(__table1.c_custkey) = (__table2.o_custkey)]
+                      Expression ((WHERE + Change column names to column identifiers))
+                      Header: __table1.c_custkey Int64
+                              __table1.c_mktsegment String
+                      Actions: INPUT : 0 -> c_custkey Int64 : 0
+                               INPUT : 1 -> c_mktsegment String : 1
+                               ALIAS c_custkey :: 0 -> __table1.c_custkey Int64 : 2
+                               ALIAS c_mktsegment :: 1 -> __table1.c_mktsegment String : 0
+                      Positions: 2 0
+                        ReadFromMergeTree (benchmark.adb_join_28be0c24155e4db0_customer)
+                        Header: c_mktsegment String
+                                c_custkey Int64
+                        ReadType: Default
+                        Parts: 2
+                        Granules: 2
+                        Prewhere info
+                        Need filter: 1
+                          Prewhere filter
+                          Prewhere filter column: equals(__table1.c_mktsegment, 'BUILDING'_String) (removed)
+                          Actions: INPUT : 0 -> c_mktsegment String : 0
+                                   COLUMN Const(String) -> 'BUILDING'_String String : 1
+                                   FUNCTION equals(c_mktsegment : 0, 'BUILDING'_String :: 1) -> equals(__table1.c_mktsegment, 'BUILDING'_String) UInt8 : 2
+                          Positions: 0 2
+                        Indexes:
+                          PrimaryKey
+                            Condition: true
+                            Parts: 2/2
+                            Granules: 2/2
+                            Ranges: 2
+                      Expression ((WHERE + Change column names to column identifiers))
+                      Header: __table2.o_orderdate Date
+                              __table2.o_shippriority Int32
+                              __table2.o_custkey Int64
+                              __table2.o_orderkey Int64
+                      Actions: INPUT : 1 -> o_shippriority Int32 : 0
+                               INPUT : 2 -> o_custkey Int64 : 1
+                               INPUT : 3 -> o_orderkey Int64 : 2
+                               INPUT : 0 -> o_orderdate Date : 3
+                               ALIAS o_shippriority :: 0 -> __table2.o_shippriority Int32 : 4
+                               ALIAS o_custkey :: 1 -> __table2.o_custkey Int64 : 0
+                               ALIAS o_orderkey :: 2 -> __table2.o_orderkey Int64 : 1
+                               ALIAS o_orderdate :: 3 -> __table2.o_orderdate Date : 2
+                      Positions: 2 4 0 1
+                        ReadFromMergeTree (benchmark.adb_join_28be0c24155e4db0_orders)
+                        Header: o_orderdate Date
+                                o_shippriority Int32
+                                o_custkey Int64
+                                o_orderkey Int64
+                        ReadType: Default
+                        Parts: 4
+                        Granules: 29
+                        Prewhere info
+                        Need filter: 1
+                          Prewhere filter
+                          Prewhere filter column: less(__table2.o_orderdate, _CAST(9204_Date, 'Date'_String)) (removed)
+                          Actions: INPUT : 0 -> o_orderdate Date : 0
+                                   COLUMN Const(UInt16) -> _CAST(9204_Date, 'Date'_String) Date : 1
+                                   FUNCTION less(o_orderdate : 0, _CAST(9204_Date, 'Date'_String) :: 1) -> less(__table2.o_orderdate, _CAST(9204_Date, 'Date'_String)) UInt8 : 2
+                          Positions: 0 2
+                        Indexes:
+                          PrimaryKey
+                            Condition: true
+                            Parts: 4/4
+                            Granules: 29/29
+                            Ranges: 4
+                Expression ((WHERE + Change column names to column identifiers))
+                Header: __table3.l_orderkey Int64
+                        __table3.l_extendedprice Decimal(15, 2)
+                        __table3.l_discount Decimal(15, 2)
+                        __table3.l_shipdate Date
+                Actions: INPUT : 0 -> l_orderkey Int64 : 0
+                         INPUT : 1 -> l_extendedprice Decimal(15, 2) : 1
+                         INPUT : 2 -> l_discount Decimal(15, 2) : 2
+                         INPUT : 3 -> l_shipdate Date : 3
+                         ALIAS l_orderkey :: 0 -> __table3.l_orderkey Int64 : 4
+                         ALIAS l_extendedprice :: 1 -> __table3.l_extendedprice Decimal(15, 2) : 0
+                         ALIAS l_discount :: 2 -> __table3.l_discount Decimal(15, 2) : 1
+                         ALIAS l_shipdate :: 3 -> __table3.l_shipdate Date : 2
+                Positions: 4 0 1 2
+                  ReadFromMergeTree (benchmark.adb_join_28be0c24155e4db0_lineitem)
+                  Header: l_shipdate Date
+                          l_orderkey Int64
+                          l_extendedprice Decimal(15, 2)
+                          l_discount Decimal(15, 2)
+                  ReadType: Default
+                  Parts: 8
+                  Granules: 100
+                  Prewhere info
+                  Need filter: 1
+                    Prewhere filter
+                    Prewhere filter column: greater(__table3.l_shipdate, _CAST(9204_Date, 'Date'_String)) (removed)
+                    Actions: INPUT : 0 -> l_shipdate Date : 0
+                             COLUMN Const(UInt16) -> _CAST(9204_Date, 'Date'_String) Date : 1
+                             FUNCTION greater(l_shipdate : 0, _CAST(9204_Date, 'Date'_String) :: 1) -> greater(__table3.l_shipdate, _CAST(9204_Date, 'Date'_String)) UInt8 : 2
+                    Positions: 0 2
+                  Indexes:
+                    PrimaryKey
+                      Condition: true
+                      Parts: 8/8
+                      Granules: 100/100
+                      Ranges: 8
