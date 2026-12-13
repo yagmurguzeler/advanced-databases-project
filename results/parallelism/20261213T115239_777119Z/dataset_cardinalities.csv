@@ -1,0 +1,3 @@
+rows,customer_rows,orders_rows,lineitem_rows,total_rows
+100000,13705,24896,100000,138601
+1000000,19996,249987,1000000,1269983

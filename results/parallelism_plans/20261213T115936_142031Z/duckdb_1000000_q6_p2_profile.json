@@ -1,0 +1,82 @@
+{
+    "total_bytes_written": 0,
+    "total_bytes_read": 0,
+    "rows_returned": 1,
+    "latency": 0.002978583,
+    "result_set_size": 16,
+    "cumulative_rows_scanned": 2000000,
+    "cpu_time": 0.004755346999999998,
+    "extra_info": {},
+    "system_peak_buffer_memory": 40566784,
+    "blocked_thread_time": 0.0,
+    "cumulative_cardinality": 38509,
+    "system_peak_temp_dir_size": 0,
+    "query_name": "\n        SELECT sum(l_extendedprice * l_discount) AS revenue\n        FROM adb_join_076f6000350741ba_lineitem\n        WHERE l_shipdate >= DATE '1994-01-01'\n          AND l_shipdate < DATE '1995-01-01'\n          AND l_discount BETWEEN 0.05 AND 0.07\n          AND l_quantity < 24\n    ",
+    "children": [
+        {
+            "total_bytes_written": 0,
+            "result_set_size": 16,
+            "operator_timing": 0.00006592499999999998,
+            "operator_rows_scanned": 0,
+            "cumulative_rows_scanned": 2000000,
+            "operator_cardinality": 1,
+            "operator_type": "UNGROUPED_AGGREGATE",
+            "total_bytes_read": 0,
+            "operator_name": "UNGROUPED_AGGREGATE",
+            "cpu_time": 0.004755346999999998,
+            "extra_info": {
+                "Aggregates": "sum_no_overflow(#0)"
+            },
+            "cumulative_cardinality": 38509,
+            "children": [
+                {
+                    "cumulative_cardinality": 38508,
+                    "extra_info": {
+                        "Projections": "(l_extendedprice * l_discount)",
+                        "Estimated Cardinality": "200000"
+                    },
+                    "operator_name": "PROJECTION",
+                    "cpu_time": 0.004689421999999999,
+                    "cumulative_rows_scanned": 2000000,
+                    "operator_rows_scanned": 0,
+                    "operator_timing": 0.0002790150000000002,
+                    "result_set_size": 154032,
+                    "total_bytes_read": 0,
+                    "operator_type": "PROJECTION",
+                    "total_bytes_written": 0,
+                    "operator_cardinality": 19254,
+                    "children": [
+                        {
+                            "total_bytes_written": 0,
+                            "result_set_size": 308064,
+                            "operator_timing": 0.004410406999999998,
+                            "operator_rows_scanned": 2000000,
+                            "cumulative_rows_scanned": 2000000,
+                            "operator_cardinality": 19254,
+                            "operator_type": "TABLE_SCAN",
+                            "total_bytes_read": 0,
+                            "operator_name": "SEQ_SCAN ",
+                            "cpu_time": 0.004410406999999998,
+                            "extra_info": {
+                                "Table": "adb_join_076f6000350741ba_lineitem",
+                                "Type": "Sequential Scan",
+                                "Projections": [
+                                    "l_discount",
+                                    "l_extendedprice"
+                                ],
+                                "Filters": [
+                                    "l_shipdate>='1994-01-01'::DATE AND l_shipdate<'1995-01-01'::DATE",
+                                    "l_discount>=0.05 AND l_discount<=0.07",
+                                    "l_quantity<24.00"
+                                ],
+                                "Estimated Cardinality": "200000"
+                            },
+                            "cumulative_cardinality": 19254,
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

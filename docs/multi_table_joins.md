@@ -775,6 +775,12 @@ The experiment does not exhaustively tune any engine.
 
 ### Parallelism and caching
 
+The separate [parallel execution investigation](parallel_execution.md)
+extends adapted Q3 with four nominal parallelism configurations
+at 100,000 and 1,000,000 lineitems. Those measurements are
+supplementary and do not replace the controlled join benchmark
+reported here.
+
 The configured execution settings limit query parallelism
 but do not guarantee identical actual thread usage.
 

@@ -1,0 +1,18 @@
+(Expression)
+ExpressionTransform
+  (Sorting)
+  MergingSortedTransform 8 → 1
+    MergeSortingTransform × 8
+      LimitsCheckingTransform × 8
+        PartialSortingTransform × 8
+          (Expression)
+          ExpressionTransform × 8
+            (Aggregating)
+            Resize 5 → 8
+              AggregatingTransform × 5
+                (Expression)
+                ExpressionTransform × 5
+                  (Expression)
+                  ExpressionTransform × 5
+                    (ReadFromMergeTree)
+                    MergeTreeSelect(pool: ReadPool, algorithm: Thread) × 5 0 → 1

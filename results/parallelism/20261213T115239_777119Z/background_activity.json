@@ -1,0 +1,76 @@
+{
+  "before": {
+    "clickhouse_merges": [],
+    "clickhouse_mutations": [],
+    "clickhouse_other_queries": 0,
+    "postgresql_backends": [
+      [
+        "autovacuum launcher",
+        null,
+        1
+      ],
+      [
+        "background writer",
+        null,
+        1
+      ],
+      [
+        "checkpointer",
+        null,
+        1
+      ],
+      [
+        "client backend",
+        "active",
+        1
+      ],
+      [
+        "logical replication launcher",
+        null,
+        1
+      ],
+      [
+        "walwriter",
+        null,
+        1
+      ]
+    ]
+  },
+  "after": {
+    "clickhouse_merges": [],
+    "clickhouse_mutations": [],
+    "clickhouse_other_queries": 0,
+    "postgresql_backends": [
+      [
+        "autovacuum launcher",
+        null,
+        1
+      ],
+      [
+        "background writer",
+        null,
+        1
+      ],
+      [
+        "checkpointer",
+        null,
+        1
+      ],
+      [
+        "client backend",
+        "active",
+        1
+      ],
+      [
+        "logical replication launcher",
+        null,
+        1
+      ],
+      [
+        "walwriter",
+        null,
+        1
+      ]
+    ]
+  }
+}

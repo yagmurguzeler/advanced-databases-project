@@ -1,0 +1,273 @@
+{
+    "total_bytes_written": 0,
+    "total_bytes_read": 0,
+    "rows_returned": 10,
+    "latency": 0.007434792,
+    "result_set_size": 320,
+    "cumulative_rows_scanned": 1269983,
+    "cpu_time": 0.005601049000000002,
+    "extra_info": {},
+    "system_peak_buffer_memory": 45932544,
+    "blocked_thread_time": 0.0,
+    "cumulative_cardinality": 710941,
+    "system_peak_temp_dir_size": 0,
+    "query_name": "\n        SELECT\n            l.l_orderkey,\n            SUM(\n                l.l_extendedprice * (1 - l.l_discount)\n            ) AS revenue,\n            o.o_orderdate,\n            o.o_shippriority\n        FROM adb_join_076f6000350741ba_customer c\n        JOIN adb_join_076f6000350741ba_orders o\n            ON c.c_custkey = o.o_custkey\n        JOIN adb_join_076f6000350741ba_lineitem l\n            ON o.o_orderkey = l.l_orderkey\n        WHERE c.c_mktsegment = 'BUILDING'\n          AND o.o_orderdate < DATE '1995-03-15'\n          AND l.l_shipdate > DATE '1995-03-15'\n        GROUP BY\n            l.l_orderkey,\n            o.o_orderdate,\n            o.o_shippriority\n        ORDER BY\n            revenue DESC,\n            o.o_orderdate,\n            l.l_orderkey\n        LIMIT 10\n    ",
+    "children": [
+        {
+            "total_bytes_written": 0,
+            "result_set_size": 320,
+            "operator_timing": 0.000042292,
+            "operator_rows_scanned": 0,
+            "cumulative_rows_scanned": 1269983,
+            "operator_cardinality": 10,
+            "operator_type": "TOP_N",
+            "total_bytes_read": 0,
+            "operator_name": "TOP_N",
+            "cpu_time": 0.005601049000000002,
+            "extra_info": {
+                "Top": "10",
+                "Order By": [
+                    "sum((l.l_extendedprice * (1 - l.l_discount))) DESC",
+                    "o.o_orderdate ASC",
+                    "l.l_orderkey ASC"
+                ]
+            },
+            "cumulative_cardinality": 710941,
+            "children": [
+                {
+                    "cumulative_cardinality": 710931,
+                    "extra_info": {
+                        "Projections": [
+                            "l_orderkey",
+                            "revenue",
+                            "o_orderdate",
+                            "o_shippriority"
+                        ],
+                        "Estimated Cardinality": "9099"
+                    },
+                    "operator_name": "PROJECTION",
+                    "cpu_time": 0.005558757000000002,
+                    "cumulative_rows_scanned": 1269983,
+                    "operator_rows_scanned": 0,
+                    "operator_timing": 8.4e-8,
+                    "result_set_size": 61600,
+                    "total_bytes_read": 0,
+                    "operator_type": "PROJECTION",
+                    "total_bytes_written": 0,
+                    "operator_cardinality": 1925,
+                    "children": [
+                        {
+                            "total_bytes_written": 0,
+                            "result_set_size": 61600,
+                            "operator_timing": 0.000001917,
+                            "operator_rows_scanned": 0,
+                            "cumulative_rows_scanned": 1269983,
+                            "operator_cardinality": 1925,
+                            "operator_type": "PROJECTION",
+                            "total_bytes_read": 0,
+                            "operator_name": "PROJECTION",
+                            "cpu_time": 0.005558673000000002,
+                            "extra_info": {
+                                "Projections": [
+                                    "__internal_decompress_integral_bigint(#0, 1)",
+                                    "#1",
+                                    "__internal_decompress_integral_integer(#2, 0)",
+                                    "#3"
+                                ],
+                                "Estimated Cardinality": "9099"
+                            },
+                            "cumulative_cardinality": 709006,
+                            "children": [
+                                {
+                                    "cumulative_cardinality": 707081,
+                                    "extra_info": {
+                                        "Groups": [
+                                            "#0",
+                                            "#1",
+                                            "#2"
+                                        ],
+                                        "Aggregates": "sum(#3)",
+                                        "Estimated Cardinality": "9099"
+                                    },
+                                    "operator_name": "HASH_GROUP_BY",
+                                    "cpu_time": 0.005556756000000002,
+                                    "cumulative_rows_scanned": 1269983,
+                                    "operator_rows_scanned": 0,
+                                    "operator_timing": 0.000435751,
+                                    "result_set_size": 48125,
+                                    "total_bytes_read": 0,
+                                    "operator_type": "HASH_GROUP_BY",
+                                    "total_bytes_written": 0,
+                                    "operator_cardinality": 1925,
+                                    "children": [
+                                        {
+                                            "total_bytes_written": 0,
+                                            "result_set_size": 87669,
+                                            "operator_timing": 0.000014917,
+                                            "operator_rows_scanned": 0,
+                                            "cumulative_rows_scanned": 1269983,
+                                            "operator_cardinality": 5157,
+                                            "operator_type": "PROJECTION",
+                                            "total_bytes_read": 0,
+                                            "operator_name": "PROJECTION",
+                                            "cpu_time": 0.005121005000000002,
+                                            "extra_info": {
+                                                "Projections": [
+                                                    "l_orderkey",
+                                                    "o_orderdate",
+                                                    "o_shippriority",
+                                                    "(l_extendedprice * (1.00 - l_discount))"
+                                                ],
+                                                "Estimated Cardinality": "9099"
+                                            },
+                                            "cumulative_cardinality": 705156,
+                                            "children": [
+                                                {
+                                                    "cumulative_cardinality": 699999,
+                                                    "extra_info": {
+                                                        "Projections": [
+                                                            "#0",
+                                                            "#1",
+                                                            "__internal_compress_integral_uinteger(#2, 1)",
+                                                            "#3",
+                                                            "__internal_compress_integral_utinyint(#4, 0)"
+                                                        ],
+                                                        "Estimated Cardinality": "9099"
+                                                    },
+                                                    "operator_name": "PROJECTION",
+                                                    "cpu_time": 0.0051060880000000025,
+                                                    "cumulative_rows_scanned": 1269983,
+                                                    "operator_rows_scanned": 0,
+                                                    "operator_timing": 0.000012499,
+                                                    "result_set_size": 128925,
+                                                    "total_bytes_read": 0,
+                                                    "operator_type": "PROJECTION",
+                                                    "total_bytes_written": 0,
+                                                    "operator_cardinality": 5157,
+                                                    "children": [
+                                                        {
+                                                            "total_bytes_written": 0,
+                                                            "result_set_size": 165024,
+                                                            "operator_timing": 0.0017133439999999997,
+                                                            "operator_rows_scanned": 0,
+                                                            "cumulative_rows_scanned": 1269983,
+                                                            "operator_cardinality": 5157,
+                                                            "operator_type": "HASH_JOIN",
+                                                            "total_bytes_read": 0,
+                                                            "operator_name": "HASH_JOIN",
+                                                            "cpu_time": 0.0050935890000000025,
+                                                            "extra_info": {
+                                                                "Join Type": "INNER",
+                                                                "Conditions": "l_orderkey = o_orderkey",
+                                                                "Estimated Cardinality": "9099"
+                                                            },
+                                                            "cumulative_cardinality": 694842,
+                                                            "children": [
+                                                                {
+                                                                    "cumulative_cardinality": 539618,
+                                                                    "extra_info": {
+                                                                        "Table": "adb_join_076f6000350741ba_lineitem",
+                                                                        "Type": "Sequential Scan",
+                                                                        "Projections": [
+                                                                            "l_orderkey",
+                                                                            "l_extendedprice",
+                                                                            "l_discount"
+                                                                        ],
+                                                                        "Filters": "l_shipdate>'1995-03-15'::DATE",
+                                                                        "Estimated Cardinality": "200000"
+                                                                    },
+                                                                    "operator_name": "SEQ_SCAN ",
+                                                                    "cpu_time": 0.002280250000000003,
+                                                                    "cumulative_rows_scanned": 1000000,
+                                                                    "operator_rows_scanned": 1000000,
+                                                                    "operator_timing": 0.002280250000000003,
+                                                                    "result_set_size": 12950832,
+                                                                    "total_bytes_read": 0,
+                                                                    "operator_type": "TABLE_SCAN",
+                                                                    "total_bytes_written": 0,
+                                                                    "operator_cardinality": 539618,
+                                                                    "children": []
+                                                                },
+                                                                {
+                                                                    "cumulative_cardinality": 150067,
+                                                                    "extra_info": {
+                                                                        "Join Type": "INNER",
+                                                                        "Conditions": "o_custkey = c_custkey",
+                                                                        "Estimated Cardinality": "11782"
+                                                                    },
+                                                                    "operator_name": "HASH_JOIN",
+                                                                    "cpu_time": 0.0010999949999999999,
+                                                                    "cumulative_rows_scanned": 269983,
+                                                                    "operator_rows_scanned": 0,
+                                                                    "operator_timing": 0.00043474899999999985,
+                                                                    "result_set_size": 594504,
+                                                                    "total_bytes_read": 0,
+                                                                    "operator_type": "HASH_JOIN",
+                                                                    "total_bytes_written": 0,
+                                                                    "operator_cardinality": 24771,
+                                                                    "children": [
+                                                                        {
+                                                                            "total_bytes_written": 0,
+                                                                            "result_set_size": 2909160,
+                                                                            "operator_timing": 0.000582539,
+                                                                            "operator_rows_scanned": 249987,
+                                                                            "cumulative_rows_scanned": 249987,
+                                                                            "operator_cardinality": 121215,
+                                                                            "operator_type": "TABLE_SCAN",
+                                                                            "total_bytes_read": 0,
+                                                                            "operator_name": "SEQ_SCAN ",
+                                                                            "cpu_time": 0.000582539,
+                                                                            "extra_info": {
+                                                                                "Table": "adb_join_076f6000350741ba_orders",
+                                                                                "Type": "Sequential Scan",
+                                                                                "Projections": [
+                                                                                    "o_custkey",
+                                                                                    "o_orderkey",
+                                                                                    "o_orderdate",
+                                                                                    "o_shippriority"
+                                                                                ],
+                                                                                "Filters": "o_orderdate<'1995-03-15'::DATE",
+                                                                                "Estimated Cardinality": "49997"
+                                                                            },
+                                                                            "cumulative_cardinality": 121215,
+                                                                            "children": []
+                                                                        },
+                                                                        {
+                                                                            "total_bytes_written": 0,
+                                                                            "result_set_size": 32648,
+                                                                            "operator_timing": 0.000082707,
+                                                                            "operator_rows_scanned": 19996,
+                                                                            "cumulative_rows_scanned": 19996,
+                                                                            "operator_cardinality": 4081,
+                                                                            "operator_type": "TABLE_SCAN",
+                                                                            "total_bytes_read": 0,
+                                                                            "operator_name": "SEQ_SCAN ",
+                                                                            "cpu_time": 0.000082707,
+                                                                            "extra_info": {
+                                                                                "Table": "adb_join_076f6000350741ba_customer",
+                                                                                "Type": "Sequential Scan",
+                                                                                "Projections": "c_custkey",
+                                                                                "Filters": "c_mktsegment='BUILDING'",
+                                                                                "Estimated Cardinality": "4999"
+                                                                            },
+                                                                            "cumulative_cardinality": 4081,
+                                                                            "children": []
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

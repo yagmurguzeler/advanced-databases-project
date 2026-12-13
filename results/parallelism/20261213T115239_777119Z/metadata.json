@@ -1,0 +1,186 @@
+{
+  "status": "complete",
+  "timestamp_utc": "20261213T115239_777119Z",
+  "sizes": [
+    100000,
+    1000000
+  ],
+  "completed_sizes": [
+    100000,
+    1000000
+  ],
+  "workloads": [
+    "Q1",
+    "Q6",
+    "Q3"
+  ],
+  "engines": [
+    "DuckDB",
+    "ClickHouse",
+    "PostgreSQL"
+  ],
+  "parallelism": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "official_tpch_benchmark": false,
+  "source": "data/tpch_scaling.duckdb",
+  "python": "3.12.14",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "host_logical_cpus": 18,
+  "sampling": "Original deterministic lineitem prefixes; orders and customers restricted to referenced keys.",
+  "layouts": {
+    "DuckDB": "Disk-backed sorted CTAS tables",
+    "ClickHouse": {
+      "engine": "MergeTree",
+      "sorting_keys": {
+        "customer": "c_custkey",
+        "orders": "o_orderkey",
+        "lineitem": "l_orderkey, l_linenumber"
+      },
+      "index_granularity": 8192,
+      "part_policy": "Natural parts; no forced OPTIMIZE FINAL"
+    },
+    "PostgreSQL": "Heap without indexes"
+  },
+  "settings": {
+    "duckdb_memory_limit": "1GB",
+    "duckdb_threads": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "clickhouse_settings": {
+      "1": {
+        "max_threads": 1,
+        "use_query_cache": 0,
+        "use_uncompressed_cache": 0
+      },
+      "2": {
+        "max_threads": 2,
+        "use_query_cache": 0,
+        "use_uncompressed_cache": 0
+      },
+      "4": {
+        "max_threads": 4,
+        "use_query_cache": 0,
+        "use_uncompressed_cache": 0
+      },
+      "8": {
+        "max_threads": 8,
+        "use_query_cache": 0,
+        "use_uncompressed_cache": 0
+      }
+    },
+    "postgresql_workers_per_gather": {
+      "1": 0,
+      "2": 1,
+      "4": 3,
+      "8": 7
+    },
+    "postgresql_jit": "off",
+    "postgresql_prepare_threshold": null,
+    "postgresql_planner_costs_modified": false
+  },
+  "measurement": {
+    "repetitions": 6,
+    "warmup_runs": 1,
+    "measured_runs": 5,
+    "timer": "perf_counter",
+    "parallelism_order": [
+      [
+        1,
+        2,
+        8,
+        4
+      ],
+      [
+        2,
+        4,
+        1,
+        8
+      ],
+      [
+        4,
+        8,
+        2,
+        1
+      ],
+      [
+        8,
+        1,
+        4,
+        2
+      ],
+      [
+        4,
+        8,
+        2,
+        1
+      ],
+      [
+        8,
+        1,
+        4,
+        2
+      ]
+    ],
+    "engine_order": "Rotated per configuration",
+    "includes": "Client query execution and full result retrieval",
+    "excludes": "Session configuration, loading, validation, cleanup and execution-plan instrumentation"
+  },
+  "validation": {
+    "dataset": "Complete ordered SHA-256 digests against historical canonical relations",
+    "Q1_Q6": "Original assert_equal comparator",
+    "Q3": "Exact validated decimal result equality",
+    "layout": "Stable ClickHouse active parts required before and after each workload"
+  },
+  "statistics": {
+    "baseline": "Same-run nominal parallelism 1",
+    "speedup": "Baseline latency / configured latency",
+    "nominal_efficiency_pct": "100 * speedup / p",
+    "additional_exclusions": false
+  },
+  "limitations": [
+    "Not an official TPC-H benchmark.",
+    "Configured parallelism is not actual utilization.",
+    "PostgreSQL may choose fewer workers.",
+    "ClickHouse may use fewer or additional threads.",
+    "Different client transports and deployments.",
+    "Memory budgets are not equivalent.",
+    "Warm data caches are permitted.",
+    "Five measured repetitions are descriptive.",
+    "Boundary orders may be partially represented.",
+    "PostgreSQL analytical baseline is unindexed.",
+    "Background activity cannot be completely excluded."
+  ],
+  "reference_sha256": {
+    "results/scaling_20261211T130700_729251Z_metadata.json": "46f483f855870e2aadff60dd90478a6963c9cf3cb3e302be2f804f686c4e6f26",
+    "results/joins/20261213T000000_780600Z/metadata.json": "c9e188589500d5b7a0ec33afa638abf3b0cc6a5d25be9d4e46494fddb1ffe39e",
+    "results/joins/20261213T000000_780600Z/dataset_integrity.csv": "d6f199a3f859bdc586f5d6ccdb2a1dcbbb13e5d2697f4b43aa165b17fd5e1e72",
+    "results/joins/20261213T000000_780600Z/validated_results.json": "71206c5eb84199b9461891cd635b8b2f64a270de83c26732fce67aa59dbf4ebe"
+  },
+  "implementation_sha256": {
+    "scripts/benchmark_parallelism.py": "106ed4d71807f12ed3028d8029e56d61179cb33c66e81c6b692aca3ce0056bb3",
+    "scripts/benchmark_joins.py": "ed5e1c60e8e0eb1470e1bce7a0f08f41d2579f8a4320c92daa7c48467a9cb763",
+    "scripts/benchmark_clickhouse_sorting.py": "8c9ca58d790f179b08e7ca802fef03000192aea51a441fd404bace4b156bdc32",
+    "scripts/compare_three.py": "583bb7e97324b687788bbc4761ee08268f6b4085303f05aa86002f4c108e3775",
+    "scripts/run_scaling.py": "7d525e1a51b7f60e6abeaedfbd70d35ad17abd8c59806829e173e6f37da5d076"
+  },
+  "original_lineitem_sha256": {
+    "100000": "b7cd1db2c2720fe6a6beaeda0fa81fe9b8ca48c278f5729592307ac7508dd314",
+    "1000000": "0acc8c76623d5cd7bafc476eee979f8d839f31379bff549c05a98589ee2bebd0"
+  },
+  "versions": {
+    "DuckDB": "1.4.4",
+    "ClickHouse": "25.8.33.6",
+    "PostgreSQL": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+  },
+  "total_configurations": 72,
+  "total_executions": 432,
+  "warmup_executions": 72,
+  "measured_executions": 360
+}

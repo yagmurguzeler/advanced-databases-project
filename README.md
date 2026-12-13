@@ -2,7 +2,7 @@
 
 **INFO-H415 — Advanced Databases**
 
-A comparative study of DuckDB and ClickHouse for analytical workloads, with PostgreSQL as a row-oriented baseline. The project examines query performance, small batch inserts, targeted updates, physical storage efficiency, column projection, and query execution mechanisms as data volume increases. Dataset integrity, experimental configuration, and statistical robustness are examined through reproducible methodology audits. Additional controlled experiments examine PostgreSQL index trade-offs and ClickHouse sorting-key selection. A supplementary multi-table analytical experiment investigates join performance, physical join orientation, and cardinality estimation.
+A comparative study of DuckDB and ClickHouse for analytical workloads, with PostgreSQL as a row-oriented baseline. The project examines query performance, small batch inserts, targeted updates, physical storage efficiency, column projection, and query execution mechanisms as data volume increases. Dataset integrity, experimental configuration, and statistical robustness are examined through reproducible methodology audits. Additional controlled experiments examine PostgreSQL index trade-offs and ClickHouse sorting-key selection. A supplementary multi-table analytical experiment investigates join performance, physical join orientation, and cardinality estimation. A supplementary parallel execution experiment examines workload-dependent scaling and native execution behavior.
 
 ## Team
 
@@ -232,6 +232,51 @@ See the [multi-table analytical join investigation](docs/multi_table_joins.md)
 for methodology, execution plans, statistical analysis,
 figures, and limitations.
 
+## Parallel Analytical Query Execution
+
+A supplementary experiment evaluates Q1, Q6, and adapted Q3
+at 100,000 and 1,000,000 lineitems under four nominal
+parallelism configurations: 1, 2, 4, and 8.
+
+The experiment contains 72 configurations, 432 timed
+executions, and 360 retained measurements.
+
+Mean speedup at nominal parallelism eight relative to one,
+at one million lineitems:
+
+| Query | DuckDB | ClickHouse | PostgreSQL |
+| --- | ---: | ---: | ---: |
+| Q1 | 3.609x | 2.741x | 3.657x |
+| Q6 | 2.766x | 2.052x | 3.050x |
+| Q3 | 1.805x | 2.717x | 2.836x |
+
+All nine engine-workload combinations achieve greater
+mean-based speedup at one million lineitems than at
+100,000 lineitems.
+
+Separate native execution diagnostics demonstrate that
+configured parallelism does not guarantee equivalent
+actual execution resources:
+
+- DuckDB profiling provides indirect evidence of concurrent
+  processing through the CPU-time-to-latency ratio.
+- ClickHouse reports peak thread counts that may exceed
+  configured max_threads.
+- PostgreSQL selects three workers per Gather at the largest
+  dataset size for both nominal levels four and eight.
+
+The observed fastest configurations agree between mean
+and median latency in eight of nine groups at one million
+lineitems, compared with two of nine at 100,000 lineitems.
+
+These findings demonstrate workload-dependent parallel
+scaling rather than a universal benefit from maximizing
+thread counts.
+
+See the [parallel execution investigation](docs/parallel_execution.md)
+for methodology, execution diagnostics, statistical analysis,
+figures, and limitations.
+
 ## Setup
 
 Requires Python 3.9 or later and Docker Desktop. Python 3.11 or later is recommended for a new environment.
@@ -408,6 +453,35 @@ consistently before collecting and plotting new evidence.
 The diagnostic executions are separate from the repeated
 latency measurements. Original benchmark tables are preserved.
 
+### Parallel analytical query experiments
+
+With the canonical TPC-H dataset and both database
+services available:
+
+```bash
+python scripts/benchmark_parallelism.py --rows 100000 1000000
+
+python scripts/capture_parallelism_plans.py --rows 100000 1000000
+
+python scripts/analyze_parallelism_statistics.py
+
+python scripts/plot_parallelism.py
+```
+
+The primary benchmark and diagnostic collector use isolated
+experimental tables and validate their contents against
+the historical canonical datasets.
+
+Diagnostic executions are separate from the repeated
+client-side latency measurements.
+
+The downstream scripts use pinned definitive evidence
+directories. For newly generated experiments, update
+the corresponding reference constants consistently.
+
+Configured parallelism levels are not equivalent
+guarantees of actual CPU resource allocation.
+
 ### Repository organization
 
 | Location | Contents |
@@ -427,7 +501,10 @@ latency measurements. Original benchmark tables are preserved.
 | `results/joins/` | Multi-table join benchmark measurements and validation evidence |
 | `results/join_plans/` | Join execution plans, runtime counters, and logical cardinalities |
 | `results/join_statistics/` | Descriptive statistics and join ranking robustness |
-| `figures/` | Write, storage, projection, execution, statistical, update, sorting-key, and join figures |
+| `results/parallelism/` | Parallel execution benchmark measurements and validation |
+| `results/parallelism_plans/` | Native parallel execution plans and runtime diagnostics |
+| `results/parallelism_statistics/` | Parallel scaling statistics and robustness analysis |
+| `figures/` | Write, storage, projection, execution, statistical, update, sorting-key, join, and parallelism figures |
 | `data/` | Local generated datasets and preliminary smoke tests; ignored by Git |
 
 The original analytical and write benchmark results are retained
@@ -443,6 +520,7 @@ experiments.
 - [PostgreSQL update execution and index trade-offs](docs/postgresql_update_execution.md)
 - [ClickHouse sorting keys, sparse indexes and granularity](docs/clickhouse_sorting_keys.md)
 - [Multi-table analytical joins and optimizer behavior](docs/multi_table_joins.md)
+- [Parallel analytical query execution](docs/parallel_execution.md)
 - [Independent scaling reproduction](results/reproduction/20261212T104700_697597Z/)
 
 ## References

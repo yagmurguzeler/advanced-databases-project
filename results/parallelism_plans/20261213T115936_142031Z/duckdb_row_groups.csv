@@ -1,0 +1,7 @@
+rows,relation,physical_table,row_group_count,row_group_ids
+100000,customer,adb_join_94d0d464762745f6_customer,1,[0]
+100000,orders,adb_join_94d0d464762745f6_orders,1,[0]
+100000,lineitem,adb_join_94d0d464762745f6_lineitem,1,[0]
+1000000,customer,adb_join_076f6000350741ba_customer,1,[0]
+1000000,orders,adb_join_076f6000350741ba_orders,3,"[0, 1, 2]"
+1000000,lineitem,adb_join_076f6000350741ba_lineitem,9,"[0, 1, 2, 3, 4, 5, 6, 7, 8]"

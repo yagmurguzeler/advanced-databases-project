@@ -1,0 +1,98 @@
+{
+  "status": "complete",
+  "timestamp_utc": "20261213T120650_062281Z",
+  "primary_reference": "results/parallelism/20261213T115239_777119Z",
+  "diagnostic_reference": "results/parallelism_plans/20261213T115936_142031Z",
+  "sizes": [
+    100000,
+    1000000
+  ],
+  "workloads": [
+    "Q1",
+    "Q6",
+    "Q3"
+  ],
+  "engines": [
+    "DuckDB",
+    "ClickHouse",
+    "PostgreSQL"
+  ],
+  "parallelism": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "total_configurations": 72,
+  "raw_measurements": 432,
+  "warmup_measurements": 72,
+  "retained_measurements": 360,
+  "diagnostic_configurations": 72,
+  "cv_threshold_pct": 20,
+  "high_cv_configurations": 13,
+  "best_configuration_agreements": 10,
+  "complete_ranking_agreements": 9,
+  "additional_exclusions": false,
+  "diagnostic_timings_pooled": false,
+  "statistical_inference": false,
+  "versions": {
+    "DuckDB": "1.4.4",
+    "ClickHouse": "25.8.33.6",
+    "PostgreSQL": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+  },
+  "diagnostic_versions": {
+    "DuckDB": "1.4.4",
+    "ClickHouse": "25.8.33.6",
+    "PostgreSQL": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+  },
+  "reference_sha256": {
+    "results/parallelism/20261213T115239_777119Z/metadata.json": "822ca988c5ebc8ca57ef849cdc7918987f33cc1912bdef4d0516277598992ebe",
+    "results/parallelism/20261213T115239_777119Z/raw.csv": "fa5d7f15fb072a29c11968f0fd603cca241dd3d6460adf3cf8ed4c1d080ad0ee",
+    "results/parallelism/20261213T115239_777119Z/summary.csv": "f9f82d3d715ff89d47700441ecd33e4e5e82ec4257abd8aa6fb0a49c02acf2be",
+    "results/parallelism_plans/20261213T115936_142031Z/metadata.json": "55240f408e665bb78035abdd7d3b35537db32ef20cae595eedbff3820e8eb50e",
+    "results/parallelism_plans/20261213T115936_142031Z/duckdb_runtime.csv": "0f9a7a33838182a574788f349515401a4c22c8f1ef1ecb7d62846b1904c0fb02",
+    "results/parallelism_plans/20261213T115936_142031Z/clickhouse_runtime.csv": "60ab11f1219d536a6d145f0bdac107143795bc27be2dc85cced2c2cf3e2cd5ee",
+    "results/parallelism_plans/20261213T115936_142031Z/postgresql_runtime.csv": "f4c2d254594c3ba3ab7779214114edbac656bf12a55ee5071912c9dfa336c94c"
+  },
+  "implementation_sha256": {
+    "scripts/analyze_parallelism_statistics.py": "a0ef4c8f168df9601101c68e0e8467003f438fd824334c76c8a11ca24776fd59",
+    "scripts/analyze_benchmark_statistics.py": "bd4b5567baf9437fa80994ddc544db403d629eb95a6e1718a9439d22134f519d"
+  },
+  "output_record_counts": {
+    "descriptive_statistics.csv": 72,
+    "optimal_configurations.csv": 18,
+    "marginal_scaling.csv": 54,
+    "dataset_size_comparison.csv": 36,
+    "execution_diagnostics.csv": 72,
+    "robustness_summary.csv": 18
+  },
+  "definitions": {
+    "speedup": "Same-size, same-workload, same-engine p=1 latency divided by configured latency.",
+    "nominal_efficiency_pct": "100 * speedup / nominal parallelism.",
+    "best_configuration": "Observed minimum mean or median latency; ties resolved toward lower parallelism.",
+    "high_variability": "Sample coefficient of variation >= 20%.",
+    "marginal_latency_reduction_pct": "100 * (1 - new latency / previous latency).",
+    "duckdb_cpu_latency_ratio": "Diagnostic profiling CPU time divided by diagnostic profiling latency; not an actual thread count."
+  },
+  "limitations": [
+    "Five retained repetitions per configuration.",
+    "Descriptive statistics only.",
+    "Observed minima are not proven optimal settings.",
+    "CV flags do not exclude measurements.",
+    "Nominal parallelism is not actual utilization.",
+    "Native thread metrics are not equivalent.",
+    "Diagnostic tables are independently reconstructed.",
+    "Diagnostic executions are separate from timings.",
+    "Diagnostic latency metrics have different boundaries.",
+    "Engine deployments and memory budgets differ.",
+    "Not an official TPC-H benchmark."
+  ],
+  "output_sha256": {
+    "descriptive_statistics.csv": "021609a5e7eca4c8ac071eadc9d636e5feb76d1a59a842ffcdb4e6e8c9f9ed78",
+    "optimal_configurations.csv": "10e995e3346dc0c7f6efc99c5c90f443240eec3d4d3b993c337f43c848321a44",
+    "marginal_scaling.csv": "62864e7dfea8c92f2e42383c988901bdf777b47e8c33b90164c46e3e29c518d6",
+    "dataset_size_comparison.csv": "26e680fea3ad7b8b05cfce55bb5d1cc67b7e4ea06b60488ac17bacb85c5400ae",
+    "execution_diagnostics.csv": "317093e98c2ca4642cb183af8a69c28e949f3f143e1870e6ed09974e551be6a6",
+    "robustness_summary.csv": "a1210cd82f35b3d3ce0327e309d77fa8a40af462ac54d21b5131c30aea9e770a"
+  }
+}

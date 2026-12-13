@@ -1,0 +1,25 @@
+rows,query,engine,parallelism,configured_worker_limit,gather_count,max_workers_planned,max_workers_launched,gather_workers_planned,gather_workers_launched,parallel_aware_operator_count,parallel_aware_operators,scan_operators,join_operators,root_operator,operator_count,planning_time_ms,execution_time_ms,shared_hit_blocks,shared_read_blocks,temp_read_blocks,temp_written_blocks,result_rows,validation
+100000,Q1,PostgreSQL,1,0,0,0,0,[],[],0,[],"[""Seq Scan""]",[],Sort,3,0.064,55.027,1872,0,0,0,4,PASS
+100000,Q1,PostgreSQL,2,1,1,1,1,[1],[1],1,"[""Seq Scan""]","[""Seq Scan""]",[],Aggregate,5,0.087,30.009,1880,0,0,0,4,PASS
+100000,Q1,PostgreSQL,4,3,1,1,1,[1],[1],1,"[""Seq Scan""]","[""Seq Scan""]",[],Aggregate,5,0.14,35.243,1880,0,0,0,4,PASS
+100000,Q1,PostgreSQL,8,7,1,1,1,[1],[1],1,"[""Seq Scan""]","[""Seq Scan""]",[],Aggregate,5,0.086,30.087,1880,0,0,0,4,PASS
+100000,Q6,PostgreSQL,1,0,0,0,0,[],[],0,[],"[""Seq Scan""]",[],Aggregate,2,0.106,7.223,1872,0,0,0,1,PASS
+100000,Q6,PostgreSQL,2,1,0,0,0,[],[],0,[],"[""Seq Scan""]",[],Aggregate,2,0.066,7.077,1872,0,0,0,1,PASS
+100000,Q6,PostgreSQL,4,3,0,0,0,[],[],0,[],"[""Seq Scan""]",[],Aggregate,2,0.111,6.954,1872,0,0,0,1,PASS
+100000,Q6,PostgreSQL,8,7,0,0,0,[],[],0,[],"[""Seq Scan""]",[],Aggregate,2,0.105,6.023,1872,0,0,0,1,PASS
+100000,Q3,PostgreSQL,1,0,0,0,0,[],[],0,[],"[""Seq Scan"", ""Seq Scan"", ""Seq Scan""]","[""Hash Join"", ""Hash Join""]",Limit,10,0.141,12.781,2688,0,0,0,10,PASS
+100000,Q3,PostgreSQL,2,1,0,0,0,[],[],0,[],"[""Seq Scan"", ""Seq Scan"", ""Seq Scan""]","[""Hash Join"", ""Hash Join""]",Limit,10,0.291,17.411,2688,0,0,0,10,PASS
+100000,Q3,PostgreSQL,4,3,0,0,0,[],[],0,[],"[""Seq Scan"", ""Seq Scan"", ""Seq Scan""]","[""Hash Join"", ""Hash Join""]",Limit,10,0.238,12.83,2688,0,0,0,10,PASS
+100000,Q3,PostgreSQL,8,7,0,0,0,[],[],0,[],"[""Seq Scan"", ""Seq Scan"", ""Seq Scan""]","[""Hash Join"", ""Hash Join""]",Limit,10,0.235,14.261,2688,0,0,0,10,PASS
+1000000,Q1,PostgreSQL,1,0,0,0,0,[],[],0,[],"[""Seq Scan""]",[],Sort,3,0.079,591.708,2400,16048,0,0,4,PASS
+1000000,Q1,PostgreSQL,2,1,1,1,1,[1],[1],1,"[""Seq Scan""]","[""Seq Scan""]",[],Aggregate,5,0.098,285.475,2504,15952,0,0,4,PASS
+1000000,Q1,PostgreSQL,4,3,1,3,3,[3],[3],1,"[""Seq Scan""]","[""Seq Scan""]",[],Aggregate,5,0.078,141.993,2977,15495,0,0,4,PASS
+1000000,Q1,PostgreSQL,8,7,1,3,3,[3],[3],1,"[""Seq Scan""]","[""Seq Scan""]",[],Aggregate,5,0.083,145.619,3216,15256,0,0,4,PASS
+1000000,Q6,PostgreSQL,1,0,0,0,0,[],[],0,[],"[""Seq Scan""]",[],Aggregate,2,0.048,66.305,3352,15096,0,0,1,PASS
+1000000,Q6,PostgreSQL,2,1,1,1,1,[1],[1],1,"[""Seq Scan""]","[""Seq Scan""]",[],Aggregate,4,0.089,47.906,3448,15000,0,0,1,PASS
+1000000,Q6,PostgreSQL,4,3,1,3,3,[3],[3],1,"[""Seq Scan""]","[""Seq Scan""]",[],Aggregate,4,0.043,21.409,3640,14808,0,0,1,PASS
+1000000,Q6,PostgreSQL,8,7,1,3,3,[3],[3],1,"[""Seq Scan""]","[""Seq Scan""]",[],Aggregate,4,0.077,24.909,3896,14552,0,0,1,PASS
+1000000,Q3,PostgreSQL,1,0,0,0,0,[],[],0,[],"[""Seq Scan"", ""Seq Scan"", ""Seq Scan""]","[""Hash Join"", ""Hash Join""]",Limit,11,0.124,131.236,6944,16496,0,0,10,PASS
+1000000,Q3,PostgreSQL,2,1,1,1,1,[1],[1],4,"[""Hash Join"", ""Seq Scan"", ""Hash"", ""Seq Scan""]","[""Seq Scan"", ""Seq Scan"", ""Seq Scan""]","[""Hash Join"", ""Hash Join""]",Limit,13,0.146,89.442,7708,16304,0,0,10,PASS
+1000000,Q3,PostgreSQL,4,3,1,3,3,[3],[3],4,"[""Hash Join"", ""Seq Scan"", ""Hash"", ""Seq Scan""]","[""Seq Scan"", ""Seq Scan"", ""Seq Scan""]","[""Hash Join"", ""Hash Join""]",Limit,12,0.196,57.411,9347,15920,0,0,10,PASS
+1000000,Q3,PostgreSQL,8,7,1,3,3,[3],[3],4,"[""Hash Join"", ""Seq Scan"", ""Hash"", ""Seq Scan""]","[""Seq Scan"", ""Seq Scan"", ""Seq Scan""]","[""Hash Join"", ""Hash Join""]",Limit,12,0.144,44.963,9859,15408,0,0,10,PASS
