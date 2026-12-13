@@ -1,0 +1,51 @@
+{
+  "status": "complete",
+  "timestamp_utc": "20261213T003245_337866Z",
+  "experiment": "multi_table_joins",
+  "query": "adapted TPC-H Q3",
+  "source_directory": "results/joins/20261213T000000_780600Z",
+  "source_sha256": {
+    "results/joins/20261213T000000_780600Z/raw.csv": "1a0447743eddee4d47155681e474218c51fc9f22d50b245eed997e5a71a6a581",
+    "results/joins/20261213T000000_780600Z/summary.csv": "62a017a0bbf2eef327bad145fa2b2c530c839232e347c909cd430e2e9edb155e",
+    "results/joins/20261213T000000_780600Z/metadata.json": "c9e188589500d5b7a0ec33afa638abf3b0cc6a5d25be9d4e46494fddb1ffe39e",
+    "results/joins/20261213T000000_780600Z/dataset_cardinalities.csv": "164d967e48faa51671ce710b8d3aa8fd32b67147057f930284e476961eb4aa07"
+  },
+  "statistics_implementation": "scripts/analyze_benchmark_statistics.py",
+  "statistics_implementation_sha256": "bd4b5567baf9437fa80994ddc544db403d629eb95a6e1718a9439d22134f519d",
+  "analysis_entrypoint": "scripts/analyze_join_statistics.py",
+  "analysis_entrypoint_sha256": "70fcd3634a0b732a87c132b4860b4f574e34b4d096bf965a9069ea479016c946",
+  "dataset_sizes": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "engines": [
+    "DuckDB",
+    "ClickHouse",
+    "PostgreSQL"
+  ],
+  "configurations": 12,
+  "raw_observations": 72,
+  "warmup_observations": 12,
+  "measured_observations": 60,
+  "measured_runs_per_configuration": 5,
+  "additional_exclusions": 0,
+  "standard_deviation": "sample",
+  "quartile_method": "inclusive linear interpolation",
+  "cv_flag_threshold_pct": 20,
+  "high_cv_configurations": 1,
+  "matching_rankings": 4,
+  "total_rankings": 4,
+  "speedup_definition": "baseline latency / evaluated engine latency",
+  "elapsed_time_reduction_definition": "100 * (1 - evaluated latency / baseline latency)",
+  "limitations": [
+    "Descriptive statistics only.",
+    "Five measured repetitions per configuration.",
+    "No additional outlier exclusions.",
+    "No statistical significance claims.",
+    "Diagnostic execution times are not pooled.",
+    "Scale refers to lineitems, not total relation rows.",
+    "Deployment and actual thread usage are not identical."
+  ]
+}

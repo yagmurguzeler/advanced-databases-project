@@ -1,0 +1,5 @@
+rows,filtered_customers,filtered_orders,filtered_lineitems,filtered_customer_orders_join,qualifying_lineitems,qualifying_order_groups,qualifying_lineitem_pct,validation
+1000,43,126,535,23,8,2,0.8,PASS
+10000,461,1206,5451,252,47,21,0.47,PASS
+100000,2748,12005,54037,2364,506,196,0.506,PASS
+1000000,4081,121234,539727,24771,5157,1925,0.5157,PASS

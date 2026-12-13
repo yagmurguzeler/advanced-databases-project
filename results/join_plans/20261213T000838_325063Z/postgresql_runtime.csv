@@ -1,0 +1,5 @@
+rows,query,root_operator,operator_count,join_count,join_operators,scan_count,scan_operators,shared_hit_blocks,shared_read_blocks,shared_total_blocks,temp_read_blocks,temp_written_blocks,planning_time_ms,execution_time_ms,result_rows
+1000,Q3,Limit,10,2,"[""Hash Join"", ""Hash Join""]",3,"[""Seq Scan"", ""Seq Scan"", ""Seq Scan""]",32,0,32,0,0,0.088,0.2,2
+10000,Q3,Limit,10,2,"[""Hash Join"", ""Hash Join""]",3,"[""Seq Scan"", ""Seq Scan"", ""Seq Scan""]",384,0,384,0,0,0.177,2.065,10
+100000,Q3,Limit,10,2,"[""Hash Join"", ""Hash Join""]",3,"[""Seq Scan"", ""Seq Scan"", ""Seq Scan""]",2688,0,2688,0,0,0.224,12.671,10
+1000000,Q3,Limit,11,2,"[""Hash Join"", ""Hash Join""]",3,"[""Seq Scan"", ""Seq Scan"", ""Seq Scan""]",5400,18088,23488,0,0,0.089,93.197,10

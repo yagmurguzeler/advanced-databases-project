@@ -1,0 +1,13 @@
+rows,relation,parts_before,parts_after,marks_before,marks_after,bytes_before,bytes_after,layout_stable
+1000,customer,1,1,2,2,24208,24208,True
+1000,orders,1,1,2,2,13149,13149,True
+1000,lineitem,1,1,2,2,52644,52644,True
+10000,customer,1,1,2,2,203882,203882,True
+10000,orders,1,1,2,2,107535,107535,True
+10000,lineitem,1,1,2,2,486701,486701,True
+100000,customer,2,2,4,4,1171855,1171855,True
+100000,orders,3,3,6,6,1051542,1051542,True
+100000,lineitem,5,5,15,15,4853770,4853770,True
+1000000,customer,2,2,4,4,1711029,1711029,True
+1000000,orders,4,4,33,33,10499842,10499842,True
+1000000,lineitem,8,8,108,108,47798986,47798986,True

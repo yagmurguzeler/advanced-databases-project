@@ -1,0 +1,49 @@
+Limit  (cost=636.27..636.29 rows=10 width=48) (actual time=2.677..2.684 rows=10 loops=1)
+  Output: l.l_orderkey, (sum((l.l_extendedprice * ('1'::numeric - l.l_discount)))), o.o_orderdate, o.o_shippriority
+  Buffers: shared hit=384
+  ->  Sort  (cost=636.27..637.54 rows=510 width=48) (actual time=2.675..2.680 rows=10 loops=1)
+        Output: l.l_orderkey, (sum((l.l_extendedprice * ('1'::numeric - l.l_discount)))), o.o_orderdate, o.o_shippriority
+        Sort Key: (sum((l.l_extendedprice * ('1'::numeric - l.l_discount)))) DESC, o.o_orderdate, l.l_orderkey
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=384
+        ->  HashAggregate  (cost=618.87..625.25 rows=510 width=48) (actual time=2.646..2.660 rows=21 loops=1)
+              Output: l.l_orderkey, sum((l.l_extendedprice * ('1'::numeric - l.l_discount))), o.o_orderdate, o.o_shippriority
+              Group Key: l.l_orderkey, o.o_orderdate, o.o_shippriority
+              Batches: 1  Memory Usage: 49kB
+              Buffers: shared hit=384
+              ->  Hash Join  (cost=252.66..611.22 rows=510 width=28) (actual time=0.929..2.594 rows=47 loops=1)
+                    Output: l.l_orderkey, o.o_orderdate, o.o_shippriority, l.l_extendedprice, l.l_discount
+                    Hash Cond: (l.l_orderkey = o.o_orderkey)
+                    Buffers: shared hit=384
+                    ->  Seq Scan on public.adb_join_44f42a0212ee4163_lineitem l  (cost=0.00..333.00 rows=5456 width=20) (actual time=0.017..1.284 rows=5451 loops=1)
+                          Output: l.l_orderkey, l.l_partkey, l.l_suppkey, l.l_linenumber, l.l_quantity, l.l_extendedprice, l.l_discount, l.l_tax, l.l_returnflag, l.l_linestatus, l.l_shipdate, l.l_commitdate, l.l_receiptdate, l.l_shipinstruct, l.l_shipmode, l.l_comment
+                          Filter: (l.l_shipdate > '1995-03-15'::date)
+                          Rows Removed by Filter: 4549
+                          Buffers: shared hit=208
+                    ->  Hash  (cost=249.73..249.73 rows=235 width=16) (actual time=0.858..0.861 rows=252 loops=1)
+                          Output: o.o_orderdate, o.o_shippriority, o.o_orderkey
+                          Buckets: 1024  Batches: 1  Memory Usage: 20kB
+                          Buffers: shared hit=176
+                          ->  Hash Join  (cost=123.40..249.73 rows=235 width=16) (actual time=0.423..0.832 rows=252 loops=1)
+                                Output: o.o_orderdate, o.o_shippriority, o.o_orderkey
+                                Hash Cond: (o.o_custkey = c.c_custkey)
+                                Buffers: shared hit=176
+                                ->  Seq Scan on public.adb_join_44f42a0212ee4163_orders o  (cost=0.00..119.45 rows=1207 width=24) (actual time=0.008..0.300 rows=1206 loops=1)
+                                      Output: o.o_orderkey, o.o_custkey, o.o_orderstatus, o.o_totalprice, o.o_orderdate, o.o_orderpriority, o.o_clerk, o.o_shippriority, o.o_comment
+                                      Filter: (o.o_orderdate < '1995-03-15'::date)
+                                      Rows Removed by Filter: 1310
+                                      Buffers: shared hit=88
+                                ->  Hash  (cost=117.64..117.64 rows=461 width=8) (actual time=0.410..0.411 rows=461 loops=1)
+                                      Output: c.c_custkey
+                                      Buckets: 1024  Batches: 1  Memory Usage: 27kB
+                                      Buffers: shared hit=88
+                                      ->  Seq Scan on public.adb_join_44f42a0212ee4163_customer c  (cost=0.00..117.64 rows=461 width=8) (actual time=0.009..0.367 rows=461 loops=1)
+                                            Output: c.c_custkey
+                                            Filter: ((c.c_mktsegment)::text = 'BUILDING'::text)
+                                            Rows Removed by Filter: 1910
+                                            Buffers: shared hit=88
+Settings: max_parallel_workers_per_gather = '0', jit = 'off'
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.253 ms
+Execution Time: 2.739 ms

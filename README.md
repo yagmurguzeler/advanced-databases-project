@@ -2,7 +2,7 @@
 
 **INFO-H415 — Advanced Databases**
 
-A comparative study of DuckDB and ClickHouse for analytical workloads, with PostgreSQL as a row-oriented baseline. The project examines query performance, small batch inserts, targeted updates, physical storage efficiency, column projection, and query execution mechanisms as data volume increases. Dataset integrity, experimental configuration, and statistical robustness are examined through reproducible methodology audits. Additional controlled experiments examine PostgreSQL index trade-offs and ClickHouse sorting-key selection.
+A comparative study of DuckDB and ClickHouse for analytical workloads, with PostgreSQL as a row-oriented baseline. The project examines query performance, small batch inserts, targeted updates, physical storage efficiency, column projection, and query execution mechanisms as data volume increases. Dataset integrity, experimental configuration, and statistical robustness are examined through reproducible methodology audits. Additional controlled experiments examine PostgreSQL index trade-offs and ClickHouse sorting-key selection. A supplementary multi-table analytical experiment investigates join performance, physical join orientation, and cardinality estimation.
 
 ## Team
 
@@ -23,7 +23,8 @@ A comparative study of DuckDB and ClickHouse for analytical workloads, with Post
 
 The workload uses data from the TPC-H generator provided by DuckDB. Four nested subsets of the `lineitem` table contain **1,000, 10,000, 100,000, and 1,000,000 rows**.
 
-- **Analytical queries:** TPC-H Q1 and Q6.
+- **Original analytical queries:** TPC-H Q1 and Q6.
+- **Supplementary analytical query:** adapted TPC-H Q3, joining customers, orders, and lineitems.
 - **Inserts:** a batch of 100 held-out records.
 - **Updates:** changes to the comments of 100 records selected by key.
 - **Index comparison:** PostgreSQL writes are measured with and without a B-tree index on `(l_orderkey, l_linenumber)`.
@@ -179,6 +180,58 @@ sorting key.
 See the [ClickHouse sorting-key analysis](docs/clickhouse_sorting_keys.md)
 for execution evidence, granularity controls, figures, and limitations.
 
+## Multi-Table Analytical Joins
+
+A supplementary experiment extends the original single-table
+analytical workloads with an adapted TPC-H Q3 query joining
+customers, orders, and lineitems.
+
+The four dataset sizes retain the original lineitem prefixes
+and include their associated orders and customers.
+All relation contents and query outputs are validated across
+the three database systems.
+
+Mean client wall time in milliseconds:
+
+| Lineitems | DuckDB | ClickHouse | PostgreSQL |
+| ---: | ---: | ---: | ---: |
+| 1,000 | 0.802 | 3.465 | 0.698 |
+| 10,000 | 0.841 | 3.226 | 1.336 |
+| 100,000 | 1.291 | 6.655 | 6.871 |
+| 1,000,000 | 5.325 | 38.185 | 72.379 |
+
+At one million lineitems, the three relations contain
+1,269,983 records in total.
+
+DuckDB and ClickHouse achieve mean speedups of approximately
+13.59x and 1.90x relative to the unindexed PostgreSQL baseline.
+
+The experiment retains 60 measured observations across
+12 configurations. Mean and median rankings agree at all
+four dataset sizes.
+
+Separate execution diagnostics reveal differences in physical
+join orientation:
+
+- DuckDB and PostgreSQL build their hash tables from filtered
+  customers and the customer-orders intermediate result.
+- ClickHouse builds its hash tables from filtered orders and
+  filtered lineitems in the observed million-lineitem plan.
+- PostgreSQL overestimates the second join and aggregation
+  cardinalities by approximately 10.32x and 27.65x,
+  respectively, at the largest scale.
+
+These findings illustrate the importance of physical join
+strategies and optimizer decisions alongside columnar storage.
+
+The experiment does not isolate the causal contribution of
+individual execution mechanisms. The results are specific
+to the tested query, physical designs, and deployment settings.
+
+See the [multi-table analytical join investigation](docs/multi_table_joins.md)
+for methodology, execution plans, statistical analysis,
+figures, and limitations.
+
 ## Setup
 
 Requires Python 3.9 or later and Docker Desktop. Python 3.11 or later is recommended for a new environment.
@@ -321,6 +374,40 @@ The original benchmark tables are not modified.
 For new experiments, substitute the corresponding completed
 result directories in the plotting command.
 
+### Multi-table analytical join experiments
+
+With the canonical TPC-H dataset and both database
+services available:
+
+```bash
+python scripts/benchmark_joins.py --rows 1000 10000 100000 1000000
+
+python scripts/capture_join_plans.py --rows 1000 10000 100000 1000000
+
+python scripts/analyze_join_statistics.py
+```
+
+To regenerate the figures associated with the retained evidence:
+
+```bash
+python scripts/plot_joins.py \
+  --source results/joins/20261213T000000_780600Z \
+  --statistics results/join_statistics/20261213T003245_337866Z \
+  --plans results/join_plans/20261213T000838_325063Z
+```
+
+The benchmark constructs referentially consistent relations
+from the original lineitem prefixes and verifies their
+contents across all three systems.
+
+The diagnostic and statistical scripts use explicit retained
+primary benchmark references. To analyze a newly generated
+benchmark, update the corresponding reference constants
+consistently before collecting and plotting new evidence.
+
+The diagnostic executions are separate from the repeated
+latency measurements. Original benchmark tables are preserved.
+
 ### Repository organization
 
 | Location | Contents |
@@ -337,7 +424,10 @@ result directories in the plotting command.
 | `results/postgresql_update_plans/` | Indexed and unindexed update execution diagnostics |
 | `results/clickhouse_sorting/` | Sorting-key experiments across four dataset sizes |
 | `results/clickhouse_sorting_fixed/` | Million-row fixed-granularity control |
-| `figures/` | Write, storage, projection, execution, statistical, update, and sorting-key figures |
+| `results/joins/` | Multi-table join benchmark measurements and validation evidence |
+| `results/join_plans/` | Join execution plans, runtime counters, and logical cardinalities |
+| `results/join_statistics/` | Descriptive statistics and join ranking robustness |
+| `figures/` | Write, storage, projection, execution, statistical, update, sorting-key, and join figures |
 | `data/` | Local generated datasets and preliminary smoke tests; ignored by Git |
 
 The original analytical and write benchmark results are retained
@@ -352,6 +442,7 @@ experiments.
 - [Methodology audit and statistical robustness](docs/benchmark_methodology_audit.md)
 - [PostgreSQL update execution and index trade-offs](docs/postgresql_update_execution.md)
 - [ClickHouse sorting keys, sparse indexes and granularity](docs/clickhouse_sorting_keys.md)
+- [Multi-table analytical joins and optimizer behavior](docs/multi_table_joins.md)
 - [Independent scaling reproduction](results/reproduction/20261212T104700_697597Z/)
 
 ## References

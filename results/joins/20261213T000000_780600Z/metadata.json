@@ -1,0 +1,83 @@
+{
+  "status": "complete",
+  "timestamp_utc": "20261213T000000_780600Z",
+  "sizes": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "completed_sizes": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "query": "Adapted TPC-H Q3",
+  "official_tpch_benchmark": false,
+  "source": "data/tpch_scaling.duckdb",
+  "reference_metadata": "results/scaling_20261211T130700_729251Z_metadata.json",
+  "python": "3.12.14",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "sampling": "Original deterministic lineitem prefixes; orders and customers restricted to referenced keys.",
+  "layouts": {
+    "DuckDB": "Disk-backed sorted CTAS tables",
+    "ClickHouse": {
+      "engine": "MergeTree",
+      "sorting_keys": {
+        "customer": "c_custkey",
+        "orders": "o_orderkey",
+        "lineitem": "l_orderkey, l_linenumber"
+      },
+      "index_granularity": 8192
+    },
+    "PostgreSQL": "Heap without indexes"
+  },
+  "settings": {
+    "duckdb_threads": 1,
+    "duckdb_memory_limit": "1GB",
+    "clickhouse": {
+      "max_threads": 1,
+      "use_query_cache": 0,
+      "use_uncompressed_cache": 0
+    },
+    "postgresql_parallel_workers": 0,
+    "postgresql_jit": "off",
+    "postgresql_prepare_threshold": null
+  },
+  "measurement": {
+    "repetitions": 6,
+    "warmup_runs": 1,
+    "measured_runs": 5,
+    "timer": "perf_counter",
+    "engine_order": "Rotated each repetition",
+    "includes": "Query execution and result retrieval",
+    "excludes": "Loading, validation, cleanup and execution-plan instrumentation"
+  },
+  "validation": "Full ordered SHA-256 digests, row counts and exact decimal Q3 result equality.",
+  "limitations": [
+    "Not an official TPC-H benchmark.",
+    "Lineitem prefixes are not random samples.",
+    "Boundary orders may be partially represented.",
+    "Warm data caches are permitted.",
+    "Different client transports and deployments.",
+    "Memory budgets are not equivalent.",
+    "ClickHouse background merges may occur.",
+    "Five measured repetitions are descriptive.",
+    "PostgreSQL analytical baseline is unindexed."
+  ],
+  "original_lineitem_sha256": {
+    "1000": "40331f3f9cace9badd3757593a3d2aee3f33af6b879e142ff6fa84e5a6d3c0dd",
+    "10000": "ab6c4f2a783d8f4d9f276a599fa1c1142294ef380c8ca611443628dd8223e8f4",
+    "100000": "b7cd1db2c2720fe6a6beaeda0fa81fe9b8ca48c278f5729592307ac7508dd314",
+    "1000000": "0acc8c76623d5cd7bafc476eee979f8d839f31379bff549c05a98589ee2bebd0"
+  },
+  "versions": {
+    "DuckDB": "1.4.4",
+    "ClickHouse": "25.8.33.6",
+    "PostgreSQL": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+  },
+  "total_executions": 72,
+  "warmup_executions": 12,
+  "measured_executions": 60
+}

@@ -4,7 +4,7 @@
 
 This project compares analytical queries and small write batches in DuckDB and ClickHouse, using PostgreSQL as a row-oriented baseline. Its application scenario is sales reporting: summarising order lines, calculating revenue, adding new records, and correcting existing comments.
 
-The implementation uses adapted TPC-H data and two analytical queries. It evaluates a single local deployment of each system; it does not test distributed operation, concurrent users, or the complete TPC-H workload.
+The original implementation uses adapted TPC-H data and two single-table analytical queries. A supplementary experiment evaluates an adapted TPC-H Q3 query joining customers, orders, and lineitems. The project evaluates a single local deployment of each system; it does not test distributed operation, concurrent users, or the complete TPC-H workload.
 
 ## 2. Foundations of Columnar Storage
 
@@ -144,6 +144,22 @@ The measurements support a workload-specific assessment: DuckDB performed well f
 
 They do not isolate columnar layout as the sole cause. Embedded versus client/server execution, HTTP versus TCP transport, Docker, data types, statement processing, physical ordering, and durability defaults differ. A PostgreSQL index is a separate configuration, not an additional database engine. A fixed batch of 100 writes also becomes a smaller fraction of the table as table size increases.
 
-The original analytical workload has two single-table queries. The additional experiments extend the investigation with storage measurements, five projection workloads, and two selective-filter workloads. The project still does not evaluate joins, concurrent clients, sustained ingestion, distributed scaling, or performance beyond one million tested records. Compression and vectorization explain relevant architectural choices, but their individual contributions cannot be fully isolated by the current experimental design.
+The original analytical workload has two single-table queries. The additional experiments extend the investigation with storage measurements, five projection workloads, two selective-filter workloads, and a three-relation analytical join workload. The largest join dataset contains one million lineitems and their associated orders and customers. The project does not evaluate concurrent clients, sustained ingestion, distributed scaling, broader join workloads, or larger lineitem scales. Compression and vectorization explain relevant architectural choices, but their individual contributions cannot be fully isolated by the current experimental design.
 
 The additional [physical storage and query execution study](storage_and_execution.md) provides analytical execution plans, additional query workloads, and the hardware and Docker resource configuration for the independent reproduction and extension experiments. The indexed PostgreSQL update access path is investigated separately in the supplementary update execution study, which also examines buffer activity, WAL generation, and index storage overhead. All results should be presented with their recorded settings, measurement boundaries, and variability rather than as a universal ranking.
+
+The supplementary [multi-table analytical join investigation](multi_table_joins.md)
+evaluates an adapted TPC-H Q3 query at all four lineitem scales.
+
+At one million lineitems, the observed mean client wall times
+are 5.325 ms for DuckDB, 38.185 ms for ClickHouse, and
+72.379 ms for unindexed PostgreSQL.
+
+Separate execution diagnostics examine hash-table build
+orientation, intermediate cardinalities, predicate evaluation,
+and PostgreSQL cardinality estimation.
+
+The findings demonstrate that analytical performance depends
+on physical execution strategies as well as storage layout.
+They do not isolate the causal contribution of individual
+execution mechanisms.

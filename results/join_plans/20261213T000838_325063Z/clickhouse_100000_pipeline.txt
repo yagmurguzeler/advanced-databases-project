@@ -1,0 +1,42 @@
+(Expression)
+ExpressionTransform
+  (Limit)
+  Limit
+    (Sorting)
+    MergeSortingTransform
+      LimitsCheckingTransform
+        PartialSortingTransform
+          (Expression)
+          ExpressionTransform
+            (Aggregating)
+            AggregatingTransform
+              (Expression)
+              ExpressionTransform
+                (Expression)
+                ExpressionTransform
+                  (Join)
+                  ColumnPermuteTransform
+                    JoiningTransform 2 → 1
+                      (Expression)
+                      ExpressionTransform
+                        (Expression)
+                        ExpressionTransform
+                          (Join)
+                          JoiningTransform 2 → 1
+                            (Expression)
+                            ExpressionTransform
+                              (ReadFromMergeTree)
+                              Concat 2 → 1
+                                MergeTreeSelect(pool: ReadPoolInOrder, algorithm: InOrder) × 2 0 → 1
+                            (Expression)
+                            FillingRightJoinSide
+                              ExpressionTransform
+                                (ReadFromMergeTree)
+                                Concat 3 → 1
+                                  MergeTreeSelect(pool: ReadPoolInOrder, algorithm: InOrder) × 3 0 → 1
+                      (Expression)
+                      FillingRightJoinSide
+                        ExpressionTransform
+                          (ReadFromMergeTree)
+                          Concat 5 → 1
+                            MergeTreeSelect(pool: ReadPoolInOrder, algorithm: InOrder) × 5 0 → 1

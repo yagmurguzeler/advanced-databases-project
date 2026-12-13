@@ -1,0 +1,5 @@
+rows,configurations,measured_observations,mean_ranking,median_ranking,rankings_match,mean_winner,median_winner,high_cv_configurations,high_cv_engines,maximum_cv_pct
+1000,3,15,PostgreSQL > DuckDB > ClickHouse,PostgreSQL > DuckDB > ClickHouse,True,PostgreSQL,PostgreSQL,1,PostgreSQL,25.696313128271903
+10000,3,15,DuckDB > PostgreSQL > ClickHouse,DuckDB > PostgreSQL > ClickHouse,True,DuckDB,DuckDB,0,,17.310993236002716
+100000,3,15,DuckDB > ClickHouse > PostgreSQL,DuckDB > ClickHouse > PostgreSQL,True,DuckDB,DuckDB,0,,7.445953000164447
+1000000,3,15,DuckDB > ClickHouse > PostgreSQL,DuckDB > ClickHouse > PostgreSQL,True,DuckDB,DuckDB,0,,4.91071196280209

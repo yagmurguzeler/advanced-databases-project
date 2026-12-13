@@ -1,0 +1,878 @@
+[
+  {
+    "rows": 1000,
+    "relation": "customer",
+    "physical_table": "adb_join_fbc4d72182724b3c_customer",
+    "stage": "before",
+    "active_parts": 1,
+    "total_part_rows": 252,
+    "total_marks": 2,
+    "bytes_on_disk": 24208,
+    "data_compressed_bytes": 23477,
+    "data_uncompressed_bytes": 41471,
+    "parts": [
+      {
+        "name": "all_1_1_0",
+        "part_type": "Compact",
+        "rows": 252,
+        "marks": 2,
+        "bytes_on_disk": 24208,
+        "data_compressed_bytes": 23477,
+        "data_uncompressed_bytes": 41471
+      }
+    ]
+  },
+  {
+    "rows": 1000,
+    "relation": "orders",
+    "physical_table": "adb_join_fbc4d72182724b3c_orders",
+    "stage": "before",
+    "active_parts": 1,
+    "total_part_rows": 255,
+    "total_marks": 2,
+    "bytes_on_disk": 13149,
+    "data_compressed_bytes": 12320,
+    "data_uncompressed_bytes": 26485,
+    "parts": [
+      {
+        "name": "all_1_1_0",
+        "part_type": "Compact",
+        "rows": 255,
+        "marks": 2,
+        "bytes_on_disk": 13149,
+        "data_compressed_bytes": 12320,
+        "data_uncompressed_bytes": 26485
+      }
+    ]
+  },
+  {
+    "rows": 1000,
+    "relation": "lineitem",
+    "physical_table": "adb_join_fbc4d72182724b3c_lineitem",
+    "stage": "before",
+    "active_parts": 1,
+    "total_part_rows": 1000,
+    "total_marks": 2,
+    "bytes_on_disk": 52644,
+    "data_compressed_bytes": 51256,
+    "data_uncompressed_bytes": 120943,
+    "parts": [
+      {
+        "name": "all_1_1_0",
+        "part_type": "Compact",
+        "rows": 1000,
+        "marks": 2,
+        "bytes_on_disk": 52644,
+        "data_compressed_bytes": 51256,
+        "data_uncompressed_bytes": 120943
+      }
+    ]
+  },
+  {
+    "rows": 1000,
+    "relation": "customer",
+    "physical_table": "adb_join_fbc4d72182724b3c_customer",
+    "stage": "after",
+    "active_parts": 1,
+    "total_part_rows": 252,
+    "total_marks": 2,
+    "bytes_on_disk": 24208,
+    "data_compressed_bytes": 23477,
+    "data_uncompressed_bytes": 41471,
+    "parts": [
+      {
+        "name": "all_1_1_0",
+        "part_type": "Compact",
+        "rows": 252,
+        "marks": 2,
+        "bytes_on_disk": 24208,
+        "data_compressed_bytes": 23477,
+        "data_uncompressed_bytes": 41471
+      }
+    ]
+  },
+  {
+    "rows": 1000,
+    "relation": "orders",
+    "physical_table": "adb_join_fbc4d72182724b3c_orders",
+    "stage": "after",
+    "active_parts": 1,
+    "total_part_rows": 255,
+    "total_marks": 2,
+    "bytes_on_disk": 13149,
+    "data_compressed_bytes": 12320,
+    "data_uncompressed_bytes": 26485,
+    "parts": [
+      {
+        "name": "all_1_1_0",
+        "part_type": "Compact",
+        "rows": 255,
+        "marks": 2,
+        "bytes_on_disk": 13149,
+        "data_compressed_bytes": 12320,
+        "data_uncompressed_bytes": 26485
+      }
+    ]
+  },
+  {
+    "rows": 1000,
+    "relation": "lineitem",
+    "physical_table": "adb_join_fbc4d72182724b3c_lineitem",
+    "stage": "after",
+    "active_parts": 1,
+    "total_part_rows": 1000,
+    "total_marks": 2,
+    "bytes_on_disk": 52644,
+    "data_compressed_bytes": 51256,
+    "data_uncompressed_bytes": 120943,
+    "parts": [
+      {
+        "name": "all_1_1_0",
+        "part_type": "Compact",
+        "rows": 1000,
+        "marks": 2,
+        "bytes_on_disk": 52644,
+        "data_compressed_bytes": 51256,
+        "data_uncompressed_bytes": 120943
+      }
+    ]
+  },
+  {
+    "rows": 10000,
+    "relation": "customer",
+    "physical_table": "adb_join_44f42a0212ee4163_customer",
+    "stage": "before",
+    "active_parts": 1,
+    "total_part_rows": 2371,
+    "total_marks": 2,
+    "bytes_on_disk": 203882,
+    "data_compressed_bytes": 203141,
+    "data_uncompressed_bytes": 390795,
+    "parts": [
+      {
+        "name": "all_1_1_0",
+        "part_type": "Compact",
+        "rows": 2371,
+        "marks": 2,
+        "bytes_on_disk": 203882,
+        "data_compressed_bytes": 203141,
+        "data_uncompressed_bytes": 390795
+      }
+    ]
+  },
+  {
+    "rows": 10000,
+    "relation": "orders",
+    "physical_table": "adb_join_44f42a0212ee4163_orders",
+    "stage": "before",
+    "active_parts": 1,
+    "total_part_rows": 2516,
+    "total_marks": 2,
+    "bytes_on_disk": 107535,
+    "data_compressed_bytes": 106695,
+    "data_uncompressed_bytes": 257803,
+    "parts": [
+      {
+        "name": "all_1_1_0",
+        "part_type": "Compact",
+        "rows": 2516,
+        "marks": 2,
+        "bytes_on_disk": 107535,
+        "data_compressed_bytes": 106695,
+        "data_uncompressed_bytes": 257803
+      }
+    ]
+  },
+  {
+    "rows": 10000,
+    "relation": "lineitem",
+    "physical_table": "adb_join_44f42a0212ee4163_lineitem",
+    "stage": "before",
+    "active_parts": 1,
+    "total_part_rows": 10000,
+    "total_marks": 2,
+    "bytes_on_disk": 486701,
+    "data_compressed_bytes": 485300,
+    "data_uncompressed_bytes": 1198059,
+    "parts": [
+      {
+        "name": "all_1_1_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 486701,
+        "data_compressed_bytes": 485300,
+        "data_uncompressed_bytes": 1198059
+      }
+    ]
+  },
+  {
+    "rows": 10000,
+    "relation": "customer",
+    "physical_table": "adb_join_44f42a0212ee4163_customer",
+    "stage": "after",
+    "active_parts": 1,
+    "total_part_rows": 2371,
+    "total_marks": 2,
+    "bytes_on_disk": 203882,
+    "data_compressed_bytes": 203141,
+    "data_uncompressed_bytes": 390795,
+    "parts": [
+      {
+        "name": "all_1_1_0",
+        "part_type": "Compact",
+        "rows": 2371,
+        "marks": 2,
+        "bytes_on_disk": 203882,
+        "data_compressed_bytes": 203141,
+        "data_uncompressed_bytes": 390795
+      }
+    ]
+  },
+  {
+    "rows": 10000,
+    "relation": "orders",
+    "physical_table": "adb_join_44f42a0212ee4163_orders",
+    "stage": "after",
+    "active_parts": 1,
+    "total_part_rows": 2516,
+    "total_marks": 2,
+    "bytes_on_disk": 107535,
+    "data_compressed_bytes": 106695,
+    "data_uncompressed_bytes": 257803,
+    "parts": [
+      {
+        "name": "all_1_1_0",
+        "part_type": "Compact",
+        "rows": 2516,
+        "marks": 2,
+        "bytes_on_disk": 107535,
+        "data_compressed_bytes": 106695,
+        "data_uncompressed_bytes": 257803
+      }
+    ]
+  },
+  {
+    "rows": 10000,
+    "relation": "lineitem",
+    "physical_table": "adb_join_44f42a0212ee4163_lineitem",
+    "stage": "after",
+    "active_parts": 1,
+    "total_part_rows": 10000,
+    "total_marks": 2,
+    "bytes_on_disk": 486701,
+    "data_compressed_bytes": 485300,
+    "data_uncompressed_bytes": 1198059,
+    "parts": [
+      {
+        "name": "all_1_1_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 486701,
+        "data_compressed_bytes": 485300,
+        "data_uncompressed_bytes": 1198059
+      }
+    ]
+  },
+  {
+    "rows": 100000,
+    "relation": "customer",
+    "physical_table": "adb_join_c983327e1f5f4727_customer",
+    "stage": "before",
+    "active_parts": 2,
+    "total_part_rows": 13705,
+    "total_marks": 4,
+    "bytes_on_disk": 1171855,
+    "data_compressed_bytes": 1170360,
+    "data_uncompressed_bytes": 2262057,
+    "parts": [
+      {
+        "name": "all_1_1_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 857653,
+        "data_compressed_bytes": 856901,
+        "data_uncompressed_bytes": 1652150
+      },
+      {
+        "name": "all_2_2_0",
+        "part_type": "Compact",
+        "rows": 3705,
+        "marks": 2,
+        "bytes_on_disk": 314202,
+        "data_compressed_bytes": 313459,
+        "data_uncompressed_bytes": 609907
+      }
+    ]
+  },
+  {
+    "rows": 100000,
+    "relation": "orders",
+    "physical_table": "adb_join_c983327e1f5f4727_orders",
+    "stage": "before",
+    "active_parts": 3,
+    "total_part_rows": 24896,
+    "total_marks": 6,
+    "bytes_on_disk": 1051542,
+    "data_compressed_bytes": 1049005,
+    "data_uncompressed_bytes": 2562534,
+    "parts": [
+      {
+        "name": "all_1_1_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 422398,
+        "data_compressed_bytes": 421549,
+        "data_uncompressed_bytes": 1030298
+      },
+      {
+        "name": "all_2_2_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 421979,
+        "data_compressed_bytes": 421130,
+        "data_uncompressed_bytes": 1028702
+      },
+      {
+        "name": "all_3_3_0",
+        "part_type": "Compact",
+        "rows": 4896,
+        "marks": 2,
+        "bytes_on_disk": 207165,
+        "data_compressed_bytes": 206326,
+        "data_uncompressed_bytes": 503534
+      }
+    ]
+  },
+  {
+    "rows": 100000,
+    "relation": "lineitem",
+    "physical_table": "adb_join_c983327e1f5f4727_lineitem",
+    "stage": "before",
+    "active_parts": 5,
+    "total_part_rows": 100000,
+    "total_marks": 15,
+    "bytes_on_disk": 4853770,
+    "data_compressed_bytes": 4846473,
+    "data_uncompressed_bytes": 11986738,
+    "parts": [
+      {
+        "name": "all_10_10_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 485743,
+        "data_compressed_bytes": 484341,
+        "data_uncompressed_bytes": 1199979
+      },
+      {
+        "name": "all_1_6_1",
+        "part_type": "Compact",
+        "rows": 60000,
+        "marks": 7,
+        "bytes_on_disk": 2910834,
+        "data_compressed_bytes": 2909147,
+        "data_uncompressed_bytes": 7191268
+      },
+      {
+        "name": "all_7_7_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 486430,
+        "data_compressed_bytes": 485028,
+        "data_uncompressed_bytes": 1198808
+      },
+      {
+        "name": "all_8_8_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 484844,
+        "data_compressed_bytes": 483441,
+        "data_uncompressed_bytes": 1198252
+      },
+      {
+        "name": "all_9_9_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 485919,
+        "data_compressed_bytes": 484516,
+        "data_uncompressed_bytes": 1198431
+      }
+    ]
+  },
+  {
+    "rows": 100000,
+    "relation": "customer",
+    "physical_table": "adb_join_c983327e1f5f4727_customer",
+    "stage": "after",
+    "active_parts": 2,
+    "total_part_rows": 13705,
+    "total_marks": 4,
+    "bytes_on_disk": 1171855,
+    "data_compressed_bytes": 1170360,
+    "data_uncompressed_bytes": 2262057,
+    "parts": [
+      {
+        "name": "all_1_1_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 857653,
+        "data_compressed_bytes": 856901,
+        "data_uncompressed_bytes": 1652150
+      },
+      {
+        "name": "all_2_2_0",
+        "part_type": "Compact",
+        "rows": 3705,
+        "marks": 2,
+        "bytes_on_disk": 314202,
+        "data_compressed_bytes": 313459,
+        "data_uncompressed_bytes": 609907
+      }
+    ]
+  },
+  {
+    "rows": 100000,
+    "relation": "orders",
+    "physical_table": "adb_join_c983327e1f5f4727_orders",
+    "stage": "after",
+    "active_parts": 3,
+    "total_part_rows": 24896,
+    "total_marks": 6,
+    "bytes_on_disk": 1051542,
+    "data_compressed_bytes": 1049005,
+    "data_uncompressed_bytes": 2562534,
+    "parts": [
+      {
+        "name": "all_1_1_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 422398,
+        "data_compressed_bytes": 421549,
+        "data_uncompressed_bytes": 1030298
+      },
+      {
+        "name": "all_2_2_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 421979,
+        "data_compressed_bytes": 421130,
+        "data_uncompressed_bytes": 1028702
+      },
+      {
+        "name": "all_3_3_0",
+        "part_type": "Compact",
+        "rows": 4896,
+        "marks": 2,
+        "bytes_on_disk": 207165,
+        "data_compressed_bytes": 206326,
+        "data_uncompressed_bytes": 503534
+      }
+    ]
+  },
+  {
+    "rows": 100000,
+    "relation": "lineitem",
+    "physical_table": "adb_join_c983327e1f5f4727_lineitem",
+    "stage": "after",
+    "active_parts": 5,
+    "total_part_rows": 100000,
+    "total_marks": 15,
+    "bytes_on_disk": 4853770,
+    "data_compressed_bytes": 4846473,
+    "data_uncompressed_bytes": 11986738,
+    "parts": [
+      {
+        "name": "all_10_10_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 485743,
+        "data_compressed_bytes": 484341,
+        "data_uncompressed_bytes": 1199979
+      },
+      {
+        "name": "all_1_6_1",
+        "part_type": "Compact",
+        "rows": 60000,
+        "marks": 7,
+        "bytes_on_disk": 2910834,
+        "data_compressed_bytes": 2909147,
+        "data_uncompressed_bytes": 7191268
+      },
+      {
+        "name": "all_7_7_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 486430,
+        "data_compressed_bytes": 485028,
+        "data_uncompressed_bytes": 1198808
+      },
+      {
+        "name": "all_8_8_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 484844,
+        "data_compressed_bytes": 483441,
+        "data_uncompressed_bytes": 1198252
+      },
+      {
+        "name": "all_9_9_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 485919,
+        "data_compressed_bytes": 484516,
+        "data_uncompressed_bytes": 1198431
+      }
+    ]
+  },
+  {
+    "rows": 1000000,
+    "relation": "customer",
+    "physical_table": "adb_join_28be0c24155e4db0_customer",
+    "stage": "before",
+    "active_parts": 2,
+    "total_part_rows": 19996,
+    "total_marks": 4,
+    "bytes_on_disk": 1711029,
+    "data_compressed_bytes": 1709534,
+    "data_uncompressed_bytes": 3296212,
+    "parts": [
+      {
+        "name": "all_1_1_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 857016,
+        "data_compressed_bytes": 856264,
+        "data_uncompressed_bytes": 1650359
+      },
+      {
+        "name": "all_2_2_0",
+        "part_type": "Compact",
+        "rows": 9996,
+        "marks": 2,
+        "bytes_on_disk": 854013,
+        "data_compressed_bytes": 853270,
+        "data_uncompressed_bytes": 1645853
+      }
+    ]
+  },
+  {
+    "rows": 1000000,
+    "relation": "orders",
+    "physical_table": "adb_join_28be0c24155e4db0_orders",
+    "stage": "before",
+    "active_parts": 4,
+    "total_part_rows": 249987,
+    "total_marks": 33,
+    "bytes_on_disk": 10499842,
+    "data_compressed_bytes": 10494929,
+    "data_uncompressed_bytes": 25734298,
+    "parts": [
+      {
+        "name": "all_18_23_1",
+        "part_type": "Compact",
+        "rows": 60000,
+        "marks": 7,
+        "bytes_on_disk": 2525040,
+        "data_compressed_bytes": 2523989,
+        "data_uncompressed_bytes": 6178372
+      },
+      {
+        "name": "all_1_17_2",
+        "part_type": "Wide",
+        "rows": 170000,
+        "marks": 22,
+        "bytes_on_disk": 7132321,
+        "data_compressed_bytes": 7130146,
+        "data_uncompressed_bytes": 17498218
+      },
+      {
+        "name": "all_24_24_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 422013,
+        "data_compressed_bytes": 421164,
+        "data_uncompressed_bytes": 1029715
+      },
+      {
+        "name": "all_25_25_0",
+        "part_type": "Compact",
+        "rows": 9987,
+        "marks": 2,
+        "bytes_on_disk": 420468,
+        "data_compressed_bytes": 419630,
+        "data_uncompressed_bytes": 1027993
+      }
+    ]
+  },
+  {
+    "rows": 1000000,
+    "relation": "lineitem",
+    "physical_table": "adb_join_28be0c24155e4db0_lineitem",
+    "stage": "before",
+    "active_parts": 8,
+    "total_part_rows": 1000000,
+    "total_marks": 108,
+    "bytes_on_disk": 47798986,
+    "data_compressed_bytes": 47779544,
+    "data_uncompressed_bytes": 119788948,
+    "parts": [
+      {
+        "name": "all_100_100_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 486552,
+        "data_compressed_bytes": 485157,
+        "data_uncompressed_bytes": 1198931
+      },
+      {
+        "name": "all_1_56_3",
+        "part_type": "Wide",
+        "rows": 560000,
+        "marks": 57,
+        "bytes_on_disk": 26711550,
+        "data_compressed_bytes": 26706325,
+        "data_uncompressed_bytes": 67082744
+      },
+      {
+        "name": "all_57_73_2",
+        "part_type": "Wide",
+        "rows": 170000,
+        "marks": 18,
+        "bytes_on_disk": 8118969,
+        "data_compressed_bytes": 8115502,
+        "data_uncompressed_bytes": 20368759
+      },
+      {
+        "name": "all_74_90_2",
+        "part_type": "Wide",
+        "rows": 170000,
+        "marks": 18,
+        "bytes_on_disk": 8114929,
+        "data_compressed_bytes": 8111471,
+        "data_uncompressed_bytes": 20357705
+      },
+      {
+        "name": "all_91_96_1",
+        "part_type": "Compact",
+        "rows": 60000,
+        "marks": 7,
+        "bytes_on_disk": 2909413,
+        "data_compressed_bytes": 2907724,
+        "data_uncompressed_bytes": 7187918
+      },
+      {
+        "name": "all_97_97_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 486115,
+        "data_compressed_bytes": 484712,
+        "data_uncompressed_bytes": 1198402
+      },
+      {
+        "name": "all_98_98_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 485717,
+        "data_compressed_bytes": 484314,
+        "data_uncompressed_bytes": 1196366
+      },
+      {
+        "name": "all_99_99_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 485741,
+        "data_compressed_bytes": 484339,
+        "data_uncompressed_bytes": 1198123
+      }
+    ]
+  },
+  {
+    "rows": 1000000,
+    "relation": "customer",
+    "physical_table": "adb_join_28be0c24155e4db0_customer",
+    "stage": "after",
+    "active_parts": 2,
+    "total_part_rows": 19996,
+    "total_marks": 4,
+    "bytes_on_disk": 1711029,
+    "data_compressed_bytes": 1709534,
+    "data_uncompressed_bytes": 3296212,
+    "parts": [
+      {
+        "name": "all_1_1_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 857016,
+        "data_compressed_bytes": 856264,
+        "data_uncompressed_bytes": 1650359
+      },
+      {
+        "name": "all_2_2_0",
+        "part_type": "Compact",
+        "rows": 9996,
+        "marks": 2,
+        "bytes_on_disk": 854013,
+        "data_compressed_bytes": 853270,
+        "data_uncompressed_bytes": 1645853
+      }
+    ]
+  },
+  {
+    "rows": 1000000,
+    "relation": "orders",
+    "physical_table": "adb_join_28be0c24155e4db0_orders",
+    "stage": "after",
+    "active_parts": 4,
+    "total_part_rows": 249987,
+    "total_marks": 33,
+    "bytes_on_disk": 10499842,
+    "data_compressed_bytes": 10494929,
+    "data_uncompressed_bytes": 25734298,
+    "parts": [
+      {
+        "name": "all_18_23_1",
+        "part_type": "Compact",
+        "rows": 60000,
+        "marks": 7,
+        "bytes_on_disk": 2525040,
+        "data_compressed_bytes": 2523989,
+        "data_uncompressed_bytes": 6178372
+      },
+      {
+        "name": "all_1_17_2",
+        "part_type": "Wide",
+        "rows": 170000,
+        "marks": 22,
+        "bytes_on_disk": 7132321,
+        "data_compressed_bytes": 7130146,
+        "data_uncompressed_bytes": 17498218
+      },
+      {
+        "name": "all_24_24_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 422013,
+        "data_compressed_bytes": 421164,
+        "data_uncompressed_bytes": 1029715
+      },
+      {
+        "name": "all_25_25_0",
+        "part_type": "Compact",
+        "rows": 9987,
+        "marks": 2,
+        "bytes_on_disk": 420468,
+        "data_compressed_bytes": 419630,
+        "data_uncompressed_bytes": 1027993
+      }
+    ]
+  },
+  {
+    "rows": 1000000,
+    "relation": "lineitem",
+    "physical_table": "adb_join_28be0c24155e4db0_lineitem",
+    "stage": "after",
+    "active_parts": 8,
+    "total_part_rows": 1000000,
+    "total_marks": 108,
+    "bytes_on_disk": 47798986,
+    "data_compressed_bytes": 47779544,
+    "data_uncompressed_bytes": 119788948,
+    "parts": [
+      {
+        "name": "all_100_100_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 486552,
+        "data_compressed_bytes": 485157,
+        "data_uncompressed_bytes": 1198931
+      },
+      {
+        "name": "all_1_56_3",
+        "part_type": "Wide",
+        "rows": 560000,
+        "marks": 57,
+        "bytes_on_disk": 26711550,
+        "data_compressed_bytes": 26706325,
+        "data_uncompressed_bytes": 67082744
+      },
+      {
+        "name": "all_57_73_2",
+        "part_type": "Wide",
+        "rows": 170000,
+        "marks": 18,
+        "bytes_on_disk": 8118969,
+        "data_compressed_bytes": 8115502,
+        "data_uncompressed_bytes": 20368759
+      },
+      {
+        "name": "all_74_90_2",
+        "part_type": "Wide",
+        "rows": 170000,
+        "marks": 18,
+        "bytes_on_disk": 8114929,
+        "data_compressed_bytes": 8111471,
+        "data_uncompressed_bytes": 20357705
+      },
+      {
+        "name": "all_91_96_1",
+        "part_type": "Compact",
+        "rows": 60000,
+        "marks": 7,
+        "bytes_on_disk": 2909413,
+        "data_compressed_bytes": 2907724,
+        "data_uncompressed_bytes": 7187918
+      },
+      {
+        "name": "all_97_97_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 486115,
+        "data_compressed_bytes": 484712,
+        "data_uncompressed_bytes": 1198402
+      },
+      {
+        "name": "all_98_98_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 485717,
+        "data_compressed_bytes": 484314,
+        "data_uncompressed_bytes": 1196366
+      },
+      {
+        "name": "all_99_99_0",
+        "part_type": "Compact",
+        "rows": 10000,
+        "marks": 2,
+        "bytes_on_disk": 485741,
+        "data_compressed_bytes": 484339,
+        "data_uncompressed_bytes": 1198123
+      }
+    ]
+  }
+]
