@@ -1,0 +1,5 @@
+Source: results/query_processing_analysis/20261215T221146_213628Z
+Offline analysis of the committed original/reproduction Q1/Q6 measurements.
+Solid: observed mean ± sample SD; dashed: fitted descriptive power relation.
+Dotted: proportional-to-N reference anchored at PostgreSQL's 100K mean.
+Four sizes; no asymptotic-complexity or physical-I/O claim.
