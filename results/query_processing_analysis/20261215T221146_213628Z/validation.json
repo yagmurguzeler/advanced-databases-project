@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "source_configurations_validated": 108,
+  "raw_observations": 648,
+  "warmups_excluded": 108,
+  "retained_observations": 540,
+  "projection_additional_statistic_checks": 360,
+  "interval_identity_checks": 72,
+  "regression_series": 24,
+  "fitted_points": 96,
+  "projection_execution_rows": 15,
+  "duckdb_plan_rows": 2,
+  "inputs_unchanged": true
+}

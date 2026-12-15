@@ -382,6 +382,27 @@ not historical proof of every original benchmark setting.
 The statistical analysis is descriptive and retains all
 five measured repetitions per configuration.
 
+### Q1/Q6 scaling and DuckDB query processing
+
+The focused [query-processing study](docs/duckdb_query_processing.md)
+connects columnar foundations and the retained DuckDB Q1/Q6 plans
+to the retail analytics workload. Its offline analysis reuses
+the existing measurements and validation helpers:
+
+```bash
+python scripts/analyze_query_scaling.py
+python -m unittest discover -s tests -p test_query_scaling_analysis.py -v
+```
+
+It calculates consecutive growth ratios, empirical exponents,
+separate mean/median fits and goodness of fit, and log-log figures
+with proportional reference lines. It also joins projection
+latencies, accessed columns, and engine-specific read diagnostics.
+No database connections or new benchmark timings are involved.
+Four dataset sizes support finite-range observations rather
+than asymptotic complexity claims. Retained derived evidence is
+in `results/query_processing_analysis/20261215T221146_213628Z/`.
+
 ### PostgreSQL update execution diagnostics
 
 With the validated datasets and database services available:
@@ -515,6 +536,7 @@ experiments.
 
 - [Project plan](docs/plan.md)
 - [Technical foundations and original benchmarks](docs/technical_notes.md)
+- [Columnar query processing, DuckDB plans, and Q1/Q6 scaling](docs/duckdb_query_processing.md)
 - [Physical storage and query execution](docs/storage_and_execution.md)
 - [Methodology audit and statistical robustness](docs/benchmark_methodology_audit.md)
 - [PostgreSQL update execution and index trade-offs](docs/postgresql_update_execution.md)

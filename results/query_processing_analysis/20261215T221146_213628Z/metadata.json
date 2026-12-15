@@ -1,0 +1,69 @@
+{
+  "status": "complete",
+  "timestamp_utc": "20261215T221146_213628Z",
+  "scope": "Offline derived analysis only; no new query timings or database connections.",
+  "analysis_environment": {
+    "python": "3.13.6",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "source_sha256": {
+    "results/scaling_20261211T130700_729251Z_raw.csv": "aa0c0c267a3599cd88e409251747a83c3d15852c95ee293917ec250f3f680fb4",
+    "results/scaling_20261211T130700_729251Z_summary.csv": "ad41d516f0e2d3b1ca403647f55b3c9d743926fe871b87184f46f57a4b09037e",
+    "results/scaling_20261211T130700_729251Z_metadata.json": "4349df263fcdd951adc3c125b554fc624971f480f680b732d76c641fbca67a90",
+    "results/reproduction/20261212T104700_697597Z/scaling_20261212T104700_697597Z_raw.csv": "6ced900af9d46eabd40f783d785c2dc8ee2e3d79924d73d937f6b57d4b4d928e",
+    "results/reproduction/20261212T104700_697597Z/scaling_20261212T104700_697597Z_summary.csv": "feeadcae6eb3ba66af0f273ef9b2f374d2ac03e5477c7bea772e8368aee79f4c",
+    "results/reproduction/20261212T104700_697597Z/scaling_20261212T104700_697597Z_metadata.json": "03f6c183e8704f72da6df78306cb01a2ca205016445acd0808215adf0c9f32b5",
+    "results/projection/20261212T105654_039887Z/raw.csv": "2c0a02a6d4967f3e1b5ec69457e439492b6909725c7296d13f8042cf47fcb51c",
+    "results/projection/20261212T105654_039887Z/summary.csv": "90cae4139d706c26ca16a517a29ed17c15aad559fe30a67e49b8d9e5796d9f54",
+    "results/projection/20261212T105654_039887Z/metadata.json": "f0d0b062c6d6bc465ad07ca8ce4af3b851ada59317e918a82390ce4c5a4a6a69",
+    "results/query_plans/20261212T110613_843663Z/metadata.json": "35a0f80ce9675299b9c0bae86e7ade6ccb10b0fd746663091d5c192d92d5638a",
+    "results/query_plans/20261212T110613_843663Z/validated_results.json": "9fc3ed075480baa79160c08edbd4a9816ecdd376452938f27e50223b57343b7d",
+    "results/query_plans/20261212T110613_843663Z/clickhouse_runtime.csv": "6ed54f2b11a14016bbe17e27c386630f50289608ab87e95347e8ff00fbd32ba0",
+    "results/query_plans/20261212T110613_843663Z/postgresql_runtime.csv": "330a8bacbc70edde111a974c05bfe82208e1432840b0e3b3e500b7966fb46885",
+    "results/query_plans/20261212T110613_843663Z/duckdb/Q1_analyze.txt": "7d591a0a7e9c3084f93bdbbca6cfd9490ec2a0870dc0be09b4e1b4d419b91928",
+    "results/query_plans/20261212T110613_843663Z/duckdb/Q1_explain.txt": "9271aff38c674917d0af101132b94d395c783f38261e3fdc58a566f0c5b93c7c",
+    "results/query_plans/20261212T110613_843663Z/duckdb/Q6_analyze.txt": "ff08ecccb21d700ef137ec37ad3e7edf0e46b088888404d05a4ff729a0c95d63",
+    "results/query_plans/20261212T110613_843663Z/duckdb/Q6_explain.txt": "82d90dca6896d6b08be6ff8dad266bae6d4fe2cd3d3667d60fb92d546b8b4106",
+    "results/query_plans/20261212T110613_843663Z/duckdb/P1_analyze.txt": "e7c7ee929a3381e55d26402a30534fb53c6b6fd6ea0a96c4f13e6f6c52705391",
+    "results/query_plans/20261212T110613_843663Z/duckdb/P2_analyze.txt": "636bb4a3bd0e4616b0da361f4f900ca7274e151bb5822483c5247c61ef95a389",
+    "results/query_plans/20261212T110613_843663Z/duckdb/P4_analyze.txt": "e4d4a370c1243c49067278ba1ec0a12800038f5ac766d49de2af2e6a13eb5332",
+    "results/query_plans/20261212T110613_843663Z/duckdb/P8_analyze.txt": "191a73db8ad49814218e34a8cfc3b2bd46284133c011106f1bd91d81e6f489d9",
+    "results/query_plans/20261212T110613_843663Z/duckdb/P16_analyze.txt": "74c44615289905525fb4e9df01e8f25758c9772de8d7acfb20c91d279abe456a"
+  },
+  "implementation_sha256": {
+    "scripts/analyze_query_scaling.py": "f524bee3bd093d176a0d3d66f5b9a7831f6e2bc8064622e1f19f5e42691f583f",
+    "scripts/analyze_benchmark_statistics.py": "b2dfaad2a7f9e839761e2e20c958d971544463298622e8721add14e4b64a0288"
+  },
+  "definitions": {
+    "interval_exponent": "ln(T_end/T_start) / ln(N_end/N_start)",
+    "power_fit": "Unweighted OLS log10(T_ms) = a + b*log10(N), fitted separately to four means or medians.",
+    "r_squared_log10": "1 - SSE/SST in log10 latency space; undefined for a constant response.",
+    "linear_fit": "Unweighted OLS T_ms = intercept + slope*N; R\u00b2 is in latency space.",
+    "rmse": "sqrt(SSE/number_of_points); descriptive residual size, not a standard error.",
+    "plot_reference": "T proportional to N, anchored at PostgreSQL's same-run 100K mean.",
+    "missing_values": "Empty CSV cells/null JSON mean unavailable; no invented zero counters."
+  },
+  "limitations": [
+    "Four sizes do not prove asymptotic complexity; no extrapolation or statistical significance claim.",
+    "Fits use four summary points, not 20 independent dataset sizes; means and medians are not pooled.",
+    "Original/reproduction runs, instrumentation, and latency benchmarks remain separate.",
+    "R\u00b2 on log latency and latency use different response spaces and are not directly comparable.",
+    "Projection width also changes computation, types, and result width.",
+    "Logical bytes, compressed counters, scan outputs, and heap accesses are not physical-device I/O.",
+    "Textual DuckDB plans do not establish SIMD usage, late materialization, or skipped-row-group counts."
+  ],
+  "output_sha256": {
+    "duckdb_plan_evidence.csv": "a8ef67cef7b64a264ea8c58d2b482c736b2171607a2ca5d9738a08db7cf6a6d4",
+    "projection_execution.csv": "6c356d4c58e3d718db70f75be860d2a5e68e7aa21ca54cf0b63816d2478357eb",
+    "scaling_fitted_points.csv": "cda511dab416670f92c4243803cc19eef19afcef28abd903c9af660b1afb0103",
+    "scaling_intervals.csv": "86ef5914d7f8dc85c89e07789563d6208c567b34b7a9fd67901ecc4e2fa8cf47",
+    "scaling_regressions.csv": "797e41cd907eb24709e26975712b32566fe6e4fd08e79c0a7d17d0e9a30e1339",
+    "validation.json": "87343101a311fcfc963993ace5c2be0e0eef3a27d65c62aaa1d85ac93d57a1f1"
+  },
+  "figure_sha256": {
+    "q1_log_log.pdf": "463d1632ac0efc2adaebc20468e7ad716b74e30d2006aebe53c72232e30fe777",
+    "q1_log_log.png": "d8793c4bb8153be6321af0bdb86d9bc08cad8903453c69059b23b69e7af80c1f",
+    "q6_log_log.pdf": "eb2d1b0230ed6ea270cdf9dcfc50f5a66d75e6d563840ff28fed6c7a3e4be818",
+    "q6_log_log.png": "b2b3150c2bc914638d4ae39eeff6bc3ebb655a35207642134f88b795ee8e1551"
+  }
+}

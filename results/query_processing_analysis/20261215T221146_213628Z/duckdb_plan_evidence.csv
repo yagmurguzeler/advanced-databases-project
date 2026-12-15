@@ -1,0 +1,3 @@
+query,dataset_rows,analyzed_total_ms,static_estimated_scan_output_rows,actual_scan_output_rows,result_rows,aggregation_operator,filter_integrated_in_scan,duckdb_physical_rows_read,duckdb_row_groups_skipped,simd_instruction_count
+Q1,1000000,35.4,200000,985844,4,PERFECT_HASH_GROUP_BY,True,,,
+Q6,1000000,6.1000000000000005,200000,19254,1,UNGROUPED_AGGREGATE,True,,,
